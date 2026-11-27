@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.composablesystems.org/courses/engineering-ai-systems/fa2026/img/favicon-32.png">
+<link rel="icon" href="https://www.composablesystems.org/courses/engineering-ai-systems/fa2026/img/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="https://www.composablesystems.org/courses/engineering-ai-systems/fa2026/img/apple-touch-icon.png">
+<title>Project 3 · Engineering AI Systems, Fall 2026</title>
+<meta name="description" content="Project 3 handout for Engineering AI Systems at USI, Fall 2026.">
+<style>
+  :root {
+    --ink: #1c1c1c;
+    --muted: #5a5a5a;
+    --rule: #d9d6cf;
+    --paper: #fdfcfa;
+    --panel: #f4f1ea;
+    --accent: #7a2e2e;
+    --accent-soft: #f6e9e6;
+    --link: #204F45;
+    --max: 46rem;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.55 Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+  }
+  a { color: var(--link); }
+  a:hover { text-decoration-thickness: 2px; }
+  h1, h2, h3, h4 { font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif; line-height: 1.2; letter-spacing: -0.01em; }
+  h1 { font-size: 2.1rem; margin: 0 0 .3rem; }
+  h2 { font-size: 1.45rem; margin: 2.2rem 0 1rem; padding-top: .5rem; border-top: 3px solid var(--ink); }
+  h3 { font-size: 1.1rem; margin: 1.6rem 0 .5rem; }
+  p { margin: 0 0 .9rem; }
+  ul, ol { margin: 0 0 1rem 1.4rem; padding: 0; }
+  li { margin-bottom: .35rem; }
+  li > p { margin-bottom: .4rem; }
+  li > ul, li > ol { margin-top: .3rem; margin-bottom: .5rem; }
+  code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; font-size: .86em; background: var(--panel); padding: .05rem .25rem; border-radius: 3px; }
+  pre { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: .8rem 1rem; overflow-x: auto; margin: .5rem 0 1rem; line-height: 1.4; }
+  pre code { background: none; padding: 0; font-size: .82rem; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+  header.masthead { padding: 2.2rem 0 .6rem; }
+  header.masthead .wrap { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+  header.masthead .masthead-text { min-width: 0; }
+  header.masthead .logo { flex: 0 0 auto; width: 116px; height: auto; display: block; }
+  .kicker { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; color: var(--muted); margin-bottom: .5rem; }
+  .byline { color: var(--muted); font-size: 1.05rem; margin: 0; }
+  .callout { background: var(--panel); border-left: 4px solid var(--accent); padding: .9rem 1.1rem; margin: 1.2rem 0 1.4rem; }
+  .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+  .callout p + ul { margin-top: -.4rem; }
+  table { border-collapse: collapse; width: 100%; margin: .5rem 0 1.2rem; font-size: .95rem; }
+  th, td { text-align: left; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid var(--rule); }
+  th { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+  footer { border-top: 3px solid var(--ink); margin-top: 2.5rem; padding: 1.4rem 0 3rem; font-size: .92rem; color: var(--muted); }
+  @media (max-width: 640px) {
+    header.masthead .wrap { flex-direction: column-reverse; align-items: flex-start; gap: 1rem; }
+    header.masthead .logo { width: 90px; }
+    body { font-size: 16px; }
+    h1 { font-size: 1.7rem; }
+    table { display: block; overflow-x: auto; }
+  }
+  @media print {
+    body { font-size: 11pt; background: #fff; color: #000; }
+    a { color: #000; }
+    pre, code, .callout { background: #f2f2f2; }
+    h2, h3 { break-after: avoid; }
+    pre, tr { break-inside: avoid; }
+  }
+  .toc { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: .9rem 1.1rem; margin: 0 0 1.6rem; }
+  .toc .kicker { margin-bottom: .3rem; }
+  .toc ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 2rem; }
+  .toc li { break-inside: avoid; margin: .2rem 0; font-size: .95rem; }
+  .toc li + li.steps { margin-top: .6rem; }
+  @media (max-width: 640px) { .toc ul { columns: 1; } }
+  h2 { scroll-margin-top: 1rem; }
+  .dates { margin: 0 0 1.4rem; }
+  .dates td:first-child { white-space: nowrap; font-weight: 600; }
+  .updates { border-left-color: #8a5a12; }
+  .tight li { margin-bottom: .2rem; }
+  blockquote { background: var(--panel); border-left: 4px solid var(--accent); padding: .9rem 1.1rem; margin: 1.2rem 0 1.4rem; }
+  blockquote p:last-child { margin-bottom: 0; }
+  .wide { width: min(72rem, calc(100vw - 2.5rem)); position: relative; left: 50%; transform: translateX(-50%); }
+  .wide table { table-layout: auto; }
+  .wide td { overflow-wrap: break-word; }
+  @media print { .wide { width: auto; left: auto; transform: none; } }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead-text">
+      <div class="kicker">Engineering AI Systems · Fall 2026</div>
+      <h1>Project 3</h1>
+      <p class="byline"><a href="https://www.composablesystems.org/courses/engineering-ai-systems/fa2026/">← Course page</a></p>
+    </div>
+    <img class="logo" src="Project%203%20%C2%B7%20Engineering%20AI%20Systems,%20Fall%202026_files/eas-logo_G3jX.png" alt="" width="116" height="77" decoding="async">
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="callout updates"><p><strong>Updates</strong></p><ul><li><strong>Wed 25 Nov:</strong> As we announced in class, we split the next part of Project 3 into two milestones. Upload <a href="#milestone-1">Milestone 1</a>, your evaluation loop and your frozen test set, to Gradescope by Tue 1 Dec, 23:59. Upload <a href="#milestone-2">Milestone 2</a> to Gradescope by Fri 4 Dec, 23:59. Milestone 2 is on the same date as the old checkpoint, but you hand in less: your simple version and your evaluation loop, ready for us to run, and the failures you found when you ran your simple version on your own, grouped and counted, and your experiment log so far. You don't need results after your first change yet.</li><li><strong>Fri 20 Nov, 18:20:</strong> We added a <a href="https://www.composablesystems.org/courses/engineering-ai-systems/fa2026/projects/project-3/proposal/">proposal template</a>. Use it for your proposal, due Tue 24 Nov, 23:59. You do not need a working version for the proposal. You will build and score your first version after we give you feedback on 27 November.</li></ul></div>
+
+    <nav class="toc" aria-label="Contents">
+      <p class="kicker">Contents</p>
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#what-to-do-now">What to do now</a></li>
+        <li><a href="#the-two-tracks">The two tracks</a></li>
+        <li><a href="#dates-and-submissions">Dates and submissions</a></li>
+        <li><a href="#build-your-evaluation-first">Build your evaluation first</a></li>
+        <li><a href="#how-to-work-and-how-we-check">How to work and how we check</a></li>
+        <li><a href="#choosing-a-claim-to-test">Choosing a claim to test</a></li>
+        <li><a href="#design-areas">Design areas</a></li>
+        <li><a href="#project-ideas">Project ideas</a></li>
+        <li><a href="#grading">Grading</a></li>
+      </ul>
+    </nav>
+
+<div class="callout"><p>Upload <a href="#milestone-1">Milestone 1</a> to Gradescope by Tuesday 1 December, 23:59, and <a href="#milestone-2">Milestone 2</a> by Friday 4 December, 23:59.</p></div>
+<h2 id="overview">Overview</h2>
+<p>In Project 3, you will build an AI system for a task you choose. It can be a fixed pipeline or an agent system. You will focus on design choices in that system, e.g., what goes into the model's context, how you split the work between agents, how you check answers, and many more. We list more examples in the design areas below.</p>
+<p>You will build your evaluation first. Then you will improve the system one change at a time, and you will measure the effect of each change on the same test set. You can make as many changes as you need. You will check your main change against a claim from a published source. We will give you credit for a careful experiment even if a change doesn't help.</p>
+<p>You will work in teams of four, and we will count Project 3 as 40 percent of your course grade.</p>
+<h2 id="what-to-do-now">What to do now</h2>
+<ol>
+<li>Build your evaluation loop, and upload <a href="#milestone-1">Milestone 1</a> to Gradescope by Tuesday 1 December, 23:59.</li>
+<li>Build a simple version of your system, and upload <a href="#milestone-2">Milestone 2</a> to Gradescope by Friday 4 December, 23:59.</li>
+</ol>
+<h2 id="the-two-tracks">The two tracks</h2>
+<p>You can choose the standard track or the research track. We will count either track as the same 40 percent of your course grade, and we will use the same grading questions for both.</p>
+<table>
+  <tbody><tr><th></th><th>Standard track</th><th>Research track</th></tr>
+  <tr><td>Experiments</td><td>You will make your changes one at a time and measure each one against the version before it.</td><td>You will carry out several experiments and compare your work with related work.</td></tr>
+  <tr><td>December presentation</td><td>You will present your final results.</td><td>You will present preliminary results, your remaining questions and your planned experiments.</td></tr>
+  <tr><td>Written work</td><td>You will submit a short report by 18 December.</td><td>You will submit a paper suitable for posting on arXiv by 15 January 2027. You may choose whether to post it.</td></tr>
+</tbody></table>
+<p>On the research track, you will do more substantial work and will have about a month longer to finish. You will finish with a paper you can show in a portfolio or a job search, especially if you want to work on AI systems. If you choose the research track, you can move to the standard track until Milestone 2 on 4 December.</p>
+<p>You do not have to finish your research project by 18 December. In your December presentation, explain the following.</p>
+<ol>
+<li>Describe your preliminary experimental results.</li>
+<li>State the questions you still have to answer, and describe the experiment you plan for each question.</li>
+<li>Explain why you expect to answer each question confidently through the planned experiment. For example, explain how you chose enough test cases and repeated runs to distinguish a difference from variation between runs.</li>
+</ol>
+<h2 id="dates-and-submissions">Dates and submissions</h2>
+<table class="dates">
+  <tbody><tr><th>Date</th><th>What you will do or hand in</th></tr>
+  <tr><td>Wed 18 Nov, in class</td><td>We will introduce Project 3. You will not submit anything.</td></tr>
+  <tr><td>Fri 20 Nov, 23:59</td><td>Register your team of four and your track in the course app.</td></tr>
+  <tr><td>Tue 24 Nov, 23:59</td><td>Submit your proposal, using the <a href="https://www.composablesystems.org/courses/engineering-ai-systems/fa2026/projects/project-3/proposal/">proposal template</a>. You do not need a working version yet.</td></tr>
+  <tr><td>Fri 27 Nov</td><td>We will give you feedback on your proposal and approve your claim and source. You will not submit anything.</td></tr>
+  <tr><td>Tue 1 Dec, 23:59</td><td><a href="#milestone-1">Milestone 1</a>: build your evaluation loop, and upload your frozen test set to Gradescope.</td></tr>
+  <tr><td>Fri 4 Dec, 23:59</td><td><a href="#milestone-2">Milestone 2</a>: upload the code of your simple version and your evaluation loop, your failures grouped and counted, and your experiment log so far to Gradescope.</td></tr>
+  <tr><td>Wed 9 Dec, before class</td><td>Submit a frozen version of your system. In class, you will test other teams' systems with new cases.</td></tr>
+  <tr><td>Wed 16 and Fri 18 Dec, in class</td><td>Submit your slides and present your work. Each of you will answer a question about your team's code.</td></tr>
+  <tr><td>Fri 18 Dec, 23:59</td><td>On the standard track, submit your written report.</td></tr>
+  <tr><td>Fri 15 Jan 2027</td><td>On the research track, submit your paper.</td></tr>
+</tbody></table>
+<p>On the standard track, you will present your final results and then have until 18 December to write your report. On the research track, you will present your preliminary results and continue your experiments until 15 January.</p>
+<h2 id="build-your-evaluation-first">Build your evaluation first</h2>
+<p>In Projects 1 and 2, we gave you the data, correct answers, scoring program and hidden test sets. In Project 3, you will prepare your own data, correct answers, scoring program and separate test set.</p>
+<p>You will build your evaluation in Milestone 1, due Tuesday 1 December, and a simple first version of your system in Milestone 2, due Friday 4 December. Use the development set while making changes. Keep the test set for your comparison of the first version with the changed version.</p>
+<p>A scoring script is a program you write to calculate scores from your system's answers and the correct answers. Run and score your first version before you start improving it, and identify a measured weakness. Choose a task on which you still have failures to investigate, rather than one on which you already answer almost every case correctly.</p>
+<h3 id="milestone-1">Milestone 1: your evaluation loop, due Tuesday 1 December, 23:59</h3>
+<p>In Milestone 1, you will work on your data, so you don't need a working system yet. Upload your work to Gradescope by Tuesday 1 December, 23:59. We will post the file formats and instructions for Milestone 1 in the <a href="https://eais-discussion-production.up.railway.app/">course app</a> by Friday 27 November.</p>
+<ol>
+<li>Save fixed inputs. Keep one dated copy of your data, and save any API or web responses you use, so that you run your system on the same inputs every time.</li>
+<li>Build your development set and your test set, and include cases that your team writes itself. We will agree with your team at a check-in on how many of your own cases you write. Read every correct answer in your test set by hand, and fix or drop the wrong ones.</li>
+<li>Write your scoring script in code. Try your script on a correct output and on an output that is almost right, and make sure that your code scores the second output as wrong.</li>
+<li>Measure how hard your task is. On about 20 development cases, send the model each input in one plain request, and count the correct answers. If the model answers nearly all of them correctly, make your task harder now. If your inputs are too large for one request, or the model can't do your task without a tool, run a smaller version of the measurement and agree on it with us.</li>
+<li>Freeze your test set and upload it to Gradescope.</li>
+</ol>
+<h3 id="milestone-2">Milestone 2: a simple version of your system, due Friday 4 December, 23:59</h3>
+<ol>
+<li>Build a simple first version of your system.</li>
+<li>Run your first version twice on your development set.</li>
+<li>Read every failure. Then group the failures by kind, and count each group.</li>
+<li>Count the cases on which your system gave different results in the two runs. Write this count with your failure groups.</li>
+<li>Choose your first change, and aim it at your largest group of failures.</li>
+</ol>
+<h4>What you upload to Gradescope</h4>
+<p>Upload the following to Gradescope by Friday 4 December, 23:59:</p>
+<ul>
+<li>the code of your simple version and your evaluation loop, ready for us to run;</li>
+<li>the failures you found when you ran your simple version on your own, grouped and counted;</li>
+<li>your experiment log so far, with one line for each run of your simple version (see <a href="#record-every-change">Record every change</a>).</li>
+</ul>
+<p>We will run your code ourselves.</p>
+<p>Never edit your frozen test set. If you find that your task is too easy, build a second, harder test set and upload it to Gradescope as a separate upload.</p>
+<h2 id="how-to-work-and-how-we-check">How to work and how we check</h2>
+<h3 id="measure-performance-before-making-changes">Measure performance before making changes</h3>
+<p>Prepare your evaluation and score your first version before you make your first change, as described above. At the end, we will compare your test set with your Gradescope upload. If you changed the test set, we will not count your test results as evidence.</p>
+<h3 id="record-every-change">Record every change</h3>
+<p>Keep an experiment log in your repository. Add one line each time you run a version: the date, the commit, the version (for example "simple version", or your change in one sentence), whether you ran on your development set or your test set, and the cost. We will post the exact format in the <a href="https://eais-discussion-production.up.railway.app/">course app</a> by Friday 27 November.</p>
+<p>We will keep a copy of your log from Milestone 2 on 4 December. In your final log, preserve the Milestone 2 entries at the beginning and add later entries after them. We will compare the entries with our Milestone 2 copy.</p>
+<h3 id="investigate-failures-before-each-change">Investigate failures before each change</h3>
+<p>Read your failures on the development set, group them by kind and count each group. Address the biggest problem, and identify the group of failures you intend to address before making the change.</p>
+<p>At Milestone 2, we will open two of your saved failures and compare them with your notes.</p>
+<h3 id="compare-fairly">Compare fairly</h3>
+<p>Compare your system with and without each change on the same frozen test set. If a change makes the system spend more, e.g., more model calls or a stronger model, also compare it with a version that spends the same amount another way. Repeat your runs and measure the variation between them. Before claiming a difference, establish that you measured a difference larger than the variation between runs.</p>
+<p>Write one command in your README with which we can repeat the comparison. We will rerun the command on your first version and your final version.</p>
+<h3 id="save-every-run">Save every run</h3>
+<p>Save every run, and link each number in your report or paper to a saved run. We will choose numbers from your written work and look up the corresponding runs.</p>
+<p>We will use Gradescope upload times as evidence of when you submitted your work. You can change Git dates, but you cannot change Gradescope's upload times.</p>
+<h2 id="choosing-a-claim-to-test">Choosing a claim to test</h2>
+<p>You can pick a design choice and a source from the design areas and project ideas, or propose your own. We will check your choice when we give proposal feedback on 27 November. Prepare your proposal with the <a href="https://www.composablesystems.org/courses/engineering-ai-systems/fa2026/projects/project-3/proposal/">proposal template</a>.</p>
+<h3 id="choose-a-source-with-measured-results">Choose a source with measured results</h3>
+<p>Use a claim from a paper reviewed by other researchers before publication, a frequently cited paper from a known lab, or an engineering report in which the authors report their own measured results. You may use posts containing advice alone as background reading.</p>
+<h3 id="state-a-specific-claim">State a specific claim</h3>
+<p>Name the one change you will make, and state which result would go against the claim. Be specific enough to test the claim through your comparison.</p>
+<h3 id="choose-a-suitable-task">Choose a suitable task</h3>
+<p>Use your development failures to establish that you have the weakness the authors address in the claim. Do not choose a task on which you already answer almost every test case correctly with your first version.</p>
+<h3 id="change-one-thing-at-a-time">Change one thing at a time</h3>
+<p>For each comparison, keep your inputs, tools, scoring and model settings the same, except for the change you are testing.</p>
+<h3 id="plan-within-your-budget">Plan within your budget</h3>
+<p>Estimate how much you will spend on development runs, repeated test runs, scoring and retries. First try the change on a few development cases before spending on larger experiments.</p>
+<h2 id="design-areas">Design areas</h2>
+<p>Pick one design choice to evaluate in your system. For each design choice below, you can compare versions with one change and use the readings to plan a fair comparison.</p>
+<h3 id="1-context-engineering">1. Context engineering</h3>
+<p>You will change the model's context. You can build on the classes on retrieval and context on 16, 21 and 23 October, and on long tasks on 4 and 6 November.</p>
+<div class="wide">
+<table>
+  <tbody><tr><th>Design choice</th><th>Example of the one change</th><th>Read</th><th>Watch out for</th></tr>
+  <tr><td>1a. Content, order and format of one model call</td><td>When answering questions from 20 retrieved passages, keep the search order, or put the best passage next to the question.</td><td><a href="https://aclanthology.org/2024.tacl-1.9/">Lost in the Middle</a>; <a href="https://arxiv.org/abs/2310.11324">Prompt format sensitivity</a>; <a href="https://www.trychroma.com/research/context-rot">Context Rot</a> (Chroma)</td><td>If you almost always retrieve the best passage first, you may measure no difference from changing the order. Report results by the position of the right passage.</td></tr>
+  <tr><td>1b. Preparation of material for the model to search</td><td>Start each chunk with a short header naming its document, section and date, or leave the chunks plain.</td><td><a href="https://www.anthropic.com/research/contextual-retrieval">Contextual Retrieval</a> (Anthropic, measured); <a href="https://www.trychroma.com/research/evaluating-chunking">Evaluating chunking strategies</a> (Chroma); <a href="https://aclanthology.org/2024.emnlp-main.845/">Dense X Retrieval</a></td><td>Use the same number of tokens in both versions. With headers, you will use longer chunks, so equal numbers of chunks may mean different input lengths.</td></tr>
+  <tr><td>1c. Retention of old material during a long task</td><td>In an agent that uses tools, replace tool outputs older than three turns with a placeholder on one line, or keep the full history.</td><td><a href="https://arxiv.org/abs/2508.21433">The Complexity Trap</a> (workshop paper, JetBrains Research)</td><td>When you replace old outputs, you will break prompt caching. You may use fewer tokens but pay more, so report both token counts and billed cost.</td></tr>
+</tbody></table>
+</div>
+<h3 id="2-context-optimization">2. Context optimization</h3>
+<p>You will automatically adjust or add to the model's context using development data, without changing the model's weights. We will teach context optimization on 2 December, after the proposal deadline, so you will work ahead of the lectures if you choose area 2.</p>
+<p>We banned prompt optimizers in Projects 1 and 2. In Project 3, you may use software to optimize prompts only when the optimizer is the change you test.</p>
+<div class="wide">
+<table>
+  <tbody><tr><th>Design choice</th><th>Example of the one change</th><th>Read</th><th>Watch out for</th></tr>
+  <tr><td>2a. Instructions and examples written by hand compared with automatic selection</td><td>In a two-step pipeline, write the instructions and pick 4 examples per step, or use MIPROv2 or GEPA to choose them automatically. Use the same DSPy program in both versions.</td><td><a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/f1cf02ce09757f57c3b93c0db83181e0-Abstract-Conference.html">DSPy</a>; <a href="https://aclanthology.org/2024.emnlp-main.525/">MIPROv2</a>; <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/0e9e708b6f48e14fd0ac29e167413f76-Abstract-Conference.html">GEPA</a>; <a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/3339f19c5fcee3ad74502947a32be9e6-Abstract-Conference.html">OPRO</a>, from outside the DSPy group</td><td>When you select the best of many tries, you will overestimate performance on development data. Report only the test score. Run the optimizer 2 or 3 times with different seeds.</td></tr>
+  <tr><td>2b. A fixed context compared with a playbook of lessons</td><td>Use your best fixed prompt, or the same prompt plus a playbook, a list of lessons generated from mistakes on the development data. Freeze the lessons before the test run. Add a control version with development examples of the same length.</td><td><a href="https://arxiv.org/abs/2510.04618">ACE</a>; <a href="https://aclanthology.org/2026.eacl-long.333/">Dynamic Cheatsheet</a>; <a href="https://doi.org/10.1609/aaai.v38i17.29936">ExpeL</a>; <a href="https://github.com/noahshinn/reflexion">Reflexion</a>. Sources on agents include <a href="https://github.com/google-research/reasoning-bank">ReasoningBank</a> and <a href="https://arxiv.org/abs/2409.07429">Agent Workflow Memory</a>.</td><td>Never build the playbook on test items. Include scores from tests or labels when you generate lessons from development mistakes. Without scores, you may retain incorrect lessons.</td></tr>
+  <tr><td>2c. Methods for limiting playbook length</td><td>Limit both versions to 2,000 tokens. Keep only the newest lessons, or count how often each lesson helped and drop the worst ones.</td><td>ACE and Dynamic Cheatsheet. The ACE authors report one full rewrite with a reduction in playbook length from 18,282 tokens to 122. They also report a drop in accuracy below the version with no playbook.</td><td>If you never exceed the length limit, you won't be comparing different versions.</td></tr>
+</tbody></table>
+</div>
+<p>Build the playbook 2 or 3 times with different orders of development items, because you may generate different lessons with each order. Measure the variation across the results.</p>
+<h3 id="3-architecture">3. Architecture</h3>
+<p>You will change the number of steps or agents under design choice 3a, or how you control or connect the same agents under design choices 3b, 3c and 3d. You can build on the class on 2 October. We will teach the lecture about multiple agents on 25 November, after the proposal deadline, so you will work ahead of the lectures if you choose design choice 3b, 3c or 3d.</p>
+<div class="wide">
+<table>
+  <tbody><tr><th>Design choice</th><th>Example of the one change</th><th>Read</th><th>Watch out for</th></tr>
+  <tr><td>3a. One call, a fixed sequence of steps, one agent or several agents</td><td>For invoices or contracts, use one call for all the work. Alternatively, extract the fields, check the rules in code and write the decision in separate steps.</td><td><a href="https://www.nature.com/articles/s42256-026-01268-y">Capable language models can outgrow the benefits of collaboration</a> (Nature Machine Intelligence 2026); Why Do Multi-Agent LLM Systems Fail? (NeurIPS 2025); background reading, <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a></td><td>With separate steps, you will spend two to three times as much. Use the same budget for the single call, for example by using a stronger model.</td></tr>
+  <tr><td>3b. Control of the plan</td><td>Use an assistant to gather facts from 4 to 6 sources. Generate a plan once with a manager agent and run worker agents in parallel, or revise the plan with the manager after each worker report. Keep the total budget the same.</td><td>Kim et al. above; MACU (Koh, Salakhutdinov, Fried, CMU, preprint)</td><td>You will spend more when you revise the plan with the manager. Don't count an improvement due only to higher spending. You may measure little improvement on tasks without separate parts, which is a valid result.</td></tr>
+  <tr><td>3c. Information exchanged between agents</td><td>Request a summary of 100 words from each worker, or fields with specified types of values, such as yes, no, a number or a choice. Include hidden instructions in some test items.</td><td>Part 3 of the lecture about multiple agents, based on lectures by Fried and Neubig (CMU) and Khattab (MIT). No study reviewed by other researchers yet.</td><td>Choose the fields from development failures only. Put the items with hidden instructions in the test set before building the change.</td></tr>
+  <tr><td>3d. Discussion between agents compared with independent work</td><td>Use the same agents for 2 rounds of debate, or generate answers independently and combine them by voting. Keep the token budget the same.</td><td>Debate or Vote (NeurIPS 2025); <a href="https://aclanthology.org/2024.acl-long.331/">Rethinking the Bounds of LLM Reasoning</a>; <a href="https://proceedings.mlr.press/v235/smit24a.html">Should we be going MAD?</a>; <a href="https://proceedings.mlr.press/v235/du24e.html">Multiagent Debate</a></td><td>Select the better attempt without access to the hidden test answers. Limit the message tokens in both versions.</td></tr>
+</tbody></table>
+</div>
+<h3 id="4-state-and-memory">4. State and memory</h3>
+<p>You will change the information you retain between turns, steps or sessions. You can build on the classes on 2 October and 4 to 6 November.</p>
+<div class="wide">
+<table>
+  <tbody><tr><th>Design choice</th><th>Example of the one change</th><th>Read</th><th>Watch out for</th></tr>
+  <tr><td>4a. A summary of the current information compared with the full transcript</td><td>Use scripted user turns to introduce requirements over several turns in a chat. Pass a short "requirements so far" summary plus the last turn to the model, or pass the full transcript.</td><td><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/59f6421e64707225fdf5b28840679a07-Abstract-Conference.html">LLMs Get Lost in Multi-Turn Conversation</a></td><td>If you write the summary rules using test cases, you will use information about the test answers. Include the calls for writing the summary in the cost.</td></tr>
+  <tr><td>4b. Content retained within a fixed memory budget</td><td>In an assistant for answering questions about earlier sessions, keep the most recent 4,000 tokens, or notes of facts with dates within the same 4,000 tokens.</td><td><a href="https://arxiv.org/abs/2410.10813">LongMemEval</a>; <a href="https://github.com/snap-research/locomo">LoCoMo</a></td><td>Split development and test data by conversation rather than by question. Count the cost of writing the notes.</td></tr>
+</tbody></table>
+</div>
+<h3 id="5-tool-design">5. Tool design</h3>
+<p>You will change the information you return to the model through a tool. You can build on the classes on 28 October and 6 November.</p>
+<div class="wide">
+<table>
+  <tbody><tr><th>Design choice</th><th>Example of the one change</th><th>Read</th><th>Watch out for</th></tr>
+  <tr><td>5a. Amount and format of tool output</td><td>Return full raw records through a search tool, or return the top rows with only the fields used for the task. With the top rows, also return the total count and a way to retrieve the next page.</td><td><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html">SWE-agent</a>; background reading, <a href="https://www.anthropic.com/research/writing-tools-for-agents">Writing effective tools for agents</a></td><td>Choose the fields from development failures only. If you also change the tool description, you will change two things at once.</td></tr>
+  <tr><td>5b. Content of tool error messages</td><td>Return the raw error text through a database tool, or return an error message with the valid column names.</td><td>SWE-agent, with tests of interface choices such as error feedback</td><td>Split development and test data by database, so you can't adjust the messages to the test databases.</td></tr>
+</tbody></table>
+</div>
+<h3 id="6-answer-checking">6. Answer checking</h3>
+<p>You will change how you check answers before using them in your system. You can build on the classes on 30 September and 28 October, and on part 4 of the lecture about multiple agents on 25 November.</p>
+<div class="wide">
+<table>
+  <tbody><tr><th>Design choice</th><th>Example of the one change</th><th>Read</th><th>Watch out for</th></tr>
+  <tr><td>6a. Self-review compared with an independent check</td><td>For extraction with business rules, SQL queries or answers with citations, request a review from the same model, or check the answer with separate code or a different model. Allow one retry in both versions.</td><td><a href="https://arxiv.org/abs/2310.01798">Large Language Models Cannot Self-Correct Reasoning Yet</a>; <a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/f3c5e56274140e0420baa3916c529210-Abstract-Conference.html">Self-verification limitations</a>; <a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/7f1f0218e45f5414c79c0679633e47bc-Abstract-Conference.html">LLM evaluators favor their own generations</a></td><td>When checking answers, use only information available during actual use. Exclude information such as the right answers. Allow the same number of retries in both versions.</td></tr>
+</tbody></table>
+</div>
+<h3 id="7-cost-and-model-selection">7. Cost and model selection</h3>
+<p>You will change which model you use for each request. We will teach routing and caching on 27 November, after the proposal deadline, so you will work ahead of the lectures if you choose this area.</p>
+<div class="wide">
+<table>
+  <tbody><tr><th>Design choice</th><th>Example of the one change</th><th>Read</th><th>Watch out for</th></tr>
+  <tr><td>7a. One strong model compared with a cheap model first</td><td>Send every request to a strong model, or use a cheap model first. If you reject the answer with a cheap check, send the request to the strong model.</td><td><a href="https://openreview.net/forum?id=cSimKw5p6R">FrugalGPT</a>; <a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/5503a7c69d48a2f86fc00b3dc09de686-Abstract-Conference.html">RouteLLM</a></td><td>Use development data only to adjust the rule for sending requests to the stronger model. Count the cheap attempts and the check calls in the cost.</td></tr>
+</tbody></table>
+</div>
+<h3 id="8-abstractions-over-language-models">8. Abstractions over language models</h3>
+<p>You will keep the design the same and change how you write your system in code. We haven't taught the topic yet.</p>
+<p>Researchers have the least evidence for comparisons in area 8 among all eight areas. You may measure no change in accuracy after a faithful rewrite. Measure hidden cost, hidden behaviour and the amount of code each change takes.</p>
+<div class="wide">
+<table>
+  <tbody><tr><th>Design choice</th><th>Example of the one change</th><th>Read</th><th>Watch out for</th></tr>
+  <tr><td>8a. Prompt strings compared with descriptions of the required behaviour</td><td>Write the same steps as prompts by hand, or as DSPy signatures and modules with no optimizer. In DSPy, use signatures to specify inputs and outputs and modules to organize model calls. For a research comparison, add a third version with copies by hand of DSPy's exact prompts. You can then separate the effects of the programming method and the wording.</td><td><a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/f1cf02ce09757f57c3b93c0db83181e0-Abstract-Conference.html">DSPy</a>, with published gains from its optimizer. The authors haven't published a study reviewed by other researchers of the programming method on its own.</td><td>With DSPy, you will use automatically generated prompt wording, so you will also change the wording in the first two versions. By default, you will reuse stored model answers in DSPy, so you may miss variation between runs.</td></tr>
+  <tr><td>8b. A loop written by hand compared with an agent framework</td><td>Write the same agent directly against the model API, and in LangGraph, CrewAI or the OpenAI Agents SDK. Use the same tools, prompt and step limit.</td><td>MAFBench (Concordia, SIGMOD 2027 according to the authors); AutoGen (COLM 2024); background reading, Building effective agents, with advice to start without a framework</td><td>With frameworks, you may use prompts, retries and extra calls beyond the ones visible in your own code. Log every request in both versions and compare them.</td></tr>
+  <tr><td>8c. Constraints during generation compared with a prompt and a parser</td><td>Use LMQL to restrict model output during generation, or use a prompt and a parser. Try the same task on a small local model and on an API model.</td><td><a href="https://github.com/eth-sri/lmql">LMQL</a> (PLDI 2023)</td><td>Nobody has maintained LMQL since 2024, so you will fix any bugs yourself. You can use most constraints only on local models.</td></tr>
+</tbody></table>
+</div>
+<h2 id="project-ideas">Project ideas</h2>
+<p>You can choose an idea below, change it, or propose your own. For each idea, you can use public data with existing labels or label the data within a week.</p>
+<div class="wide">
+<table>
+  <tbody><tr><th>Idea</th><th>Area</th><th>Task and data</th><th>The change to compare</th><th>How you will score it</th></tr>
+  <tr><td>1. Prepare the documents</td><td>1b</td><td>You will answer developer questions about Kubernetes and cite the page section. Use data from <a href="https://github.com/kubernetes/website/tree/main/content/en/docs/concepts">Kubernetes Concepts pages</a>, under CC BY 4.0. Write 300 questions.</td><td>Plain chunks of the raw pages, or cleaned pages split at headings with the heading path at the start of each chunk.</td><td>Judge answer correctness with a model and check the judgments against 50 labels assigned by hand. Also check whether you retrieved the right section.</td></tr>
+  <tr><td>2. Memory in a long chat</td><td>4b</td><td>You will answer questions about earlier chats with the same user. Use <a href="https://github.com/snap-research/locomo">LoCoMo</a>, with 10 long conversations and 1,986 labelled questions.</td><td>The most recent 4,000 tokens, or notes of facts with dates within the same 4,000 tokens.</td><td>Measure correct answers by question type.</td></tr>
+  <tr><td>3. Find sections before extracting clauses</td><td>3a</td><td>You will extract the exact clause text for 8 clause types. Use <a href="https://www.atticusprojectai.org/cuad">CUAD</a>, with 510 contracts and expert labels.</td><td>One model call for the whole contract, or a search for sections followed by one model call per clause type.</td><td>Measure precision and recall per clause type in code.</td></tr>
+  <tr><td>4. Database tool results</td><td>5a, 5b</td><td>You will answer questions about a database. Use <a href="https://github.com/bird-bench/mini_dev">BIRD Mini-Dev</a>, with 500 questions and correct SQL queries.</td><td>Every row and unedited errors, or at most 20 rows plus the total count and errors with the valid column names.</td><td>Use BIRD's script to check whether you obtain the right result with the final query.</td></tr>
+  <tr><td>5. A code check before answering</td><td>6a</td><td>You will propose a meeting time from email threads. Use the <a href="https://github.com/google-deepmind/natural-plan">Natural Plan</a> calendar task, rewritten once as realistic emails.</td><td>No check, or a check in code with one retry.</td><td>Measure exact match with the correct time in code.</td></tr>
+  <tr><td>6. A cheaper model first</td><td>7a</td><td>You will sort consumer finance complaints by product and issue. Use <a href="https://www.consumerfinance.gov/data-research/consumer-complaints/">CFPB complaint data</a>, with 300 labels you will check yourselves.</td><td>One model for every request, or a cheap model first, followed by a strong model for uncertain cases.</td><td>Measure accuracy and cost per case.</td></tr>
+  <tr><td>7. Check science claims</td><td>2a</td><td>You will decide whether cited abstracts support a health or science claim. Use <a href="https://github.com/allenai/scifact">SciFact</a>, with about 1,100 labelled claims.</td><td>Instructions and examples you will write, or instructions and examples you will select automatically with MIPROv2, a tool for improving instructions and examples. Use the same DSPy program with two steps in both versions.</td><td>Measure macro-F1 over the three labels in code.</td></tr>
+  <tr><td>8. Learn a guide for tagging numbers</td><td>2b, 2c</td><td>You will tag numbers in US company filings with one of 139 accounting labels. Use <a href="https://huggingface.co/datasets/nlpaueb/finer-139">FiNER-139</a>, with the subsets in the <a href="https://github.com/ace-agent/ace">ACE repository</a>.</td><td>A guide you will write, or a guide you will generate from mistakes on development data, both capped at 2,000 tokens.</td><td>Calculate accuracy per tagged number in code.</td></tr>
+  <tr><td>9. Compare tools for improving instructions with the same budget</td><td>2a</td><td>You will answer questions requiring information from two Wikipedia paragraphs, with a simple local search. Use <a href="https://hotpotqa.github.io/">HotpotQA</a>.</td><td>MIPROv2 or GEPA, another tool for improving instructions, with the same number of model calls for scoring.</td><td>Measure exact match and check whether you found both right paragraphs, in code.</td></tr>
+  <tr><td>10. Compare ways to implement the same agent</td><td>8b</td><td>You will implement a small agent with two tools to answer <a href="https://hotpotqa.github.io/">HotpotQA</a> questions.</td><td>A loop you will write, LangGraph, and CrewAI or the OpenAI Agents SDK.</td><td>Measure accuracy, cost and additional tokens per framework. Measure lines changed for 3 changes you will specify in advance.</td></tr>
+</tbody></table>
+</div>
+<h2 id="grading">Grading</h2>
+<p>We will count Project 3 as 40 percent of your course grade. You will earn up to 50 points for your team's work and up to 50 points for your own understanding.</p>
+<h3 id="your-teams-work-50-points">Your team's work, 50 points</h3>
+<p>We will use the same questions for both tracks.</p>
+<ol>
+<li>What did you build?</li>
+<li>How do you know you built a working system?</li>
+<li>On which cases did you observe failures?</li>
+<li>What did you change after evaluating your system?</li>
+</ol>
+<p>On the research track, answer the same questions about your more substantial work, including several experiments and your comparison with related work.</p>
+<p>We will award up to 35 points for the experiment and up to 15 points for a system we can rerun with one command. We will give you credit for a careful experiment even if you find no improvement.</p>
+<p>We will award no points just for following the process instructions. If you break a process rule, we will not count the affected results as evidence. For example, if you change your frozen test set, you will lose evidence for the experiment and therefore lose points on the experiment.</p>
+<h3 id="your-own-understanding-50-points">Your own understanding, 50 points</h3>
+<p>At the presentation, each of you will answer one question about your team's code, with the code open and without using a model. We will grade your understanding as pass or fail. If you pass on your first attempt, you will earn 50 points. If you do not pass, you will have one retry. You will earn 25 points if you pass then.</p>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Engineering AI Systems · Università della Svizzera italiana · Fall 2026 · <a href="https://www.composablesystems.org/courses/engineering-ai-systems/fa2026/">Course page</a></p>
+  </div>
+</footer>
+
+
+
+</body></html>
