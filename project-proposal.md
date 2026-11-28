@@ -51,7 +51,7 @@
 ## 4. Experiments
 
 1. Which system configurations will you compare, and what will you change between them? If you were going to make a graph showing something, list the graphs and the axes you'd use.
-   All versions will search the same collection, with one article per passage, using the same embedding model (`bge-m3`) and no BM25. Only the text of each chunk changes.
+   All versions will search the same collection, with one article per passage, using the same embedding model (`bge-m3`) and no BM25, so that only the text of each chunk changes. Keyword search would also do poorly on everyday words (1.3).
    - **A (baseline):** the plain article.
    - **B (change):** the article with its heading path in front, e.g., "Code of Obligations > Title Eight: The Lease > Section Three: Protection against Termination of Leases ... | Art. 271 ...".
    - **A-v2:** use A’s plain articles but return more results, so the answer model receives about as many tokens as it does with B. Headings make each article longer, so A-v2 answers the question: is the extra text better spent on headings (B) or on a few more articles (A-v2)? If B still wins, the headings really help.
