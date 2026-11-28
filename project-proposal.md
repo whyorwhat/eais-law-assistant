@@ -54,7 +54,7 @@
    All versions will search the same collection, with one article per passage, using the same embedding model (`bge-m3`) and no BM25. Only the text of each chunk changes.
    - **A (baseline):** the plain article.
    - **B (change):** the article with its heading path in front, e.g., "Code of Obligations > Title Eight: The Lease > Section Three: Protection against Termination of Leases ... | Art. 271 ...".
-   - **A-v2:** use A’s plain articles but return more results, so the answer model receives about as many tokens as it does with B.
+   - **A-v2:** use A’s plain articles but return more results, so the answer model receives about as many tokens as it does with B. Headings make each article longer, so A-v2 answers the question: is the extra text better spent on headings (B) or on a few more articles (A-v2)? If B still wins, the headings really help.
 
    **Steps:** on the development set, we will run A first and label each missed result by cause: vocabulary, missing context, both, or another reason. We will then run B and A-v2 to see which misses the headings fix. On the test set, we will label A’s misses before running B. We expect B to fix only missing-context misses, so if most misses are about vocabulary, B will gain little, and we will report that.
 
