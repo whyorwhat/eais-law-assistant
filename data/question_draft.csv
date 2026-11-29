@@ -1,63 +1,63 @@
 id,topic,author,reviewer,question,gold_article_ids,source_url,review_status
-Q001,Employment,Luca,Simone,,,,draft
+Q001,Employment,Luca,Simone,"I'm applying for a flat. Can I ask my boss for a letter confirming my job and how long I've worked there, without an assessment of my work?",CO:330a,,draft
 Q002,Employment,Simone,Luca,,,,draft
-Q003,Employment,Luca,Simone,,,,draft
+Q003,Employment,Luca,Simone,"I'm staying in my job, but my boss wants to pay me for my last week of holiday instead of letting me take it. Is that allowed?",CO:329d,,draft
 Q004,Employment,Simone,Luca,,,,draft
-Q005,Employment,Luca,Simone,,,,draft
+Q005,Employment,Luca,Simone,My manager sent me to a client's office by train. Can the company make me pay the fare because my contract says work travel is at my expense?,CO:327a,,draft
 Q006,Employment,Simone,Luca,,,,draft
-Q007,Employment,Luca,Simone,,,,draft
+Q007,Employment,Luca,Simone,I missed a week of my trial period because I was sick. Does that move the end of my trial period?,CO:335b,,draft
 Q008,Employment,Simone,Luca,,,,draft
-Q009,Employment,Luca,Simone,,,,draft
+Q009,Employment,Luca,Simone,"My wages arrive every month, but I've never received a payslip. Can I ask for one?",CO:323b,,draft
 Q010,Employment,Simone,Luca,,,,draft
-Q011,Employment,Luca,Simone,,,,draft
+Q011,Employment,Luca,Simone,I work for a bakery. Can I take paid weekend shifts for its direct competitor if that would hurt my employer's business?,CO:321a,,draft
 Q012,Employment,Simone,Luca,,,,draft
-Q013,Employment,Luca,Simone,,,,draft
+Q013,Employment,Luca,Simone,I worked extra hours at my manager's request. Can the company give me afternoons off instead of paying for those hours without asking me first?,CO:321c,,draft
 Q014,Employment,Simone,Luca,,,,draft
-Q015,Employment,Luca,Simone,,,,draft
+Q015,Employment,Luca,Simone,"I've been in my first job for six months and now I'm off sick. If my employer has no sick-pay insurance or special agreement, how long must they keep paying me this year?",CO:324a,,draft
 Q016,Employment,Simone,Luca,,,,draft
-Q017,Employment,Luca,Simone,,,,draft
+Q017,Employment,Luca,Simone,"My new boss expects me to bring my own tools. We never agreed on that, and it isn't usual in my trade. Who is supposed to supply them?",CO:327,,draft
 Q018,Employment,Simone,Luca,,,,draft
-Q019,Employment,Luca,Simone,,,,draft
+Q019,Employment,Luca,Simone,My employer wants to keep a file about my private hobbies. Can it collect that information if it has nothing to do with my job?,CO:328b,,draft
 Q020,Employment,Simone,Luca,,,,draft
-Q021,Employment,Luca,Simone,,,,draft
+Q021,Employment,Luca,Simone,I'm 19 and have worked full time for a whole year. What's the least holiday my employer can give me for that year?,CO:329a,,draft
 Q022,Employment,Simone,Luca,,,,draft
-Q023,Employment,Luca,Simone,,,,draft
+Q023,Employment,Luca,Simone,"I've worked at the same shop for four years. If no special notice arrangements apply, how much notice do I have to give to leave?",CO:335c,,draft
 Q024,Employment,Simone,Luca,,,,draft
-Q025,Employment,Luca,Simone,,,,draft
+Q025,Employment,Luca,Simone,My boss fired me on the spot and only told me why over the phone. Can I insist on getting the reasons in writing?,CO:337,,draft
 Q026,Renting,Simone,Luca,,,,draft
-Q027,Renting,Luca,Simone,,,,draft
+Q027,Renting,Luca,Simone,"The day my flat lease starts, the landlord says the place still isn't fit to live in. What condition was it supposed to be in when I got the keys?",CO:256,,draft
 Q028,Renting,Simone,Luca,,,,draft
-Q029,Renting,Luca,Simone,,,,draft
+Q029,Renting,Luca,Simone,My landlord sent a separate bill for a service that we never agreed I'd pay for. Do I owe it just because I use the building?,CO:257a,,draft
 Q030,Renting,Simone,Luca,,,,draft
-Q031,Renting,Luca,Simone,,,,draft
+Q031,Renting,Luca,Simone,I paid a cash deposit on my flat. Can the landlord keep it in their personal bank account?,CO:257e,,draft
 Q032,Renting,Simone,Luca,,,,draft
-Q033,Renting,Luca,Simone,,,,draft
+Q033,Renting,Luca,Simone,I noticed a leaking pipe that wasn't mine to repair and didn't tell my landlord. Could I have to pay for the extra damage the delay caused?,CO:257g,,draft
 Q034,Renting,Simone,Luca,,,,draft
-Q035,Renting,Luca,Simone,,,,draft
+Q035,Renting,Luca,Simone,My landlord wants to bring prospective tenants through the flat. Do they have to give me advance notice and take my schedule into account?,CO:257h,,draft
 Q036,Renting,Simone,Luca,,,,draft
-Q037,Renting,Luca,Simone,,,,draft
+Q037,Renting,Luca,Simone,"The bathroom drain just needs routine cleaning. As a tenant, am I responsible for that small job?",CO:259,,draft
 Q038,Renting,Simone,Luca,,,,draft
-Q039,Renting,Luca,Simone,,,,draft
+Q039,Renting,Luca,Simone,My landlord said over the phone that I could knock down a partition in my rented shop. Do I need their permission in writing before starting?,CO:260a,,draft
 Q040,Renting,Simone,Luca,,,,draft
-Q041,Renting,Luca,Simone,,,,draft
+Q041,Renting,Luca,Simone,I'd like to rent my spare room to a friend and have told my landlord all the terms. On what grounds can they refuse?,CO:262,,draft
 Q042,Renting,Simone,Luca,,,,draft
-Q043,Renting,Luca,Simone,,,,draft
+Q043,Renting,Luca,Simone,"I'm moving out before my lease ends. If I find someone who can pay and will take the flat on the same terms, when can I stop paying rent?",CO:264,,draft
 Q044,Renting,Simone,Luca,,,,draft
-Q045,Renting,Luca,Simone,,,,draft
+Q045,Renting,Luca,Simone,My landlord sent an ordinary letter ending my flat lease. Were they supposed to use a particular form?,CO:266l,,draft
 Q046,Renting,Simone,Luca,,,,draft
-Q047,Renting,Luca,Simone,,,,draft
+Q047,Renting,Luca,Simone,"After years of normal use, the carpet in my rented flat looks worn. Am I expected to return the flat looking brand new?",CO:267,,draft
 Q048,Renting,Simone,Luca,,,,draft
-Q049,Renting,Luca,Simone,,,,draft
+Q049,Renting,Luca,Simone,My landlord gave me notice because I asked in good faith for repairs covered by my lease. Can I challenge being made to leave for that reason?,CO:271a,,draft
 Q050,Renting,Simone,Luca,,,,draft
-Q051,Buying and selling,Luca,Simone,,,,draft
+Q051,Buying and selling,Luca,Simone,I'm buying a second-hand desk. We agreed on the price but never discussed paying early. Can the seller normally expect payment before handing it over?,CO:184,,draft
 Q052,Buying and selling,Simone,Luca,,,,draft
-Q053,Buying and selling,Luca,Simone,,,,draft
+Q053,Buying and selling,Luca,Simone,"I bought a particular antique clock and arranged to collect it later. If it breaks by pure accident before collection, who normally bears that risk?",CO:185,,draft
 Q054,Buying and selling,Simone,Luca,,,,draft
-Q055,Buying and selling,Luca,Simone,,,,draft
+Q055,Buying and selling,Luca,Simone,"I agreed to collect a cabinet at the seller's workshop, then asked for it to be shipped to my home. Who normally pays for that extra transport?",CO:189,,draft
 Q056,Buying and selling,Simone,Luca,,,,draft
-Q057,Buying and selling,Luca,Simone,,,,draft
+Q057,Buying and selling,Luca,Simone,"My shop ordered seasonal stock for delivery by a fixed date and the supplier missed it. If I still want the stock, do I need to tell them straight away?",CO:190,,draft
 Q058,Buying and selling,Simone,Luca,,,,draft
-Q059,Buying and selling,Luca,Simone,,,,draft
+Q059,Buying and selling,Luca,Simone,I bought a camera without knowing someone else already had a right to take it back. Is the seller responsible if that person claims it from me?,CO:192,,draft
 Q060,Buying and selling,Simone,Luca,,,,draft
 Q061,Buying and selling,Luca,Simone,,,,draft
 Q062,Buying and selling,Simone,Luca,,,,draft

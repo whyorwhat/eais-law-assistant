@@ -28,7 +28,7 @@ def articles(node, code, path):
     label = " ".join(xml_text(number).split()) if number is not None else ""
 
     if node.tag == "article":
-        # The baseline searches the body alone, so keep the article label separate.
+        # The baseline searches only the body, so keep the article label separate.
         parts = [xml_text(child) for child in node if child.tag != "num"]
         body = " ".join(" ".join(parts).split())
         if body == "Repealed" or not any(char.isalpha() for char in body):
@@ -37,7 +37,7 @@ def articles(node, code, path):
         eid = node.attrib["eId"]
         identifier = eid
         if eid.startswith("art_"):
-            # Main articles use the printed number. Transitional articles keep their scope.
+            # Main articles use the printed number. 
             identifier = label.removeprefix("Art. ").replace(" ", "")
         yield {
             "id": f"{code}:{identifier}",
