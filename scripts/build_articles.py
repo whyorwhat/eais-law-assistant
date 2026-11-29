@@ -1,4 +1,3 @@
-"""Extract searchable articles from the pinned Fedlex XML files."""
 import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -12,7 +11,6 @@ BLOCKS = {"p", "num", "paragraph", "item", "listIntroduction", "br", "proviso"}
 
 
 def xml_text(node):
-    """Read inline text, skipping footnotes and spacing out paragraphs and lists."""
     text = node.text or ""
     for child in node:
         if child.tag != "authorialNote":
@@ -20,6 +18,7 @@ def xml_text(node):
             if child.tag in BLOCKS:
                 part = f" {part} "
             text += part
+        # Keep the text after each child, even after a skipped footnote.
         text += child.tail or ""
     return text
 
@@ -29,6 +28,7 @@ def articles(node, code, path):
     label = " ".join(xml_text(number).split()) if number is not None else ""
 
     if node.tag == "article":
+        # The baseline searches the body alone, so keep the article label separate.
         parts = [xml_text(child) for child in node if child.tag != "num"]
         body = " ".join(" ".join(parts).split())
         if body == "Repealed" or not any(char.isalpha() for char in body):
@@ -51,6 +51,7 @@ def articles(node, code, path):
     if heading is not None:
         title = " ".join(xml_text(heading).split())
         if title:
+            # Extend the heading path for this branch only.
             path = [*path, f"{label} {title}".strip()]
     for child in node:
         if child.tag not in {"num", "heading", "authorialNote"}:
@@ -61,6 +62,7 @@ def main():
     records = []
     for code, name, filename in LAWS:
         root = ET.parse(ROOT / "data/laws" / filename).getroot()
+        # Strip XML namespaces so tags can be matched by name.
         for element in root.iter():
             element.tag = element.tag.split("}")[-1]
         records.extend(articles(root.find(".//body"), code, [name]))
