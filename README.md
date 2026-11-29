@@ -22,3 +22,20 @@ curl -o data/laws/SR220_CO_en_20261001.xml https://fedlex.data.admin.ch/filestor
 shasum -a 256 data/laws/*.xml
 
 ```
+
+## Article collection and question drafting
+
+Run `python3 scripts/build_articles.py` from the repository root to rebuild
+`data/articles.jsonl` from the pinned XML. Each line has an article ID, the
+source XML identifier, the body for baseline retrieval, and an ordered heading
+path for version B. Main article IDs use the printed citation because some XML
+identifiers are duplicated or disagree with the printed article number.
+Final and transitional provisions keep their scoped XML identifiers.
+Editorial footnotes, empty provisions, and repeal-only placeholders are omitted.
+
+In `data/question_draft.csv`, each author fills their assigned rows using
+everyday English and records the source URL that inspired the scenario.
+Enter the exact corpus IDs of all articles accepted as correct, separated by
+a vertical bar if there are several. The other author checks the question and
+IDs against the pinned law and sets review_status to reviewed or revise.
+Resolve disagreements or replace the case before freezing the split.

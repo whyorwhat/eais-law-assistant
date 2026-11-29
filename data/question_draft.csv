@@ -1,0 +1,151 @@
+id,topic,author,reviewer,question,gold_article_ids,source_url,review_status
+Q001,Employment,Luca,Simone,,,,draft
+Q002,Employment,Simone,Luca,,,,draft
+Q003,Employment,Luca,Simone,,,,draft
+Q004,Employment,Simone,Luca,,,,draft
+Q005,Employment,Luca,Simone,,,,draft
+Q006,Employment,Simone,Luca,,,,draft
+Q007,Employment,Luca,Simone,,,,draft
+Q008,Employment,Simone,Luca,,,,draft
+Q009,Employment,Luca,Simone,,,,draft
+Q010,Employment,Simone,Luca,,,,draft
+Q011,Employment,Luca,Simone,,,,draft
+Q012,Employment,Simone,Luca,,,,draft
+Q013,Employment,Luca,Simone,,,,draft
+Q014,Employment,Simone,Luca,,,,draft
+Q015,Employment,Luca,Simone,,,,draft
+Q016,Employment,Simone,Luca,,,,draft
+Q017,Employment,Luca,Simone,,,,draft
+Q018,Employment,Simone,Luca,,,,draft
+Q019,Employment,Luca,Simone,,,,draft
+Q020,Employment,Simone,Luca,,,,draft
+Q021,Employment,Luca,Simone,,,,draft
+Q022,Employment,Simone,Luca,,,,draft
+Q023,Employment,Luca,Simone,,,,draft
+Q024,Employment,Simone,Luca,,,,draft
+Q025,Employment,Luca,Simone,,,,draft
+Q026,Renting,Simone,Luca,,,,draft
+Q027,Renting,Luca,Simone,,,,draft
+Q028,Renting,Simone,Luca,,,,draft
+Q029,Renting,Luca,Simone,,,,draft
+Q030,Renting,Simone,Luca,,,,draft
+Q031,Renting,Luca,Simone,,,,draft
+Q032,Renting,Simone,Luca,,,,draft
+Q033,Renting,Luca,Simone,,,,draft
+Q034,Renting,Simone,Luca,,,,draft
+Q035,Renting,Luca,Simone,,,,draft
+Q036,Renting,Simone,Luca,,,,draft
+Q037,Renting,Luca,Simone,,,,draft
+Q038,Renting,Simone,Luca,,,,draft
+Q039,Renting,Luca,Simone,,,,draft
+Q040,Renting,Simone,Luca,,,,draft
+Q041,Renting,Luca,Simone,,,,draft
+Q042,Renting,Simone,Luca,,,,draft
+Q043,Renting,Luca,Simone,,,,draft
+Q044,Renting,Simone,Luca,,,,draft
+Q045,Renting,Luca,Simone,,,,draft
+Q046,Renting,Simone,Luca,,,,draft
+Q047,Renting,Luca,Simone,,,,draft
+Q048,Renting,Simone,Luca,,,,draft
+Q049,Renting,Luca,Simone,,,,draft
+Q050,Renting,Simone,Luca,,,,draft
+Q051,Buying and selling,Luca,Simone,,,,draft
+Q052,Buying and selling,Simone,Luca,,,,draft
+Q053,Buying and selling,Luca,Simone,,,,draft
+Q054,Buying and selling,Simone,Luca,,,,draft
+Q055,Buying and selling,Luca,Simone,,,,draft
+Q056,Buying and selling,Simone,Luca,,,,draft
+Q057,Buying and selling,Luca,Simone,,,,draft
+Q058,Buying and selling,Simone,Luca,,,,draft
+Q059,Buying and selling,Luca,Simone,,,,draft
+Q060,Buying and selling,Simone,Luca,,,,draft
+Q061,Buying and selling,Luca,Simone,,,,draft
+Q062,Buying and selling,Simone,Luca,,,,draft
+Q063,Buying and selling,Luca,Simone,,,,draft
+Q064,Buying and selling,Simone,Luca,,,,draft
+Q065,Buying and selling,Luca,Simone,,,,draft
+Q066,Buying and selling,Simone,Luca,,,,draft
+Q067,Buying and selling,Luca,Simone,,,,draft
+Q068,Buying and selling,Simone,Luca,,,,draft
+Q069,Buying and selling,Luca,Simone,,,,draft
+Q070,Buying and selling,Simone,Luca,,,,draft
+Q071,Buying and selling,Luca,Simone,,,,draft
+Q072,Buying and selling,Simone,Luca,,,,draft
+Q073,Buying and selling,Luca,Simone,,,,draft
+Q074,Buying and selling,Simone,Luca,,,,draft
+Q075,Buying and selling,Luca,Simone,,,,draft
+Q076,Marriage and divorce,Simone,Luca,,,,draft
+Q077,Marriage and divorce,Luca,Simone,,,,draft
+Q078,Marriage and divorce,Simone,Luca,,,,draft
+Q079,Marriage and divorce,Luca,Simone,,,,draft
+Q080,Marriage and divorce,Simone,Luca,,,,draft
+Q081,Marriage and divorce,Luca,Simone,,,,draft
+Q082,Marriage and divorce,Simone,Luca,,,,draft
+Q083,Marriage and divorce,Luca,Simone,,,,draft
+Q084,Marriage and divorce,Simone,Luca,,,,draft
+Q085,Marriage and divorce,Luca,Simone,,,,draft
+Q086,Marriage and divorce,Simone,Luca,,,,draft
+Q087,Marriage and divorce,Luca,Simone,,,,draft
+Q088,Marriage and divorce,Simone,Luca,,,,draft
+Q089,Marriage and divorce,Luca,Simone,,,,draft
+Q090,Marriage and divorce,Simone,Luca,,,,draft
+Q091,Marriage and divorce,Luca,Simone,,,,draft
+Q092,Marriage and divorce,Simone,Luca,,,,draft
+Q093,Marriage and divorce,Luca,Simone,,,,draft
+Q094,Marriage and divorce,Simone,Luca,,,,draft
+Q095,Marriage and divorce,Luca,Simone,,,,draft
+Q096,Marriage and divorce,Simone,Luca,,,,draft
+Q097,Marriage and divorce,Luca,Simone,,,,draft
+Q098,Marriage and divorce,Simone,Luca,,,,draft
+Q099,Marriage and divorce,Luca,Simone,,,,draft
+Q100,Marriage and divorce,Simone,Luca,,,,draft
+Q101,Inheritance,Luca,Simone,,,,draft
+Q102,Inheritance,Simone,Luca,,,,draft
+Q103,Inheritance,Luca,Simone,,,,draft
+Q104,Inheritance,Simone,Luca,,,,draft
+Q105,Inheritance,Luca,Simone,,,,draft
+Q106,Inheritance,Simone,Luca,,,,draft
+Q107,Inheritance,Luca,Simone,,,,draft
+Q108,Inheritance,Simone,Luca,,,,draft
+Q109,Inheritance,Luca,Simone,,,,draft
+Q110,Inheritance,Simone,Luca,,,,draft
+Q111,Inheritance,Luca,Simone,,,,draft
+Q112,Inheritance,Simone,Luca,,,,draft
+Q113,Inheritance,Luca,Simone,,,,draft
+Q114,Inheritance,Simone,Luca,,,,draft
+Q115,Inheritance,Luca,Simone,,,,draft
+Q116,Inheritance,Simone,Luca,,,,draft
+Q117,Inheritance,Luca,Simone,,,,draft
+Q118,Inheritance,Simone,Luca,,,,draft
+Q119,Inheritance,Luca,Simone,,,,draft
+Q120,Inheritance,Simone,Luca,,,,draft
+Q121,Inheritance,Luca,Simone,,,,draft
+Q122,Inheritance,Simone,Luca,,,,draft
+Q123,Inheritance,Luca,Simone,,,,draft
+Q124,Inheritance,Simone,Luca,,,,draft
+Q125,Inheritance,Luca,Simone,,,,draft
+Q126,Property and neighbours,Simone,Luca,,,,draft
+Q127,Property and neighbours,Luca,Simone,,,,draft
+Q128,Property and neighbours,Simone,Luca,,,,draft
+Q129,Property and neighbours,Luca,Simone,,,,draft
+Q130,Property and neighbours,Simone,Luca,,,,draft
+Q131,Property and neighbours,Luca,Simone,,,,draft
+Q132,Property and neighbours,Simone,Luca,,,,draft
+Q133,Property and neighbours,Luca,Simone,,,,draft
+Q134,Property and neighbours,Simone,Luca,,,,draft
+Q135,Property and neighbours,Luca,Simone,,,,draft
+Q136,Property and neighbours,Simone,Luca,,,,draft
+Q137,Property and neighbours,Luca,Simone,,,,draft
+Q138,Property and neighbours,Simone,Luca,,,,draft
+Q139,Property and neighbours,Luca,Simone,,,,draft
+Q140,Property and neighbours,Simone,Luca,,,,draft
+Q141,Property and neighbours,Luca,Simone,,,,draft
+Q142,Property and neighbours,Simone,Luca,,,,draft
+Q143,Property and neighbours,Luca,Simone,,,,draft
+Q144,Property and neighbours,Simone,Luca,,,,draft
+Q145,Property and neighbours,Luca,Simone,,,,draft
+Q146,Property and neighbours,Simone,Luca,,,,draft
+Q147,Property and neighbours,Luca,Simone,,,,draft
+Q148,Property and neighbours,Simone,Luca,,,,draft
+Q149,Property and neighbours,Luca,Simone,,,,draft
+Q150,Property and neighbours,Simone,Luca,,,,draft
