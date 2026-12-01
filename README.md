@@ -56,3 +56,8 @@ python3 scripts/baseline.py evaluate data/question_draft.csv --ids Q001 Q003
 The last command is a draft smoke test. For the experiment, pass the reviewed development CSV without the ID filter. Recall at 1, 3, 5, 10 and 20 counts the fraction of questions with at least one exact gold article ID among the first k results.
 
 The first run indexed 2,757 articles. Both smoke-test questions retrieved their draft gold article at rank 1 (Q001 and Q003).
+
+Run `python3 scripts/check_scorer.py` to reproduce the Milestone 1 scorer check.
+It uses fixed predictions and the baseline's article-ID scoring function.
+The exact ID scores 1 and the near miss scores 0. The run output is saved in
+`data/2026-12-01/scorer-check.txt`.

@@ -1,0 +1,2 @@
+Q022  gold=CO:336c  prediction=CO:336c  expected=1  score=1
+Q022  gold=CO:336c  prediction=CO:336  expected=0  score=0

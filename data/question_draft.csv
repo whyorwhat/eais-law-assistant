@@ -1,151 +1,151 @@
-id,topic,author,reviewer,question,gold_article_ids,source_url,review_status
-Q001,Employment,Luca,Simone,"I'm applying for a flat. Can I ask my boss for a letter confirming my job and how long I've worked there, without an assessment of my work?",CO:330a,,draft
-Q002,Employment,Simone,Luca,,,,draft
-Q003,Employment,Luca,Simone,"I'm staying in my job, but my boss wants to pay me for my last week of holiday instead of letting me take it. Is that allowed?",CO:329d,,draft
-Q004,Employment,Simone,Luca,,,,draft
-Q005,Employment,Luca,Simone,My manager sent me to a client's office by train. Can the company make me pay the fare because my contract says work travel is at my expense?,CO:327a,,draft
-Q006,Employment,Simone,Luca,,,,draft
-Q007,Employment,Luca,Simone,I missed a week of my trial period because I was sick. Does that move the end of my trial period?,CO:335b,,draft
-Q008,Employment,Simone,Luca,,,,draft
-Q009,Employment,Luca,Simone,"My wages arrive every month, but I've never received a payslip. Can I ask for one?",CO:323b,,draft
-Q010,Employment,Simone,Luca,,,,draft
-Q011,Employment,Luca,Simone,I work for a bakery. Can I take paid weekend shifts for its direct competitor if that would hurt my employer's business?,CO:321a,,draft
-Q012,Employment,Simone,Luca,,,,draft
-Q013,Employment,Luca,Simone,I worked extra hours at my manager's request. Can the company give me afternoons off instead of paying for those hours without asking me first?,CO:321c,,draft
-Q014,Employment,Simone,Luca,,,,draft
-Q015,Employment,Luca,Simone,"I've been in my first job for six months and now I'm off sick. If my employer has no sick-pay insurance or special agreement, how long must they keep paying me this year?",CO:324a,,draft
-Q016,Employment,Simone,Luca,,,,draft
-Q017,Employment,Luca,Simone,"My new boss expects me to bring my own tools. We never agreed on that, and it isn't usual in my trade. Who is supposed to supply them?",CO:327,,draft
-Q018,Employment,Simone,Luca,,,,draft
-Q019,Employment,Luca,Simone,My employer wants to keep a file about my private hobbies. Can it collect that information if it has nothing to do with my job?,CO:328b,,draft
-Q020,Employment,Simone,Luca,,,,draft
-Q021,Employment,Luca,Simone,I'm 19 and have worked full time for a whole year. What's the least holiday my employer can give me for that year?,CO:329a,,draft
-Q022,Employment,Simone,Luca,,,,draft
-Q023,Employment,Luca,Simone,"I've worked at the same shop for four years. If no special notice arrangements apply, how much notice do I have to give to leave?",CO:335c,,draft
-Q024,Employment,Simone,Luca,,,,draft
-Q025,Employment,Luca,Simone,My boss fired me on the spot and only told me why over the phone. Can I insist on getting the reasons in writing?,CO:337,,draft
-Q026,Renting,Simone,Luca,,,,draft
-Q027,Renting,Luca,Simone,"The day my flat lease starts, the landlord says the place still isn't fit to live in. What condition was it supposed to be in when I got the keys?",CO:256,,draft
-Q028,Renting,Simone,Luca,,,,draft
-Q029,Renting,Luca,Simone,My landlord sent a separate bill for a service that we never agreed I'd pay for. Do I owe it just because I use the building?,CO:257a,,draft
-Q030,Renting,Simone,Luca,,,,draft
-Q031,Renting,Luca,Simone,I paid a cash deposit on my flat. Can the landlord keep it in their personal bank account?,CO:257e,,draft
-Q032,Renting,Simone,Luca,,,,draft
-Q033,Renting,Luca,Simone,I noticed a leaking pipe that wasn't mine to repair and didn't tell my landlord. Could I have to pay for the extra damage the delay caused?,CO:257g,,draft
-Q034,Renting,Simone,Luca,,,,draft
-Q035,Renting,Luca,Simone,My landlord wants to bring prospective tenants through the flat. Do they have to give me advance notice and take my schedule into account?,CO:257h,,draft
-Q036,Renting,Simone,Luca,,,,draft
-Q037,Renting,Luca,Simone,"The bathroom drain just needs routine cleaning. As a tenant, am I responsible for that small job?",CO:259,,draft
-Q038,Renting,Simone,Luca,,,,draft
-Q039,Renting,Luca,Simone,My landlord said over the phone that I could knock down a partition in my rented shop. Do I need their permission in writing before starting?,CO:260a,,draft
-Q040,Renting,Simone,Luca,,,,draft
-Q041,Renting,Luca,Simone,I'd like to rent my spare room to a friend and have told my landlord all the terms. On what grounds can they refuse?,CO:262,,draft
-Q042,Renting,Simone,Luca,,,,draft
-Q043,Renting,Luca,Simone,"I'm moving out before my lease ends. If I find someone who can pay and will take the flat on the same terms, when can I stop paying rent?",CO:264,,draft
-Q044,Renting,Simone,Luca,,,,draft
-Q045,Renting,Luca,Simone,My landlord sent an ordinary letter ending my flat lease. Were they supposed to use a particular form?,CO:266l,,draft
-Q046,Renting,Simone,Luca,,,,draft
-Q047,Renting,Luca,Simone,"After years of normal use, the carpet in my rented flat looks worn. Am I expected to return the flat looking brand new?",CO:267,,draft
-Q048,Renting,Simone,Luca,,,,draft
-Q049,Renting,Luca,Simone,My landlord gave me notice because I asked in good faith for repairs covered by my lease. Can I challenge being made to leave for that reason?,CO:271a,,draft
-Q050,Renting,Simone,Luca,,,,draft
-Q051,Buying and selling,Luca,Simone,I'm buying a second-hand desk. We agreed on the price but never discussed paying early. Can the seller normally expect payment before handing it over?,CO:184,,draft
-Q052,Buying and selling,Simone,Luca,,,,draft
-Q053,Buying and selling,Luca,Simone,"I bought a particular antique clock and arranged to collect it later. If it breaks by pure accident before collection, who normally bears that risk?",CO:185,,draft
-Q054,Buying and selling,Simone,Luca,,,,draft
-Q055,Buying and selling,Luca,Simone,"I agreed to collect a cabinet at the seller's workshop, then asked for it to be shipped to my home. Who normally pays for that extra transport?",CO:189,,draft
-Q056,Buying and selling,Simone,Luca,,,,draft
-Q057,Buying and selling,Luca,Simone,"My shop ordered seasonal stock for delivery by a fixed date and the supplier missed it. If I still want the stock, do I need to tell them straight away?",CO:190,,draft
-Q058,Buying and selling,Simone,Luca,,,,draft
-Q059,Buying and selling,Luca,Simone,I bought a camera without knowing someone else already had a right to take it back. Is the seller responsible if that person claims it from me?,CO:192,,draft
-Q060,Buying and selling,Simone,Luca,,,,draft
-Q061,Buying and selling,Luca,Simone,,,,draft
-Q062,Buying and selling,Simone,Luca,,,,draft
-Q063,Buying and selling,Luca,Simone,,,,draft
-Q064,Buying and selling,Simone,Luca,,,,draft
-Q065,Buying and selling,Luca,Simone,,,,draft
-Q066,Buying and selling,Simone,Luca,,,,draft
-Q067,Buying and selling,Luca,Simone,,,,draft
-Q068,Buying and selling,Simone,Luca,,,,draft
-Q069,Buying and selling,Luca,Simone,,,,draft
-Q070,Buying and selling,Simone,Luca,,,,draft
-Q071,Buying and selling,Luca,Simone,,,,draft
-Q072,Buying and selling,Simone,Luca,,,,draft
-Q073,Buying and selling,Luca,Simone,,,,draft
-Q074,Buying and selling,Simone,Luca,,,,draft
-Q075,Buying and selling,Luca,Simone,,,,draft
-Q076,Marriage and divorce,Simone,Luca,,,,draft
-Q077,Marriage and divorce,Luca,Simone,,,,draft
-Q078,Marriage and divorce,Simone,Luca,,,,draft
-Q079,Marriage and divorce,Luca,Simone,,,,draft
-Q080,Marriage and divorce,Simone,Luca,,,,draft
-Q081,Marriage and divorce,Luca,Simone,,,,draft
-Q082,Marriage and divorce,Simone,Luca,,,,draft
-Q083,Marriage and divorce,Luca,Simone,,,,draft
-Q084,Marriage and divorce,Simone,Luca,,,,draft
-Q085,Marriage and divorce,Luca,Simone,,,,draft
-Q086,Marriage and divorce,Simone,Luca,,,,draft
-Q087,Marriage and divorce,Luca,Simone,,,,draft
-Q088,Marriage and divorce,Simone,Luca,,,,draft
-Q089,Marriage and divorce,Luca,Simone,,,,draft
-Q090,Marriage and divorce,Simone,Luca,,,,draft
-Q091,Marriage and divorce,Luca,Simone,,,,draft
-Q092,Marriage and divorce,Simone,Luca,,,,draft
-Q093,Marriage and divorce,Luca,Simone,,,,draft
-Q094,Marriage and divorce,Simone,Luca,,,,draft
-Q095,Marriage and divorce,Luca,Simone,,,,draft
-Q096,Marriage and divorce,Simone,Luca,,,,draft
-Q097,Marriage and divorce,Luca,Simone,,,,draft
-Q098,Marriage and divorce,Simone,Luca,,,,draft
-Q099,Marriage and divorce,Luca,Simone,,,,draft
-Q100,Marriage and divorce,Simone,Luca,,,,draft
-Q101,Inheritance,Luca,Simone,,,,draft
-Q102,Inheritance,Simone,Luca,,,,draft
-Q103,Inheritance,Luca,Simone,,,,draft
-Q104,Inheritance,Simone,Luca,,,,draft
-Q105,Inheritance,Luca,Simone,,,,draft
-Q106,Inheritance,Simone,Luca,,,,draft
-Q107,Inheritance,Luca,Simone,,,,draft
-Q108,Inheritance,Simone,Luca,,,,draft
-Q109,Inheritance,Luca,Simone,,,,draft
-Q110,Inheritance,Simone,Luca,,,,draft
-Q111,Inheritance,Luca,Simone,,,,draft
-Q112,Inheritance,Simone,Luca,,,,draft
-Q113,Inheritance,Luca,Simone,,,,draft
-Q114,Inheritance,Simone,Luca,,,,draft
-Q115,Inheritance,Luca,Simone,,,,draft
-Q116,Inheritance,Simone,Luca,,,,draft
-Q117,Inheritance,Luca,Simone,,,,draft
-Q118,Inheritance,Simone,Luca,,,,draft
-Q119,Inheritance,Luca,Simone,,,,draft
-Q120,Inheritance,Simone,Luca,,,,draft
-Q121,Inheritance,Luca,Simone,,,,draft
-Q122,Inheritance,Simone,Luca,,,,draft
-Q123,Inheritance,Luca,Simone,,,,draft
-Q124,Inheritance,Simone,Luca,,,,draft
-Q125,Inheritance,Luca,Simone,,,,draft
-Q126,Property and neighbours,Simone,Luca,,,,draft
-Q127,Property and neighbours,Luca,Simone,,,,draft
-Q128,Property and neighbours,Simone,Luca,,,,draft
-Q129,Property and neighbours,Luca,Simone,,,,draft
-Q130,Property and neighbours,Simone,Luca,,,,draft
-Q131,Property and neighbours,Luca,Simone,,,,draft
-Q132,Property and neighbours,Simone,Luca,,,,draft
-Q133,Property and neighbours,Luca,Simone,,,,draft
-Q134,Property and neighbours,Simone,Luca,,,,draft
-Q135,Property and neighbours,Luca,Simone,,,,draft
-Q136,Property and neighbours,Simone,Luca,,,,draft
-Q137,Property and neighbours,Luca,Simone,,,,draft
-Q138,Property and neighbours,Simone,Luca,,,,draft
-Q139,Property and neighbours,Luca,Simone,,,,draft
-Q140,Property and neighbours,Simone,Luca,,,,draft
-Q141,Property and neighbours,Luca,Simone,,,,draft
-Q142,Property and neighbours,Simone,Luca,,,,draft
-Q143,Property and neighbours,Luca,Simone,,,,draft
-Q144,Property and neighbours,Simone,Luca,,,,draft
-Q145,Property and neighbours,Luca,Simone,,,,draft
-Q146,Property and neighbours,Simone,Luca,,,,draft
-Q147,Property and neighbours,Luca,Simone,,,,draft
-Q148,Property and neighbours,Simone,Luca,,,,draft
-Q149,Property and neighbours,Luca,Simone,,,,draft
-Q150,Property and neighbours,Simone,Luca,,,,draft
+id,topic,author,reviewer,question,gold_article_ids,source_url
+Q001,Employment,Luca,Simone,"I'm applying to rent a flat. Can I ask my boss for a letter saying what I do and how long I've worked there?",CO:330a,""
+Q002,Employment,Simone,Luca,"I've worked shifts at a café for a month with the owner's approval. Can we have an employment contract even though we never signed one?",CO:320,""
+Q003,Employment,Luca,Simone,"I'm staying in my job, but my boss wants to pay me for my last week of holiday instead of letting me take it. Is that allowed?",CO:329d,""
+Q004,Employment,Simone,Luca,"I'm scheduled to work on Friday. Can I send my cousin in my place if the shop never agreed to substitutes?",CO:321,""
+Q005,Employment,Luca,Simone,"My manager sent me to a client's office by train. Can the company make me pay the fare because my contract says work travel is at my expense?",CO:327a,""
+Q006,Employment,Simone,Luca,"I pack orders in a warehouse. Can my manager tell me how to pack them if my contract doesn't specify a method?",CO:321d,""
+Q007,Employment,Luca,Simone,"I missed a week of my trial period because I was sick. Does that move the end of my trial period?",CO:335b,""
+Q008,Employment,Simone,Luca,"I live and eat with the family that employs me. Do meals and lodging normally count as part of my pay?",CO:322,""
+Q009,Employment,Luca,Simone,"My wages arrive every month, but I've never received a payslip. Can I ask for one?",CO:323b,""
+Q010,Employment,Simone,Luca,"I need some of the money I've already earned to cover an emergency. When can I ask my employer for an advance?",CO:323,""
+Q011,Employment,Luca,Simone,"I work for a bakery. Can I take paid weekend shifts for its direct competitor if that would hurt my employer's business?",CO:321a,""
+Q012,Employment,Simone,Luca,"I used my own specialist tools with my boss's agreement. We never discussed payment and there's no local custom. Can I ask to be paid for their use?",CO:327,""
+Q013,Employment,Luca,Simone,"I worked extra hours at my manager's request. Can the company give me afternoons off instead of paying for those hours without asking me first?",CO:321c,""
+Q014,Employment,Simone,Luca,"I use my own van for deliveries with my manager's permission. Should the company cover any of the wear on the van as well as fuel?",CO:327b,""
+Q015,Employment,Luca,Simone,"I've worked here for six months and this is my first sick leave. With no special sick-pay arrangement, how many weeks of pay does the law guarantee if I stay off sick?",CO:324a,""
+Q016,Employment,Simone,Luca,"I told my supervisor a colleague was sexually harassing me. What responsibility does my employer have to protect me at work?",CO:328,""
+Q017,Employment,Luca,Simone,"My new boss expects me to bring my own tools. We never agreed on that, and it isn't usual in my trade. Who is supposed to supply them?",CO:327,""
+Q018,Employment,Simone,Luca,"I started halfway through the year and will leave after six months. How is my holiday allowance worked out for the time I actually worked?",CO:329a,""
+Q019,Employment,Luca,Simone,"My employer wants to keep a file about my private hobbies. Can it collect that information if it has nothing to do with my job?",CO:328b,""
+Q020,Employment,Simone,Luca,"My employer gave me notice ending my permanent job. Can I ask them to put the reason on paper?",CO:335,""
+Q021,Employment,Luca,Simone,"I'm 19 and have worked full time for a year. How much holiday am I entitled to at a minimum?",CO:329a,""
+Q022,Employment,Simone,Luca,"I've finished probation and I'm in my second year with this employer. If illness keeps me off work through no fault of my own, how long am I protected against dismissal with notice?",CO:336c,""
+Q023,Employment,Luca,Simone,"I've worked at the same shop for four years. If no special notice arrangements apply, how much notice do I have to give to leave?",CO:335c,""
+Q024,Employment,Simone,Luca,"I get paid for each shirt I sew at the workshop. Can I still be an employee?",CO:319,""
+Q025,Employment,Luca,Simone,"My boss fired me on the spot and only told me why over the phone. Can I insist on getting the reasons in writing?",CO:337,""
+Q026,Renting,Simone,Luca,"I'm collecting the keys to my new flat. Can I ask the landlord what the previous tenant paid?",CO:256a,""
+Q027,Renting,Luca,Simone,"My lease starts today, but the flat is unfit to live in. Was the landlord required to have it ready by today?",CO:256,""
+Q028,Renting,Simone,Luca,"My heating bill is high. Can I see the invoices the landlord used to calculate it?",CO:257b,""
+Q029,Renting,Luca,Simone,"My landlord sent a separate bill for a service that we never agreed I'd pay for. Do I owe it just because I use the building?",CO:257a,""
+Q030,Renting,Simone,Luca,"My lease gives no payment date and there's no local custom. When is each month's rent due?",CO:257c,""
+Q031,Renting,Luca,Simone,"I paid a cash deposit on my flat. Can the landlord keep it in their personal bank account?",CO:257e,""
+Q032,Renting,Simone,Luca,"My landlord wants four months' rent as a deposit for an unfurnished flat. Is that allowed?",CO:257e,""
+Q033,Renting,Luca,Simone,"I noticed a leaking pipe that wasn't mine to repair and didn't tell my landlord. Could I have to pay for the extra damage the delay caused?",CO:257g,""
+Q034,Renting,Simone,Luca,"A leak put one room out of use. The landlord knew about it for three weeks before fixing it. Can I claim lower rent for that period?",CO:259d,""
+Q035,Renting,Luca,Simone,"My landlord wants to show the flat to people who might rent it. Do they have to tell me in advance and take my schedule into account?",CO:257h,""
+Q036,Renting,Simone,Luca,"My landlord sold the building halfway through my lease. Does the buyer take over my lease automatically?",CO:261,""
+Q037,Renting,Luca,Simone,"The bathroom drain needs routine cleaning. As a tenant, am I responsible for that small job?",CO:259,""
+Q038,Renting,Simone,Luca,"I'm selling my café and want the buyer to take over the shop lease. Can my landlord refuse just because they'd prefer a different tenant?",CO:263,""
+Q039,Renting,Luca,Simone,"My landlord said over the phone that I could remove a partition in my rented shop. Do I need that permission in writing?",CO:260a,""
+Q040,Renting,Simone,Luca,"I sent notice too late to end my open-ended lease on the date I wanted. Does it still count for the next date?",CO:266a,""
+Q041,Renting,Luca,Simone,"I'd like to rent my spare room to a friend and have told my landlord all the terms. On what grounds can they refuse?",CO:262,""
+Q042,Renting,Simone,Luca,"My flat lease has no end date or special notice period. How much notice do I need to give before moving out?",CO:266c,""
+Q043,Renting,Luca,Simone,"I'm moving out before my lease ends. If I find someone who can pay and will take the flat on the same terms, when can I stop paying rent?",CO:264,""
+Q044,Renting,Simone,Luca,"I rent a parking space separately from my flat. With no special agreement, how much notice do I need to give it up?",CO:266e,""
+Q045,Renting,Luca,Simone,"My landlord sent an ordinary letter ending my flat lease. Were they supposed to use a particular form?",CO:266l,""
+Q046,Renting,Simone,Luca,"My dad died before his flat lease ended. Can we, as his heirs, give notice to end it early?",CO:266i,""
+Q047,Renting,Luca,Simone,"The carpet in my rented flat looks worn after years of normal use. Do I have to replace it when I move out?",CO:267,""
+Q048,Renting,Simone,Luca,"When I returned the keys, my landlord saw a broken cupboard door but said nothing. Can they wait a month to tell me they hold me responsible?",CO:267a,""
+Q049,Renting,Luca,Simone,"My landlord gave me notice to leave because I asked in good faith for repairs covered by my lease. Can I challenge being made to leave for that reason?",CO:271a,""
+Q050,Renting,Simone,Luca,"I received notice ending my flat lease yesterday. Where do I challenge it and how long do I have to do it?",CO:273,""
+Q051,Buying and selling,Luca,Simone,"I'm buying a second-hand desk. We agreed on the price but never discussed paying early. Can the seller normally expect payment before handing it over?",CO:184,""
+Q052,Buying and selling,Simone,Luca,"I bought fabric by the metre. Who normally pays to have it measured?",CO:188,""
+Q053,Buying and selling,Luca,Simone,"I bought a particular antique clock and arranged to collect it later. If it breaks by pure accident before collection, who normally bears that risk?",CO:185,""
+Q054,Buying and selling,Simone,Luca,"My supplier didn't deliver the flour I ordered for my bakery. I paid more to buy the same flour elsewhere in good faith. Can I claim the difference?",CO:191,""
+Q055,Buying and selling,Luca,Simone,"I agreed to collect a cabinet at the seller's workshop, then asked for it to be shipped to my home. Who normally pays for that extra transport?",CO:189,""
+Q056,Buying and selling,Simone,Luca,"I bought a goat with a health problem. The farmer gave no written guarantee and didn't deceive me. Is the farmer responsible under the usual sales warranty?",CO:198,""
+Q057,Buying and selling,Luca,Simone,"My shop ordered seasonal stock for delivery by a fixed date and the supplier missed it. If I still want the stock, do I need to tell them straight away?",CO:190,""
+Q058,Buying and selling,Simone,Luca,"The seller knew the car had flood damage and hid it. Can they rely on the contract saying they give no warranty?",CO:199,""
+Q059,Buying and selling,Luca,Simone,"I bought a camera unaware that someone else owned it. If the owner takes it back, is the seller responsible?",CO:192,""
+Q060,Buying and selling,Simone,Luca,"A damaged machine arrived from another town. The seller has no one here to receive it. Can I simply ship it straight back after complaining?",CO:204,""
+Q061,Buying and selling,Luca,Simone,"I bought a used oven that was advertised as working but never heated up. Can the seller avoid responsibility by saying they didn’t know?",CO:197,""
+Q062,Buying and selling,Simone,Luca,"A fault in the machine I bought caused it to break beyond repair. Can I still cancel the sale because of that fault?",CO:207,""
+Q063,Buying and selling,Luca,Simone,"I bought a table after the seller showed me a crack in the top. Can I make a warranty claim over that same crack now?",CO:200,""
+Q064,Buying and selling,Simone,Luca,"My restaurant placed a firm order for potatoes without naming a price. Which market price normally applies?",CO:212,""
+Q065,Buying and selling,Luca,Simone,"My new tent looked fine when it arrived. The first time it rained, I found a hidden leak. How soon do I need to tell the seller?",CO:201,""
+Q066,Buying and selling,Simone,Luca,"I collected a cabinet I bought today. We never agreed on a payment date. When do I have to pay?",CO:213,""
+Q067,Buying and selling,Luca,Simone,"Can a seller who deliberately hid a fault reject my claim just because I reported it late?",CO:203,""
+Q068,Buying and selling,Simone,Luca,"A customer missed an agreed advance payment. If I decide to cancel the sale, how quickly must I tell them?",CO:214,""
+Q069,Buying and selling,Luca,Simone,"My new wardrobe has a faulty door. I'd like to keep it. Can I ask for a price reduction to reflect what it's worth with the fault?",CO:205,""
+Q070,Buying and selling,Simone,Luca,"The land register gives the size of my plot from an official survey, but the plot is smaller. Does the seller owe me compensation if they never guaranteed its size?",CO:219,""
+Q071,Buying and selling,Luca,Simone,"I ordered 100 identical plain white tiles and the batch is defective. Can I ask the seller for another 100 of the same kind?",CO:206,""
+Q072,Buying and selling,Simone,Luca,"The fabric I ordered doesn't match the sample the seller left with me. In court, is my word enough to identify the original sample?",CO:222,""
+Q073,Buying and selling,Luca,Simone,"My purchase was cancelled because the machine was defective. When the seller refunds the price, do they also owe interest?",CO:208,""
+Q074,Buying and selling,Simone,Luca,"I'm buying coffee beans by weight. If there's no special agreement or trade custom, do I pay for the weight of the sacks too?",CO:212,""
+Q075,Buying and selling,Luca,Simone,"The printer I ordered is ready for collection exactly as agreed. If we never set a collection period and there's no usual practice, how soon must I take it?",CO:211,""
+Q076,Marriage and divorce,Simone,Luca,"Our religious wedding is booked before our civil ceremony. Can the ceremonies take place in that order?",CC:97,""
+Q077,Marriage and divorce,Luca,Simone,"I promised my partner we'd get married, but I've changed my mind. Can they take me to court to make me go through with the wedding?",CC:90,""
+Q078,Marriage and divorce,Simone,Luca,"My partner and I live in different towns. Which registry office can we use to start the marriage paperwork?",CC:98,""
+Q079,Marriage and divorce,Luca,Simone,"I gave my fiancé a valuable painting to celebrate our engagement. We've called off the wedding. Can I ask for the painting back?",CC:91,""
+Q080,Marriage and divorce,Simone,Luca,"The registry office told us our marriage paperwork is complete. How long can we wait before holding the wedding?",CC:100,""
+Q081,Marriage and divorce,Luca,Simone,"I paid a non-refundable deposit for our wedding venue before my partner called off the engagement. Can I ask them to cover some of that cost?",CC:92,""
+Q082,Marriage and divorce,Simone,Luca,"Our only available wedding witnesses are my adult sister and my 16-year-old brother. Can they both serve?",CC:102,""
+Q083,Marriage and divorce,Luca,Simone,"I'm 17 and my partner is 19. Can we get married in Switzerland before my next birthday?",CC:94,""
+Q084,Marriage and divorce,Simone,Luca,"Can my marriage be annulled if I was forced to marry?",CC:105,""
+Q085,Marriage and divorce,Luca,Simone,"My partner and I have the same father but different mothers. Are we allowed to marry?",CC:95,""
+Q086,Marriage and divorce,Simone,Luca,"We both want a divorce but cannot agree what to do about the flat. Can we still file together and ask the court to settle that issue?",CC:112,""
+Q087,Marriage and divorce,Luca,Simone,"I'm getting married again after a divorce. Do I have to show the registry office that my first marriage ended?",CC:96,""
+Q088,Marriage and divorce,Simone,Luca,"I left my spouse six months ago because their abuse made it impossible to stay married. Can I file for divorce now even if they refuse?",CC:115,""
+Q089,Marriage and divorce,Luca,Simone,"We've filed for divorce together and agreed on everything, including childcare. Will the judge hear each of us separately?",CC:111,""
+Q090,Marriage and divorce,Simone,Luca,"After my divorce I kept my married name for several years. Can I still go back to my previous surname through the registry office?",CC:119,""
+Q091,Marriage and divorce,Luca,Simone,"My spouse wants to stay married. We've lived apart for two full years. Can I now file for divorce on my own?",CC:114,""
+Q092,Marriage and divorce,Simone,Luca,"My spouse earns our income and I care for our children. Does my unpaid work count toward my share of supporting the family?",CC:163,""
+Q093,Marriage and divorce,Luca,Simone,"My spouse says looking after our children is entirely my job. Does marriage give us both a duty to care for them?",CC:159,""
+Q094,Marriage and divorce,Simone,Luca,"I look after our children full time. Can I ask my employed spouse for money for my own use beyond the household budget?",CC:164,""
+Q095,Marriage and divorce,Luca,Simone,"We're keeping our own surnames when we marry. How do we choose which surname our children will have?",CC:160,""
+Q096,Marriage and divorce,Simone,Luca,"I worked unpaid in my spouse's shop for years, far beyond my share of supporting the family. There was no separate agreement for this work. Can I claim compensation?",CC:165,""
+Q097,Marriage and divorce,Luca,Simone,"My wife has picked a new town for us to live in. Can she decide on her own where we'll make our family home?",CC:162,""
+Q098,Marriage and divorce,Simone,Luca,"My spouse and I live together. Can the shop ask me to pay for groceries my spouse bought on credit for our family?",CC:166,""
+Q099,Marriage and divorce,Luca,Simone,"The family flat belongs to my husband. Can he sell it without my express consent?",CC:169,""
+Q100,Marriage and divorce,Simone,Luca,"My spouse won't tell me what they owe. Can I ask a judge to make them show the financial records?",CC:170,""
+Q101,Inheritance,Luca,Simone,"My widowed father died without a will. He had two children, my sister and me. She died before him and left two children. How is his estate divided between me and her children?",CC:457,""
+Q102,Inheritance,Simone,Luca,"A friend died without a will. His four grandparents are his only surviving relatives, and he had no spouse or registered partner. How do they split his estate?",CC:459,""
+Q103,Inheritance,Luca,Simone,"My brother never had children and died without a will, a spouse or a registered partner. Both our parents are alive. Who inherits?",CC:458,""
+Q104,Inheritance,Simone,Luca,"I'm related to someone who died without a will only through a shared great-grandparent. Is that close enough to inherit as a relative?",CC:460,""
+Q105,Inheritance,Luca,Simone,"My wife died without a will and left two children. What share of her estate goes to me as her surviving spouse?",CC:462,""
+Q106,Inheritance,Simone,Luca,"My neighbour died leaving no will and no heirs. Who receives the estate?",CC:466,""
+Q107,Inheritance,Luca,Simone,"I'll soon be 18. Apart from my age, what decides whether I can make my own will?",CC:467,""
+Q108,Inheritance,Simone,Luca,"I've never had children and have no spouse or registered partner. Can I leave everything to a friend even though my parents are alive?",CC:470,""
+Q109,Inheritance,Luca,Simone,"I want to leave a will. What forms of will does Swiss law recognise?",CC:498,""
+Q110,Inheritance,Simone,Luca,"If I write a will, what fraction of my daughter's usual inheritance is she still entitled to?",CC:471,""
+Q111,Inheritance,Luca,Simone,"I typed my will at home, then dated and signed it by hand. Is that enough to make it valid without a notary?",CC:505,""
+Q112,Inheritance,Simone,Luca,"Mum's will deals with her house but says nothing about the rest of her property. Who inherits the part she left out?",CC:481,""
+Q113,Inheritance,Luca,Simone,"An avalanche left my uncle trapped, unable to write or reach a notary. How many witnesses must be there together when he tells them his final wishes?",CC:506,""
+Q114,Inheritance,Simone,Luca,"My aunt's will gives me one quarter of everything she owns without calling me an heir. Does that wording make me an heir?",CC:483,""
+Q115,Inheritance,Luca,Simone,"I want to cancel just one gift in my will and keep the rest. Can I revoke only that part?",CC:509,""
+Q116,Inheritance,Simone,Luca,"I'd like a friend to receive my violin without making them an heir to the rest of my property. Can I do that in my will?",CC:484,""
+Q117,Inheritance,Luca,Simone,"My mother died owing money on a loan. If I inherit her estate, what happens to that debt?",CC:560,""
+Q118,Inheritance,Simone,Luca,"I'm making a will before a notary. How many witnesses need to be there?",CC:499,""
+Q119,Inheritance,Luca,Simone,"My aunt's will names me as an heir. Can I turn down the inheritance?",CC:566,""
+Q120,Inheritance,Simone,Luca,"Can my sister act as a witness when I make my will before a notary if I'm leaving her nothing?",CC:503,""
+Q121,Inheritance,Luca,Simone,"I just received official notice that my aunt named me as an heir. How long do I have to turn down the inheritance?",CC:567,""
+Q122,Inheritance,Simone,Luca,"I deliberately tore up the original of my handwritten will to cancel it. Can that revoke it?",CC:510,""
+Q123,Inheritance,Luca,Simone,"Dad died without a will. My siblings accept their shares, but I turn mine down. How does the law decide who gets my share?",CC:572,""
+Q124,Inheritance,Simone,Luca,"Dad’s will says I inherit his property first and must later pass it to my sister. Does anyone have to make a list of that property?",CC:490,""
+Q125,Inheritance,Luca,Simone,"My siblings and I inherited our mother's paintings and haven't divided them yet. Can one sibling sell a painting without authority from the others?",CC:602,""
+Q126,Property and neighbours,Simone,Luca,"If I sell my tractor, are its accessories included unless we agree otherwise?",CC:644,""
+Q127,Property and neighbours,Luca,Simone,"My former flatmate refuses to return my bicycle and has no right to keep it. Can I demand it back?",CC:641,""
+Q128,Property and neighbours,Simone,Luca,"Three of us bought a boat together and never specified our shares. How much of it does each of us own?",CC:646,""
+Q129,Property and neighbours,Luca,Simone,"If I own a watch, do I also own its built-in parts that can't be removed without damaging it?",CC:642,""
+Q130,Property and neighbours,Simone,Luca,"I own a quarter of a shared driveway but paid its whole maintenance bill. Can I recover the other owners' shares?",CC:649,""
+Q131,Property and neighbours,Luca,Simone,"Can I arrange the usual harvest on a field I co-own if we have no special agreement about running it?",CC:647a,""
+Q132,Property and neighbours,Simone,Luca,"My sister and I co-own a painting. We never agreed to keep it together. Can I ask to end the arrangement?",CC:650,""
+Q133,Property and neighbours,Luca,Simone,"My brothers and I own a holiday cottage together. We've never agreed on special voting rules. Can two of us sell the whole cottage if the third objects?",CC:648,""
+Q134,Property and neighbours,Simone,Luca,"Can a share in a jointly owned plot itself count as real estate?",CC:655,""
+Q135,Property and neighbours,Luca,Simone,"I inherited land, but the register still lists the previous owner. Can I transfer ownership to a buyer before I'm registered?",CC:656,""
+Q136,Property and neighbours,Simone,Luca,"I own a field. Does that give me rights to the ground beneath it however deep I go?",CC:667,""
+Q137,Property and neighbours,Luca,Simone,"My neighbour and I signed a letter agreeing that I'd buy a strip of her land. Is that enough to make the sale binding?",CC:657,""
+Q138,Property and neighbours,Simone,Luca,"My land is outside any official landslide zone. If a boundary stone and the land register map show different boundaries, which one is presumed correct?",CC:668,""
+Q139,Property and neighbours,Luca,Simone,"My neighbour is using his land in a way he has no right to, and my wall is about to crack. Can I ask a court to step in before that happens?",CC:679,""
+Q140,Property and neighbours,Simone,Luca,"A hedge marks the exact boundary between our gardens. With no evidence about who planted it, who is presumed to own it?",CC:670,""
+Q141,Property and neighbours,Luca,Simone,"My neighbour runs a workshop that makes our house vibrate. How does the law decide whether those vibrations are excessive for our neighbourhood?",CC:684,""
+Q142,Property and neighbours,Simone,Luca,"We each own half a plot. Before either of us sells, can we sign a private letter giving up our right to buy the other's share first?",CC:681b,""
+Q143,Property and neighbours,Luca,Simone,"Roots from next door are damaging my patio. I gave my neighbour a reasonable time to remove them, but they're still there. Can I cut them on my side?",CC:687,""
+Q144,Property and neighbours,Simone,Luca,"I need to put scaffolding in my neighbour's garden to repair my wall. Can my canton set rules about when I can enter?",CC:695,""
+Q145,Property and neighbours,Luca,Simone,"My plot has no adequate route to a public road. Can I require a neighbour to let me cross their land, and would I have to pay them?",CC:694,""
+Q146,Property and neighbours,Simone,Luca,"I want a fence entirely inside my own plot. Who normally pays for enclosing it?",CC:697,""
+Q147,Property and neighbours,Luca,Simone,"There's a privately owned wood near my home. Can I pick wild berries there if that's customary locally and no conservation order restricts access?",CC:699,""
+Q148,Property and neighbours,Simone,Luca,"The only way to escape falling rocks was to cross my neighbour's flower bed. Did my neighbour have to let me cross even if I might damage a few plants?",CC:701,""
+Q149,Property and neighbours,Luca,Simone,"A storm blew my garden furniture into a neighbour's field. Can the neighbour refuse to let me in to collect it?",CC:700,""
+Q150,Property and neighbours,Simone,Luca,"I own a plot of land. Can the municipality limit what I build there for fire safety?",CC:702,""
