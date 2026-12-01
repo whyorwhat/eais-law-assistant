@@ -39,3 +39,20 @@ Enter the exact corpus IDs of all articles accepted as correct, separated by
 a vertical bar if there are several. The other author checks the question and
 IDs against the pinned law and sets review_status to reviewed or revise.
 Resolve disagreements or replace the case before freezing the split.
+
+## Baseline retrieval
+
+Baseline A embeds each article body with bge-m3 through local Ollama and stores the vectors in SQLite. Each question uses the same model. We rank all articles by dot product, which gives cosine similarity for Ollama's unit-length embeddings. With this small corpus, exact search keeps the implementation simple.
+
+With Ollama running, use the following commands from the repository root:
+
+```sh
+ollama pull bge-m3
+python3 scripts/baseline.py index
+python3 scripts/baseline.py search "Can my employer pay me instead of giving me time off?"
+python3 scripts/baseline.py evaluate data/question_draft.csv --ids Q001 Q003
+```
+
+The last command is a draft smoke test. For the experiment, pass the reviewed development CSV without the ID filter. Recall at 1, 3, 5, 10 and 20 counts the fraction of questions with at least one exact gold article ID among the first k results.
+
+The first run indexed 2,757 articles. Both smoke-test questions retrieved their draft gold article at rank 1 (Q001 and Q003).
