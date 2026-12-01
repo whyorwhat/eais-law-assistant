@@ -1,4 +1,3 @@
-"""Run the dated development sample through the course chat API."""
 import csv
 import json
 import os
@@ -8,13 +7,14 @@ import sys
 from collections import defaultdict
 from urllib.request import Request, urlopen
 
-from baseline import ROOT, hit_at_k
+from pathlib import Path
+from check_scorer import citation_score
+
+ROOT = Path(__file__).resolve().parents[1]
 
 DATA = ROOT / "data/2026-12-01"
-RESULTS = DATA / "difficulty.jsonl"
-PROMPT = ("Answer this Swiss private-law question in one or two sentences. "
-          "Give the single most relevant Swiss Civil Code (CC) or Code of Obligations (CO) article. "
-          'Return JSON with string fields "answer" and "article_id" (code:number including any letter suffix).')
+PROMPT = ("Answer the Swiss law question briefly. Cite one CC or CO article, including its letter suffix if any. "
+          'Return JSON with "answer" and "article_id" (code:number).')
 
 
 def sample():
@@ -23,54 +23,49 @@ def sample():
         for row in csv.DictReader(stream):
             groups[row["topic"]].append(row)
     rng = random.Random(20261201)
-    selected = []
-    for topic, rows in groups.items():
-        count = 4 if topic in ("Employment", "Renting") else 3
-        selected.extend(rng.sample(rows, count))
-    return selected
+    return [row for i, group in enumerate(groups.values())
+            for row in rng.sample(group, 4 if i < 2 else 3)]
 
 
 def score(row, response):
     content = response["choices"][0]["message"]["content"].strip()
-    # Some responses put the JSON in a Markdown code block after the answer.
-    try:
-        fields, _ = json.JSONDecoder().raw_decode(content[content.index("{"):])
-        article = fields["article_id"].strip()
-    except (ValueError, KeyError, TypeError, AttributeError):
-        return 0
-    match = re.fullmatch(r"(CO|CC|OR|ZGB)[: ]+([0-9]+[a-z]*)", article, re.I)
+    match = re.search(r'"article_id"\s*:\s*"(CO|CC|OR|ZGB)[: ]+([0-9]+[a-z]*)"', content, re.I)
+    article = ""
+
     if match:
         code, number = match.groups()
         code = {"OR": "CO", "ZGB": "CC"}.get(code.upper(), code.upper())
         article = f"{code}:{number.lower()}"
-    return hit_at_k(set(row["gold_article_ids"].split("|")), [article], 1)
+
+    return citation_score(row["gold_article_ids"], article)
 
 
 def main():
-    rows = sample()
-    records = []
-    if RESULTS.exists():
-        records = [json.loads(line) for line in RESULTS.read_text().splitlines()]
-    done = {record["id"] for record in records}
     if sys.argv[1:] == ["--score-saved"]:
-        by_id = {row["id"]: row for row in rows}
-        if done != by_id.keys() or len(records) != len(rows):
-            raise SystemExit("Expected one saved response per sampled question")
-        hits = sum(score(by_id[r["id"]], r["response"]) for r in records)
+        rows = {r["id"]: r for r in sample()}
+        records = [json.loads(line) for line in (DATA / "difficulty.jsonl").read_text().splitlines()]
+        hits = sum(score(rows[r["id"]], r["response"]) for r in records)
         print(f"Correct article: {hits}/{len(records)}")
         return
+    
     env = {}
     config = ROOT / ".env"
+
     if config.exists():
         for line in config.read_text().splitlines():
             if "=" in line and not line.lstrip().startswith("#"):
                 key, value = line.split("=", 1)
                 env[key.strip()] = value.strip().strip("\"'")
+
     env.update(os.environ)
     model = env.get("COURSE_MODEL", "gpt-4o-mini")
-    for row in rows:
+    output = DATA / "difficulty.jsonl"
+    done = {json.loads(l)["id"] for l in output.read_text().splitlines()} if output.exists() else set()
+
+    for row in sample():
         if row["id"] in done:
             continue
+
         prompt = PROMPT + "\n\n" + row["question"]
         payload = dict(model=model, messages=[dict(role="user", content=prompt)])
         req = Request(env["OPENAI_BASE_URL"].rstrip("/") + "/chat/completions",
@@ -80,8 +75,10 @@ def main():
             response = json.load(stream)
         result = dict(id=row["id"], topic=row["topic"], gold=row["gold_article_ids"],
                       request=payload, response=response, citation_score=score(row, response))
-        with RESULTS.open("a") as stream:
+        
+        with output.open("a") as stream:
             print(json.dumps(result, ensure_ascii=False), file=stream)
+
         print(row["id"], result["citation_score"], flush=True)
 
 

@@ -41,10 +41,6 @@ def rank(index, question):
     return sorted(scores, key=lambda pair: (-pair[1], pair[0]))[:20]
 
 
-def hit_at_k(gold, ranked, k):
-    return int(bool(gold.intersection(ranked[:k])))
-
-
 def evaluate(index, path, ids):
     with path.open(newline="") as stream:
         rows = [r for r in csv.DictReader(stream) if not ids or r["id"] in ids]
@@ -59,7 +55,7 @@ def evaluate(index, path, ids):
         ranked = [article for article, _ in rank(index, row["question"])]
         print(row["id"], *ranked)
         for k in hits:
-            hits[k] += hit_at_k(gold, ranked, k)
+            hits[k] += bool(gold.intersection(ranked[:k]))
     for k, count in hits.items():
         print(f"Recall@{k} {count}/{len(rows)} = {count / len(rows):.3f}")
 

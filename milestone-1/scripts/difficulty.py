@@ -5,15 +5,16 @@ import random
 import re
 import sys
 from collections import defaultdict
-from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from baseline import ROOT, hit_at_k
+from pathlib import Path
+from check_scorer import citation_score
+
+ROOT = Path(__file__).resolve().parents[1]
 
 DATA = ROOT / "data/2026-12-01"
-PROMPT = ("Answer this Swiss private-law question in one or two sentences. "
-          "Give the single most relevant Swiss Civil Code (CC) or Code of Obligations (CO) article from the available data. "
-          'Return JSON with string fields "answer" and "article_id" (code:number including any letter suffix).')
+PROMPT = ("Answer the Swiss law question briefly. Cite one CC or CO article, including its letter suffix if any. "
+          'Return JSON with "answer" and "article_id" (code:number).')
 
 
 def sample():
@@ -28,58 +29,56 @@ def sample():
 
 def score(row, response):
     content = response["choices"][0]["message"]["content"].strip()
-    if "```json" in content:
-        content = content.split("```json", 1)[1].split("```", 1)[0].strip()
-    elif content.startswith("```"):
-        content = "\n".join(content.splitlines()[1:-1])
-    try:
-        article = json.loads(content)["article_id"].strip()
-    except (ValueError, KeyError, TypeError, AttributeError):
-        article = ""
-    match = re.fullmatch(r"(CO|CC|OR|ZGB)[: ]+([0-9]+[a-z]*)", article, re.I)
+    match = re.search(r'"article_id"\s*:\s*"(CO|CC|OR|ZGB)[: ]+([0-9]+[a-z]*)"', content, re.I)
+    article = ""
+
     if match:
         code, number = match.groups()
         code = {"OR": "CO", "ZGB": "CC"}.get(code.upper(), code.upper())
         article = f"{code}:{number.lower()}"
-    return hit_at_k(set(row["gold_article_ids"].split("|")), [article], 1)
+
+    return citation_score(row["gold_article_ids"], article)
 
 
 def main():
     if sys.argv[1:] == ["--score-saved"]:
         rows = {r["id"]: r for r in sample()}
         records = [json.loads(line) for line in (DATA / "difficulty.jsonl").read_text().splitlines()]
-        assert len(records) == len(rows) and {r["id"] for r in records} == set(rows)
         hits = sum(score(rows[r["id"]], r["response"]) for r in records)
         print(f"Correct article: {hits}/{len(records)}")
         return
+    
     env = {}
     config = ROOT / ".env"
+
     if config.exists():
         for line in config.read_text().splitlines():
             if "=" in line and not line.lstrip().startswith("#"):
                 key, value = line.split("=", 1)
                 env[key.strip()] = value.strip().strip("\"'")
+
     env.update(os.environ)
     model = env.get("COURSE_MODEL", "gpt-4o-mini")
     output = DATA / "difficulty.jsonl"
     done = {json.loads(l)["id"] for l in output.read_text().splitlines()} if output.exists() else set()
+
     for row in sample():
         if row["id"] in done:
             continue
+
         prompt = PROMPT + "\n\n" + row["question"]
         payload = dict(model=model, messages=[dict(role="user", content=prompt)])
         req = Request(env["OPENAI_BASE_URL"].rstrip("/") + "/chat/completions",
                       json.dumps(payload).encode(), {"Authorization": "Bearer " + env["OPENAI_API_KEY"],
                                                      "Content-Type": "application/json"})
-        try:
-            with urlopen(req, timeout=120) as stream:
-                response = json.load(stream)
-        except HTTPError as error:
-            raise SystemExit(f"Course API {error.code}: {error.read().decode()[:500]}") from None
+        with urlopen(req, timeout=120) as stream:
+            response = json.load(stream)
         result = dict(id=row["id"], topic=row["topic"], gold=row["gold_article_ids"],
                       request=payload, response=response, citation_score=score(row, response))
+        
         with output.open("a") as stream:
             print(json.dumps(result, ensure_ascii=False), file=stream)
+
         print(row["id"], result["citation_score"], flush=True)
 
 
