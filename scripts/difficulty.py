@@ -40,14 +40,7 @@ def score(row, response):
     return citation_score(row["gold_article_ids"], article)
 
 
-def main():
-    if sys.argv[1:] == ["--score-saved"]:
-        rows = {r["id"]: r for r in sample()}
-        records = [json.loads(line) for line in (DATA / "difficulty.jsonl").read_text().splitlines()]
-        hits = sum(score(rows[r["id"]], r["response"]) for r in records)
-        print(f"Correct article: {hits}/{len(records)}")
-        return
-    
+def model_env():
     env = {}
     config = ROOT / ".env"
 
@@ -58,6 +51,18 @@ def main():
                 env[key.strip()] = value.strip().strip("\"'")
 
     env.update(os.environ)
+    return env
+
+
+def main():
+    if sys.argv[1:] == ["--score-saved"]:
+        rows = {r["id"]: r for r in sample()}
+        records = [json.loads(line) for line in (DATA / "difficulty.jsonl").read_text().splitlines()]
+        hits = sum(score(rows[r["id"]], r["response"]) for r in records)
+        print(f"Correct article: {hits}/{len(records)}")
+        return
+    
+    env = model_env()
     model = env.get("COURSE_MODEL", "gpt-4o-mini")
     output = DATA / "difficulty.jsonl"
     done = {json.loads(l)["id"] for l in output.read_text().splitlines()} if output.exists() else set()
