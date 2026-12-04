@@ -2,6 +2,8 @@
 
 This system answers legal questions about Swiss private law by retrieving articles of the Civil Code and the Code of Obligations and writing a short answer that cites them. The experiment is described in [project-proposal.md](project-proposal.md).
 
+For the Milestone 2 submission, see [milestone-2/README.md](milestone-2/README.md). It covers the simple version, how to run it, and its failures grouped and counted.
+
 ## Law versions
 
 We use the English versions of both acts that were in force on 27 November 2026, as published on [Fedlex](https://www.fedlex.admin.ch). We downloaded them that day as Akoma Ntoso XML and never edit them.
