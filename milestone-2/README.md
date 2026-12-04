@@ -1,4 +1,4 @@
-# Milestone 2: the simple version
+# Swiss law assistant · Milestone 2: the simple version
 
 The simple version answers each question with one model call. It retrieves the top five articles with baseline A, which embeds them with bge-m3 through local Ollama. It then sends their text and the question to gpt-4o-mini at temperature 0 and asks for JSON with an answer and one article ID. The [main README](../README.md) describes the law texts and the question data, and the [proposal](../project-proposal.md) describes the experiment.
 
