@@ -1,6 +1,6 @@
 # Swiss law assistant implementation report
 
-As of 2 December 2026, the repository contains the frozen Milestone 1 evaluation data, a reproducible difficulty measurement, and a working article retriever. The end-to-end assistant and the comparison of retrieval configurations are still planned. The [README](README.md) contains the setup commands. Run results and costs are tracked in the [experiment log](EXPERIMENT_LOG.md).
+As of 4 December 2026, the repository contains the frozen Milestone 1 evaluation data, a reproducible difficulty measurement, and the simple version of the assistant. The simple version connects baseline A retrieval to answer generation. It has run twice on the development set, and every failure has been grouped by hand. The comparison of retrieval configurations is still planned. The [README](README.md) contains the setup commands. Run results and costs are tracked in the [experiment log](EXPERIMENT_LOG.md).
 
 ## Implementation history
 
@@ -11,7 +11,8 @@ As of 2 December 2026, the repository contains the frozen Milestone 1 evaluation
 | 29 Nov | Built the XML extractor and produced 2,757 article records. Each retains a citation ID, XML identifier, body and heading path. The extractor omits editorial footnotes and repeal-only placeholders and preserves scoped IDs for transitional provisions. Added a 150-row drafting sheet and filled the first 30 questions. | [Extractor](scripts/build_articles.py), commits `a70d74e`, `b01ee02`, `5a3fe9d` |
 | 1 Dec | Implemented baseline A. Local Ollama embeds article bodies and questions with bge-m3. SQLite holds the vectors, and exact dot-product search ranks the articles. The evaluation command reports recall at 1, 3, 5, 10 and 20. The recorded smoke test ranked the draft gold article first for both Q001 and Q003. | [Retriever](scripts/baseline.py), [smoke-test record](README.md#baseline-retrieval), commit `a7e87c6` |
 | 1 Dec | Completed 150 everyday-English questions across six topics, with 25 cases per topic. Saved the 50-question development set and 100-question frozen test set. Added the scorer check and the first plain-request difficulty measurement. The first saved run produced 6/20 correct citations and 4/20 answers passing both citation and content checks. | [Initial run](https://github.com/whyorwhat/eais-law-assistant/blob/5e94064/data/2026-12-01/difficulty.jsonl), commit `5e94064` |
-| 1 Dec | Revised the prompt to request JSON with answer text and one article ID. The difficulty script extracts the citation, normalises equivalent code abbreviations, and uses the same exact-ID scorer as the scorer check. Replaced the saved run and documented the revised results below. Packaged the fixed inputs, scripts and results for Milestone 1, removed temporary review pages, and kept the retrieval baseline in the main repository. | [Difficulty script](scripts/difficulty.py), [Milestone 1 package](milestone-1/README.md), commit `52a1676` |
+| 1 Dec | Revised the prompt to request JSON with answer text and one article ID. The difficulty script extracts the citation, normalises equivalent code abbreviations, and uses the same exact-ID scorer as the scorer check. Replaced the saved run and documented the revised results below. Packaged the fixed inputs, scripts and results for Milestone 1, removed temporary review pages, and kept the retrieval baseline in the main repository. | [Difficulty script](scripts/difficulty.py), [Milestone 1 package](https://github.com/whyorwhat/eais-law-assistant/blob/52a1676/milestone-1/README.md), commit `52a1676` |
+| 3 Dec | Connected baseline A to answer generation. The run script sends the question and the top five articles to gpt-4o-mini at temperature 0 and asks for JSON with an answer and one article ID. It saves each request, response, citation score and timing. Removed the milestone-1 folder and kept the submission ZIP. | [Run script](scripts/run_baseline.py), commits `5366cc1`, `141baf5` |
 | 4 Dec | Added a script that turns any saved run into a failure sheet for grouping failures by hand. Each row lists the gold and cited articles with their search ranks, the model's answer, and a proposed group: unusable answer, retrieval miss, citation not in context, wrong article chosen or citation format. Rows with a correct citation get no group, so their answers can be read by hand. Given two runs, the script lists the questions whose citation differs as scored, whose cited article differs once paragraph numbers are ignored, and whose answer text differs. It never overwrites an existing sheet, so notes are kept. Checked on two synthetic six-question runs that cover every group, then used on the two development runs below. | [Failure sheet script](scripts/failures.py) |
 
 ## Milestone 1 results
@@ -35,9 +36,31 @@ On 4 December the simple version ran twice on the 50 development questions, at c
 | Gold article outside the five given to the model | 6/50 | 6/50 |
 | Proposed failure groups | 6 retrieval misses, 6 citation format, 1 wrong article chosen | 6 retrieval misses, 6 citation format, 1 wrong article chosen |
 
-In every citation-format case the model cited the right article with a paragraph number, for example CO:323:4 for CO:323. The exact-ID scorer counts these as wrong. Nobody has read the answers by hand yet. [Run 1 failure sheet](runs/2026-12-04-version-a-dev/run1-failures.csv), [run 2 failure sheet](runs/2026-12-04-version-a-dev/run2-failures.csv)
+In every citation-format case the model cited the right article with a paragraph number, for example CO:323:4 for CO:323. The exact-ID scorer counts these as wrong. Whether the scorer should ignore paragraph numbers is still to be decided, before any run on the test set. [Run 1 failure sheet](runs/2026-12-04-version-a-dev/run1-failures.csv), [run 2 failure sheet](runs/2026-12-04-version-a-dev/run2-failures.csv)
 
-The search results were identical in both runs, but the answers were not, even at temperature 0. Five questions changed citation. In four of them (Q007, Q035, Q070 and Q141) only the paragraph number was added or dropped, which flipped the exact-ID score both ways and left the total at 37. Q101 cited CC:458 in run 1 and CC:572 in run 2, and both are wrong. Ignoring paragraph numbers, only Q101 changed its cited article. The answer text differed for 16 questions, and reading them will show whether any conclusion changed. To reproduce these counts, run `python3 scripts/failures.py runs/2026-12-04-version-a-dev/run1.jsonl runs/2026-12-04-version-a-dev/run2.jsonl`.
+The search results were identical in both runs, but the answers were not, even at temperature 0. Five questions changed citation. In four of them (Q007, Q035, Q070 and Q141) only the paragraph number was added or dropped, which flipped the exact-ID score both ways and left the total at 37. Q101 cited CC:458 in run 1 and CC:572 in run 2, and both are wrong. Ignoring paragraph numbers, only Q101 changed its cited article. The answer text differed for 16 questions. Reading them showed a changed conclusion in two, Q101 and Q135, described below. To reproduce these counts, run `python3 scripts/failures.py runs/2026-12-04-version-a-dev/run1.jsonl runs/2026-12-04-version-a-dev/run2.jsonl`.
+
+### Failure groups after reading every answer
+
+On 4 December every answer in both runs was read against the gold article's text, using the [reading sheet](runs/2026-12-04-version-a-dev/run1-reading.md). An answer with the right article passed only if it reached the correct conclusion without a material error, the same standard as in Milestone 1. Claude Code proposed a judgment for each answer. Simone checked each one against the article and decided the group and note recorded in the failure sheets.
+
+| Group | Run 1 | Run 2 | Meaning |
+|---|---:|---:|---|
+| Retrieval miss | 6 | 6 | The gold article was not among the five given to the model |
+| Citation format | 6 | 6 | Right article and correct answer, cited with a paragraph number |
+| Wrong article chosen | 1 | 1 | The gold article was given, but the model cited another one |
+| Wrong answer | 1 | 0 | Right article, but the answer contains a material error |
+
+Ignoring paragraph numbers, 42 answers in run 1 and 43 in run 2 cited the right article and gave a correct answer. The citation-format group is a scoring problem, not a system failure. That leaves 8 real failures in run 1 and 7 in run 2, and retrieval misses are the largest group in both.
+
+- **Retrieval misses** (Q005, Q024, Q025, Q092, Q101, Q130). In Q005, Q092 and Q101 the model cited the article next to the gold one in the same section, for example CO:327b on motor vehicles instead of CO:327a on expenses in general. In Q024, Q025 and Q130, and in Q101 in run 1, the model still reached the right conclusion from a related article.
+- **Wrong article chosen** (Q114, both runs). The gold article CC:483 was ranked first, but the model cited CC:484 and reversed the rule: a fraction of the estate makes the beneficiary an heir.
+- **Wrong answer** (Q135, run 1 only). The model said an heir becomes owner only after registration, the opposite of CC:656(2). Run 2 stated the rule correctly.
+- **Borderline answers counted as correct.** Q136 opens with "Yes" to "however deep I go", but it states the legitimate-interest limit. Q072 omits a condition of CO:222 that the question does not raise.
+
+The group changed between the two runs for five questions. In four (Q007, Q035, Q070 and Q141) only the paragraph number changed. Q135 was wrong in run 1 and correct in run 2. Q101 stayed a retrieval miss but cited a different article, and its run 2 answer no longer stated how the estate is split.
+
+**First change.** Retrieval misses are the largest group of system failures, so the first change targets retrieval. Version B prefixes each article with its heading path, as planned. Most misses confused articles in the same section that the headings tell apart, such as "Expenses › In general" and "Expenses › Motor vehicle". Six misses in 50 questions is a small base. Whether the headings help will be measured against A-v2 at the same token budget. The proposal also asks to label each miss as vocabulary, missing context, both or other. That labelling is still to do. [Run 1 failure sheet](runs/2026-12-04-version-a-dev/run1-failures.csv), [run 2 failure sheet](runs/2026-12-04-version-a-dev/run2-failures.csv)
 
 ## Review and next milestone
 
@@ -45,7 +68,7 @@ The post-freeze review checked every question against its cited article and foun
 
 On 2 December the live Milestone 1 section matched the saved handout. The upload receipt and timestamp are recorded separately in Gradescope. [Course handout](https://www.composablesystems.org/courses/engineering-ai-systems/fa2026/projects/project-3/#milestone-1)
 
-For Milestone 2, the remaining work includes connecting retrieval to answer generation, running the simple system on the development set, grouping and counting its failures, and recording the experiment results. The two-question retrieval smoke test and the 20-question difficulty measurement are the results available so far for their respective tasks. [Milestone 2 requirements](project_handout.html#milestone-2)
+After Milestone 2, the scorer decision on paragraph numbers comes first. Then version A is scored on the frozen test set and its misses are labelled. Only then is version B implemented. [Milestone 2 requirements](project_handout.html#milestone-2)
 
 ## Test set freeze
 
