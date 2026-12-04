@@ -1,6 +1,6 @@
 # Swiss law assistant implementation report
 
-As of 4 December 2026, the repository contains the frozen Milestone 1 evaluation data, a reproducible difficulty measurement, and the simple version of the assistant. The simple version connects baseline A retrieval to answer generation. It has run twice on the development set, and every failure has been grouped by hand. The comparison of retrieval configurations is still planned. The [README](README.md) contains the setup commands. Run results and costs are tracked in the [experiment log](EXPERIMENT_LOG.md).
+As of 4 December 2026, the repository contains the frozen Milestone 1 evaluation data, a reproducible difficulty measurement, and the simple version of the assistant. The simple version connects baseline A retrieval to answer generation. It has run three times on the development set, and every failure of the first two runs has been grouped by hand. The comparison of retrieval configurations is still planned. The [README](README.md) contains the setup commands. Run results and costs are tracked in the [experiment log](EXPERIMENT_LOG.md).
 
 ## Implementation history
 
@@ -14,6 +14,7 @@ As of 4 December 2026, the repository contains the frozen Milestone 1 evaluation
 | 1 Dec | Revised the prompt to request JSON with answer text and one article ID. The difficulty script extracts the citation, normalises equivalent code abbreviations, and uses the same exact-ID scorer as the scorer check. Replaced the saved run and documented the revised results below. Packaged the fixed inputs, scripts and results for Milestone 1, removed temporary review pages, and kept the retrieval baseline in the main repository. | [Difficulty script](scripts/difficulty.py), [Milestone 1 package](https://github.com/whyorwhat/eais-law-assistant/blob/52a1676/milestone-1/README.md), commit `52a1676` |
 | 3 Dec | Connected baseline A to answer generation. The run script sends the question and the top five articles to gpt-4o-mini at temperature 0 and asks for JSON with an answer and one article ID. It saves each request, response, citation score and timing. Removed the milestone-1 folder and kept the submission ZIP. | [Run script](scripts/run_baseline.py), commits `5366cc1`, `141baf5` |
 | 4 Dec | Added a script that turns any saved run into a failure sheet for grouping failures by hand. Each row lists the gold and cited articles with their search ranks, the model's answer, and a proposed group: unusable answer, retrieval miss, citation not in context, wrong article chosen or citation format. Rows with a correct citation get no group, so their answers can be read by hand. Given two runs, the script lists the questions whose citation differs as scored, whose cited article differs once paragraph numbers are ignored, and whose answer text differs. It never overwrites an existing sheet, so notes are kept. Checked on two synthetic six-question runs that cover every group, then used on the two development runs below. | [Failure sheet script](scripts/failures.py) |
+| 4 Dec | Fixed the scorer to ignore a paragraph number after the article, so CO:323:4 now matches the gold article CO:323. The gold IDs name articles, and the proposal defines citation correctness at the article level. Letter suffixes still count: CO:336 and CO:336:2 both score 0 against CO:336c, and the scorer check now covers both cases. Milestone 1 stays at 8/20, because none of its citations has a paragraph number. The fix was made on the development set before any test-set run, and run 3 below confirms it. | [Scorer](scripts/check_scorer.py), [run 3](runs/2026-12-04-version-a-dev/run3.jsonl) |
 
 ## Milestone 1 results
 
@@ -36,9 +37,11 @@ On 4 December the simple version ran twice on the 50 development questions, at c
 | Gold article outside the five given to the model | 6/50 | 6/50 |
 | Proposed failure groups | 6 retrieval misses, 6 citation format, 1 wrong article chosen | 6 retrieval misses, 6 citation format, 1 wrong article chosen |
 
-In every citation-format case the model cited the right article with a paragraph number, for example CO:323:4 for CO:323. The exact-ID scorer counts these as wrong. Whether the scorer should ignore paragraph numbers is still to be decided, before any run on the test set. [Run 1 failure sheet](runs/2026-12-04-version-a-dev/run1-failures.csv), [run 2 failure sheet](runs/2026-12-04-version-a-dev/run2-failures.csv)
+In every citation-format case the model cited the right article with a paragraph number, for example CO:323:4 for CO:323. The exact-ID scorer used in runs 1 and 2 counted these as wrong. This is now fixed: the scorer ignores paragraph numbers, as described in the 4 December entry above. [Run 1 failure sheet](runs/2026-12-04-version-a-dev/run1-failures.csv), [run 2 failure sheet](runs/2026-12-04-version-a-dev/run2-failures.csv)
 
 The search results were identical in both runs, but the answers were not, even at temperature 0. Five questions changed citation. In four of them (Q007, Q035, Q070 and Q141) only the paragraph number was added or dropped, which flipped the exact-ID score both ways and left the total at 37. Q101 cited CC:458 in run 1 and CC:572 in run 2, and both are wrong. Ignoring paragraph numbers, only Q101 changed its cited article. The answer text differed for 16 questions. Reading them showed a changed conclusion in two, Q101 and Q135, described below. To reproduce these counts, run `python3 scripts/failures.py runs/2026-12-04-version-a-dev/run1.jsonl runs/2026-12-04-version-a-dev/run2.jsonl`.
+
+**Run 3, after the scorer fix.** The simple version ran a third time with the fixed scorer. Nothing else in the code changed, and the run cost 0.005363 USD. The search results were again identical, and citations scored 43/50. Eight answers cited an article with a paragraph number: Q010, Q033, Q035, Q040, Q068, Q070, Q095 and Q141. All eight scored 1, and their answers repeat or restate answers already judged correct. The proposed groups were 6 retrieval misses and 1 wrong article chosen, with no citation-format cases. Run 3 was not labelled by hand, because its only purpose was to confirm the scorer fix. [Run 3](runs/2026-12-04-version-a-dev/run3.jsonl), [run 3 failure sheet](runs/2026-12-04-version-a-dev/run3-failures.csv), produced with `python3 scripts/failures.py runs/2026-12-04-version-a-dev/run3.jsonl`
 
 ### Failure groups after reading every answer
 
@@ -68,7 +71,7 @@ The post-freeze review checked every question against its cited article and foun
 
 On 2 December the live Milestone 1 section matched the saved handout. The upload receipt and timestamp are recorded separately in Gradescope. [Course handout](https://www.composablesystems.org/courses/engineering-ai-systems/fa2026/projects/project-3/#milestone-1)
 
-After Milestone 2, the scorer decision on paragraph numbers comes first. Then version A is scored on the frozen test set and its misses are labelled. Only then is version B implemented. [Milestone 2 requirements](project_handout.html#milestone-2)
+The scorer now ignores paragraph numbers. After Milestone 2, version A is scored on the frozen test set and its misses are labelled. Only then is version B implemented. [Milestone 2 requirements](project_handout.html#milestone-2)
 
 ## Test set freeze
 

@@ -119,7 +119,7 @@ def build_failures(run, out=None, k=5):
 def unstable(run_a, run_b):
     """IDs that differ between two runs, at three levels of detail.
 
-    citation: the citation as the scorer sees it, or its usability, differs.
+    citation: the citation as written, or its usability, differs.
     article: the cited article differs once paragraph numbers are ignored.
     answer text: the reply text differs. Read these to see if the conclusion changed.
     """
