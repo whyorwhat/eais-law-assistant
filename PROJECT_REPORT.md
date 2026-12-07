@@ -65,7 +65,20 @@ Ignoring paragraph numbers, 42 answers in run 1 and 43 in run 2 cited the right 
 
 The group changed between the two runs for five questions. In four (Q007, Q035, Q070 and Q141) only the paragraph number changed. Q135 was wrong in run 1 and correct in run 2. Q101 stayed a retrieval miss but cited a different article, and its run 2 answer no longer stated how the estate is split.
 
-**First change.** Retrieval misses are the largest group of system failures, so the first change targets retrieval. Version B prefixes each article with its heading path, as planned. Most misses confused articles in the same section that the headings tell apart, such as "Expenses › In general" and "Expenses › Motor vehicle". Six misses in 50 questions is a small base. Whether the headings help will be measured against A-v2 at the same token budget. The proposal also asks to label each miss as vocabulary, missing context, both or other. That labelling is still to do. [Run 1 failure sheet](runs/2026-12-04-version-a-dev/run1-failures.csv), [run 2 failure sheet](runs/2026-12-04-version-a-dev/run2-failures.csv)
+**First change.** Retrieval misses are the largest group of system failures, so the first change targets retrieval. Version B prefixes each article with its heading path, as planned. The development review below identifies which misses headings might help. The comparison with A-v2 at the same token budget remains planned. [Run 1 failure sheet](runs/2026-12-04-version-a-dev/run1-failures.csv), [run 2 failure sheet](runs/2026-12-04-version-a-dev/run2-failures.csv)
+
+### 7 December 2026 — Version A development miss review
+
+I checked the saved rankings from [run 1](runs/2026-12-04-version-a-dev/run1.jsonl), [run 2](runs/2026-12-04-version-a-dev/run2.jsonl) and [run 3](runs/2026-12-04-version-a-dev/run3.jsonl). All three had the same six top-five misses on 50 development questions, with identical top-five articles and gold ranks for those misses. Each question counts once. The [review sheet](runs/2026-12-07-dev-review/misses.csv) records the rankings and reasoning against the [article bodies and headings](data/articles.jsonl).
+
+| Likely cause | Count | Questions | Why the search may have missed the article |
+|---|---:|---|---|
+| Vocabulary | 2 | Q024, Q130 | The question uses everyday words. The article and its heading use legal terms. |
+| Missing context | 2 | Q005, Q092 | Several articles cover the same topic. The headings help show which rule fits the question. |
+| Both | 2 | Q025, Q101 | The question and the law use different words. The headings also help show which rule applies. |
+| Other | 0 | — | Neither explanation fits. |
+
+Headings may help with four of the six questions. We will check which of those four B and A-v2 find when both have the same token budget.
 
 ## Review and next milestone
 

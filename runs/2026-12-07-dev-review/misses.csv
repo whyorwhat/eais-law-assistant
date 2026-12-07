@@ -1,0 +1,7 @@
+id,gold,gold_rank,rank_1,rank_2,rank_3,rank_4,rank_5,cause,reason
+Q005,CO:327a,8,CO:349c,CO:349a,CO:327b,CO:321,CO:349d,missing context,"The question asks about a train fare. The search found a rule about cars and missed the general rule for work expenses."
+Q024,CO:319,14,CO:353b,CO:389,CO:321,CO:353a,CO:327,vocabulary,"The question says “paid for each shirt”. The law calls this “piece work”."
+Q025,CO:337,12,CO:335,CO:271,CO:337c,CO:337d,CO:336b,both,"The law calls being “fired on the spot” termination “with immediate effect”. The search found the general rule about giving notice."
+Q092,CC:163,6,CC:164,CC:165,CC:173,CC:334,CC:125,missing context,"Both articles mention childcare. The question asks if childcare counts as supporting the family. The top result is about getting a personal allowance."
+Q101,CC:457,9,CC:458,CC:459,CC:462,CC:612,CC:572,both,"The law uses “issue” to mean children and their descendants. The question asks about children and grandchildren, but the top results cover parents and grandparents."
+Q130,CC:649,6,CC:712h,CO:148,CC:727,CC:708,CC:348,vocabulary,"The question asks about getting money back for a shared driveway. The law uses the terms “compensation” and “co-ownership”."
