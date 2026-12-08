@@ -10,7 +10,7 @@ With exactly two runs, also lists the questions whose result differs between the
 From Python: build_failures(path) writes the sheet, unstable(path_a, path_b) compares runs.
 
 Groups proposed automatically, checked in this order (the first that applies wins).
-"Context" means the top k search results given to the model (k=5 by default).
+Use the saved selection when present. Older runs use the top k results.
 
   unusable answer           The reply is not JSON with a non-empty answer and article_id,
                             so there is nothing to score.
@@ -68,6 +68,8 @@ def position(articles, ranked):
 
 
 def answer_text(record):
+    if record.get("skipped"):
+        return record["skipped"]
     content = record["response"]["choices"][0]["message"]["content"]
     if record["usable"]:
         return json.loads(content)["answer"]
@@ -76,13 +78,15 @@ def answer_text(record):
 
 def group(record, k):
     """Proposed failure group, or '' when the citation is correct and the answer needs reading."""
+    if record.get("selected") == []:
+        return "retrieval miss"
     if not record["usable"]:
         return "unusable answer"
     if record["citation_score"]:
         return ""
     gold = record["gold"].split("|")
     cited = normalise(record["citation"])
-    context = record["ranked"][:k]
+    context = record.get("selected", record["ranked"][:k])
     if cited in gold:
         return "citation format"
     if not set(gold) & set(context):

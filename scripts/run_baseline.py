@@ -1,14 +1,12 @@
-"""Run A or B on the development split, writing one JSON object per case."""
+"""Run A, B or A-v2 on the development split, writing one JSON object per case."""
 import argparse
 import csv
 import json
-import sqlite3
 import time
-from array import array
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from baseline import CORPUS, INDEXES, article_text, rank
+from baseline import Retriever, context, retrieval_options
 from difficulty import DATA, PROMPT, model_env
 from check_scorer import citation_score
 
@@ -16,22 +14,25 @@ from check_scorer import citation_score
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--version", choices=INDEXES, default="A")
+    retrieval_options(parser)
     args = parser.parse_args()
     env = model_env()
-    articles = {a["id"]: article_text(a, args.version) for a in map(json.loads, CORPUS.read_text().splitlines())}
-    with sqlite3.connect(f"file:{INDEXES[args.version]}?mode=ro", uri=True) as db:
-        index = [(key, array("f", blob)) for key, blob in db.execute("SELECT * FROM articles")]
-    if dict(index).keys() != articles.keys():
-        raise ValueError("Rebuild the incomplete article index")
+    model = env.get("COURSE_MODEL", "gpt-4o-mini")
+    retriever = Retriever(args.version, model)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("x") as out, (DATA / "dev.csv").open(newline="") as cases:
         for row in csv.DictReader(cases):
             start = time.monotonic()
-            ranked = [key for key, _ in rank(index, row["question"])]
-            context = "\n\n".join(f"{key}\n{articles[key]}" for key in ranked[:5])
-            prompt = f"{PROMPT} Use the supplied articles.\n\n{context}\n\n{row['question']}"
-            payload = dict(model=env.get("COURSE_MODEL", "gpt-4o-mini"), temperature=0,
+            result, _ = retriever.retrieve(row["question"], args.k)
+            record = dict(id=row["id"], question=row["question"], gold=row["gold_article_ids"], **result)
+            if not result["selected"]:
+                record.update(request=None, response={}, usable=False, citation="", citation_score=0,
+                              skipped="first article exceeds budget", seconds=time.monotonic()-start)
+                print(json.dumps(record, ensure_ascii=False), file=out, flush=True)
+                continue
+            articles = context(retriever.articles, result["selected"], args.version)
+            prompt = f"{PROMPT} Use the supplied articles.\n\n{articles}\n\n{row['question']}"
+            payload = dict(model=model, temperature=0,
                            messages=[dict(role="user", content=prompt)], response_format={"type": "json_object"})
             request = Request(env["OPENAI_BASE_URL"].rstrip("/") + "/chat/completions",
                               json.dumps(payload).encode(), {"Content-Type": "application/json",
@@ -45,8 +46,7 @@ def main():
             except (ValueError, TypeError):
                 usable = False
             citation = answer["article_id"] if usable else ""
-            record = dict(version=args.version, id=row["id"], question=row["question"], gold=row["gold_article_ids"],
-                          ranked=ranked, request=payload, response=response, usable=bool(usable),
+            record.update(request=payload, response=response, usable=bool(usable),
                           citation=citation, citation_score=citation_score(row["gold_article_ids"], citation),
                           seconds=time.monotonic()-start)
             print(json.dumps(record, ensure_ascii=False), file=out, flush=True)

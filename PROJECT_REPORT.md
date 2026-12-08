@@ -105,3 +105,16 @@ Build the separate local index with `python3 scripts/baseline.py index --version
 Both offline tests passed again on 8 December 2026 before the temporary test script was removed. They checked embedding inputs, answer prompts, the default A path and separate index selection. The answer check used a simulated API response. The token-matched A-v2 comparison and live B answer evaluation remain planned.
 
 The index check confirmed that A and B cover the same 2,757 article IDs as the corpus. Each pair of vectors differed in value and had the same dimensions. On the 50 development questions, [B](runs/2026-12-07-b-dev/rankings.txt) found the gold article first on 34 questions and in the top five on 39. [A](runs/2026-12-04-version-a-dev/run1.jsonl) scored 36 and 44 respectively. At five results, B recovered Q025 and Q092 but lost seven questions that A found. The [paired ranks](runs/2026-12-07-b-dev/comparison.csv) show a net loss of five. This compares equal article counts. The equal-token comparison is still pending.
+
+## 8 December 2026 — A-v2 at two token budgets
+
+[A-v2](scripts/baseline.py) tests whether more plain articles help at the same token limit as B. It embeds each question once and searches both existing indexes. For each question it counts B’s first one or five articles, including IDs, headings, bodies and separators. It takes whole articles in A’s order until the next would exceed that limit. It never skips ahead or truncates text. The shared question and instructions are excluded. If the first article exceeds the limit, the [answer runner](scripts/run_baseline.py) skips generation and the [failure sheet](scripts/failures.py) records a retrieval miss.
+
+| B budget | Mean plain articles | A-v2 hits | B hits |
+|---|---:|---:|---:|
+| [First article](runs/2026-12-08-av2-dev/top1.txt) | 1.38 | 37/50 | 34/50 |
+| [First five articles](runs/2026-12-08-av2-dev/top5.txt) | 8.78 | 49/50 | 39/50 |
+
+A-v2 found more original gold articles at both limits on development data. All selections matched the saved [A](runs/2026-12-04-version-a-dev/run1.jsonl) and [B](runs/2026-12-07-b-dev/rankings.txt) rankings. Independent token counts confirmed that each selection fit and the next article would exceed the budget. Every case fit at least one article. Temporary tests also checked a simulated empty selection and a mocked answer request. Live answer quality, statistical significance and frozen A-v2 results remain untested.
+
+Install with `python3 -m pip install -r requirements.txt`. The first use downloads the tokenizer vocabulary. With both indexes built and Ollama running, use `python3 scripts/baseline.py evaluate data/2026-12-01/dev.csv --version A-v2 --k 1` and repeat with `--k 5`. Retrieval uses GPT-4o-mini’s o200k_base encoding. For development answers use `python3 scripts/run_baseline.py runs/<new-folder>/answers.jsonl --version A-v2 --k 5`. The answer runner uses the configured model’s tokenizer.
