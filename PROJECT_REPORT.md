@@ -86,8 +86,22 @@ The post-freeze review checked every question against its cited article and foun
 
 On 2 December the live Milestone 1 section matched the saved handout. The upload receipt and timestamp are recorded separately in Gradescope. [Course handout](https://www.composablesystems.org/courses/engineering-ai-systems/fa2026/projects/project-3/#milestone-1)
 
-The scorer now ignores paragraph numbers. After Milestone 2, version A is scored on the frozen test set and its misses are labelled. Only then is version B implemented. [Milestone 2 requirements](project_handout.html#milestone-2)
+The scorer now ignores paragraph numbers. The plan after Milestone 2 was to score A on the frozen test set and label its misses before implementing B. [Milestone 2 requirements](project_handout.html#milestone-2)
 
 ## Test set freeze
 
 The 100-question Milestone 1 test set is frozen as submitted. On 2 December, the root CSV, the milestone folder CSV and the CSV inside the local submission ZIP matched byte for byte. Use the development set for iteration and score the first version before implementing the first experimental change. The final comparison uses the frozen test set from the submission.
+
+## 7 December 2026 — Frozen retrieval baseline before B
+
+At `d58039a`, A retrieved the original gold article for 54, 70, 77, 82 and 86 of 100 questions at ranks 1, 3, 5, 10 and 20 respectively. [Saved rankings](runs/2026-12-07-a-test/rankings.txt) and [23 top-five misses](runs/2026-12-07-a-test/misses.csv) preserve the comparison before any heading changes. This run measured retrieval only. The test CSV matched the submitted ZIP byte for byte. This checkout has no separate CSV under milestone-1. Review of alternative articles across all versions remains pending.
+
+## 7 December 2026 — Version B with article headings
+
+[Retrieval](scripts/baseline.py) and the [answer runner](scripts/run_baseline.py) now use the same article text. A remains the default and uses only the body. B joins the existing heading path with ` > `, including the printed article number, then adds a newline and the unchanged body. This gives the search model and the answer model the section context. The question, bge-m3 model, ranking method, top-five limit and generation settings stay the same.
+
+Build the separate local index with `python3 scripts/baseline.py index --version B`. Use `python3 scripts/baseline.py search "Can I ask for written reasons for dismissal?" --version B` to inspect a ranking. For a development answer run, supply a fresh output path to `python3 scripts/run_baseline.py --version B runs/<new-folder>/answers.jsonl`. The index is generated locally and excluded from Git.
+
+Both offline tests passed again on 8 December 2026 before the temporary test script was removed. They checked embedding inputs, answer prompts, the default A path and separate index selection. The answer check used a simulated API response. The token-matched A-v2 comparison and live B answer evaluation remain planned.
+
+The index check confirmed that A and B cover the same 2,757 article IDs as the corpus. Each pair of vectors differed in value and had the same dimensions. On the 50 development questions, [B](runs/2026-12-07-b-dev/rankings.txt) found the gold article first on 34 questions and in the top five on 39. [A](runs/2026-12-04-version-a-dev/run1.jsonl) scored 36 and 44 respectively. At five results, B recovered Q025 and Q092 but lost seven questions that A found. The [paired ranks](runs/2026-12-07-b-dev/comparison.csv) show a net loss of five. This compares equal article counts. The equal-token comparison is still pending.

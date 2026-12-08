@@ -1,0 +1,24 @@
+id,gold,gold_rank,group
+Q006,CO:321d,>20,retrieval miss
+Q011,CO:321a,>20,retrieval miss
+Q023,CO:335c,15,retrieval miss
+Q047,CO:267,>20,retrieval miss
+Q051,CO:184,>20,retrieval miss
+Q053,CO:185,>20,retrieval miss
+Q063,CO:200,>20,retrieval miss
+Q066,CO:213,>20,retrieval miss
+Q075,CO:211,>20,retrieval miss
+Q077,CC:90,>20,retrieval miss
+Q078,CC:98,6,retrieval miss
+Q093,CC:159,8,retrieval miss
+Q098,CC:166,14,retrieval miss
+Q108,CC:470,20,retrieval miss
+Q112,CC:481,>20,retrieval miss
+Q117,CC:560,9,retrieval miss
+Q121,CC:567,6,retrieval miss
+Q125,CC:602,>20,retrieval miss
+Q126,CC:644,>20,retrieval miss
+Q127,CC:641,20,retrieval miss
+Q128,CC:646,>20,retrieval miss
+Q133,CC:648,6,retrieval miss
+Q134,CC:655,>20,retrieval miss

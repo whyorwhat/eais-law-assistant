@@ -8,7 +8,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "data/articles.jsonl"
-INDEX = ROOT / "data/baseline.sqlite3"
+INDEXES = {"A": ROOT / "data/baseline.sqlite3", "B": ROOT / "data/headings.sqlite3"}
 MODEL = "bge-m3"
 CUTOFFS = (1, 3, 5, 10, 20)
 
@@ -24,12 +24,19 @@ def embed(texts):
     return vectors
 
 
-def build(db, articles):
+def article_text(article, version):
+    if version == "A":
+        return article["body"]
+    # The final path element is the printed article number.
+    return " > ".join(article["heading_path"]) + "\n" + article["body"]
+
+
+def build(db, articles, version):
     db.execute("CREATE TABLE IF NOT EXISTS articles (id TEXT PRIMARY KEY, vector BLOB)")
     db.execute("DELETE FROM articles")
     for start in range(0, len(articles), 16):
         batch = articles[start:start + 16]
-        vectors = embed([article["body"] for article in batch])
+        vectors = embed([article_text(article, version) for article in batch])
         db.executemany("INSERT INTO articles VALUES (?, ?)",
                        [(a["id"], array("f", v).tobytes()) for a, v in zip(batch, vectors)])
 
@@ -68,13 +75,16 @@ def main():
     evaluation = commands.add_parser("evaluate")
     evaluation.add_argument("csv", type=Path)
     evaluation.add_argument("--ids", nargs="+")
+    for command in commands.choices.values():
+        command.add_argument("--version", choices=INDEXES, default="A")
     args = parser.parse_args()
-    if args.command != "index" and not INDEX.exists():
-        parser.error("Run the index command first")
-    with sqlite3.connect(INDEX) as db:
+    path = INDEXES[args.version]
+    if args.command != "index" and not path.exists():
+        parser.error(f"Run index --version {args.version} first")
+    with sqlite3.connect(path) as db:
         if args.command == "index":
             articles = [json.loads(line) for line in CORPUS.read_bytes().splitlines()]
-            build(db, articles)
+            build(db, articles, args.version)
             print(f"Indexed {len(articles)} articles")
             return
         index = [(key, array("f", blob)) for key, blob in db.execute("SELECT * FROM articles")]

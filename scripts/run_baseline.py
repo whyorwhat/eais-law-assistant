@@ -1,4 +1,4 @@
-"""Run baseline A on the development split, writing one JSON object per case."""
+"""Run A or B on the development split, writing one JSON object per case."""
 import argparse
 import csv
 import json
@@ -8,7 +8,7 @@ from array import array
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from baseline import CORPUS, INDEX, rank
+from baseline import CORPUS, INDEXES, article_text, rank
 from difficulty import DATA, PROMPT, model_env
 from check_scorer import citation_score
 
@@ -16,10 +16,11 @@ from check_scorer import citation_score
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--version", choices=INDEXES, default="A")
     args = parser.parse_args()
     env = model_env()
-    articles = {a["id"]: a["body"] for a in map(json.loads, CORPUS.read_text().splitlines())}
-    with sqlite3.connect(f"file:{INDEX}?mode=ro", uri=True) as db:
+    articles = {a["id"]: article_text(a, args.version) for a in map(json.loads, CORPUS.read_text().splitlines())}
+    with sqlite3.connect(f"file:{INDEXES[args.version]}?mode=ro", uri=True) as db:
         index = [(key, array("f", blob)) for key, blob in db.execute("SELECT * FROM articles")]
     if dict(index).keys() != articles.keys():
         raise ValueError("Rebuild the incomplete article index")
@@ -44,7 +45,7 @@ def main():
             except (ValueError, TypeError):
                 usable = False
             citation = answer["article_id"] if usable else ""
-            record = dict(id=row["id"], question=row["question"], gold=row["gold_article_ids"],
+            record = dict(version=args.version, id=row["id"], question=row["question"], gold=row["gold_article_ids"],
                           ranked=ranked, request=payload, response=response, usable=bool(usable),
                           citation=citation, citation_score=citation_score(row["gold_article_ids"], citation),
                           seconds=time.monotonic()-start)
