@@ -1,20 +1,15 @@
 import csv
 import json
-import os
 import random
 import re
 import sys
 from collections import defaultdict
 from urllib.request import Request, urlopen
 
-from pathlib import Path
-from check_scorer import citation_score
-
-ROOT = Path(__file__).resolve().parents[1]
+from answering import PROMPT, ROOT, model_env
+from citations import citation_score
 
 DATA = ROOT / "data/2026-12-01"
-PROMPT = ("Answer the Swiss law question briefly. Cite one CC or CO article, including its letter suffix if any. "
-          'Return JSON with "answer" and "article_id" (code:number).')
 
 
 def sample():
@@ -38,20 +33,6 @@ def score(row, response):
         article = f"{code}:{number.lower()}"
 
     return citation_score(row["gold_article_ids"], article)
-
-
-def model_env():
-    env = {}
-    config = ROOT / ".env"
-
-    if config.exists():
-        for line in config.read_text().splitlines():
-            if "=" in line and not line.lstrip().startswith("#"):
-                key, value = line.split("=", 1)
-                env[key.strip()] = value.strip().strip("\"'")
-
-    env.update(os.environ)
-    return env
 
 
 def main():

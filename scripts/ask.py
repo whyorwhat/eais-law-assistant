@@ -1,12 +1,10 @@
 """Ask one English question about the Swiss Civil Code or Code of Obligations."""
 import argparse
 import json
-from urllib.error import HTTPError, URLError
 
 from baseline import Retriever, retrieval_options
-from check_scorer import citation_score
-from difficulty import model_env
-from run_baseline import answer_question
+from answering import answer_question, model_env
+from citations import citation_score
 
 
 def main():
@@ -21,18 +19,8 @@ def main():
     env = model_env()
     if not all(env.get(key) for key in ("OPENAI_BASE_URL", "OPENAI_API_KEY")):
         parser.error("Set OPENAI_BASE_URL and OPENAI_API_KEY in the environment or project .env file.")
-    try:
-        retriever = Retriever(args.version, env.get("COURSE_MODEL", "gpt-4o-mini"))
-        result = answer_question(retriever, question, args.k, env)
-    except HTTPError as exc:
-        service = "Ollama (check bge-m3)" if "/api/embed" in exc.url else "Course API (check credentials and URL)"
-        parser.exit(1, f"{service} returned HTTP {exc.code}.\n")
-    except (URLError, TimeoutError):
-        parser.exit(1, "Connection failed. Check local Ollama and the course API connection.\n")
-    except (ImportError, KeyError):
-        parser.exit(1, "Check the model configuration and install requirements.txt for A-v2.\n")
-    except ValueError as exc:
-        parser.exit(1, f"{exc}\n")
+    retriever = Retriever(args.version, env.get("COURSE_MODEL", "gpt-4o-mini"))
+    result = answer_question(retriever, question, args.k, env)
 
     selected = result["selected"]
     supported = bool(citation_score("|".join(selected), result["citation"])) if selected else False
