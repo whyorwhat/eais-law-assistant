@@ -41,10 +41,10 @@ Two more scripts read the saved results and make no API calls:
 
 ```sh
 python3 scripts/paired.py runs/<date>-test-compare   # paired comparison and McNemar test
-python3 scripts/did_b_solve.py                       # which of A's test misses B fixes, by cause
+python3 scripts/did_it_solve.py                      # which of A's test misses B and A-v2 fix, by cause
 ```
 
-`paired.py` compares the versions question by question and writes `paired.txt` in the run folder, unless one is already there. `did_b_solve.py` reads the labelled misses of A in `runs/2026-12-11-test-compare/A/misses-run1.csv` and B's three runs in the same folder. It writes `B/did-b-solve-a-misses-run1.csv` there and prints the counts by cause.
+`paired.py` compares the versions question by question and writes `paired.txt` in the run folder, unless one is already there. `did_it_solve.py` reads the labelled misses of A in `runs/2026-12-11-test-compare/A/misses-run1.csv` and the three runs of B and A-v2 in the same folder. It writes `B/did-b-solve-a-misses-run1.csv` and `A-v2/did-a-v2-solve-a-misses-run1.csv` there and prints the counts by cause.
 
 ## Law versions
 
