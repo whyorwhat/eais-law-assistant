@@ -1,6 +1,6 @@
 # Swiss law assistant implementation report
 
-As of 4 December 2026, the repository contains the frozen Milestone 1 evaluation data, a reproducible difficulty measurement, and the simple version of the assistant. The simple version connects baseline A retrieval to answer generation. It has run three times on the development set, and every failure of the first two runs has been grouped by hand. The comparison of retrieval configurations is still planned. The [README](README.md) contains the setup commands. Run results and costs are tracked in the [experiment log](EXPERIMENT_LOG.md).
+As of 11 December 2026, the repository contains the frozen Milestone 1 evaluation data and the three versions of the assistant: A (plain articles), B (articles with their heading paths) and A-v2 (more plain articles within B's tokens). All three were compared on the development set and the frozen test set, with three answer runs each. On the test set, B's headings did not improve retrieval over A. A-v2 retrieved significantly more gold articles than B at the same token budget (10 questions against 1, exact McNemar p = 0.012), and all three versions had 71 to 73 correct citations out of 100. Accepting the alternative articles reviewed on 11 December does not change these conclusions. The [README](README.md) contains the setup commands. Run results and costs are tracked in the [experiment log](EXPERIMENT_LOG.md).
 
 ## Implementation history
 
