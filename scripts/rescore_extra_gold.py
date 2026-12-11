@@ -97,8 +97,7 @@ def main(review, out):
                            exact_p=mcnemar(len(b_only), len(av2_only))))
     out.mkdir(parents=True, exist_ok=False)
     write_csv(out / "results.csv", rows)
-    write_csv(out / "summary.csv", summaries)
-    write_csv(out / "retrieval-paired.csv", paired)
+    print(json.dumps({"summary": summaries, "paired_retrieval": paired}, indent=2))
 
 
 if __name__ == "__main__":
