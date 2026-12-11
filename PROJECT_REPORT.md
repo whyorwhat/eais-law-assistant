@@ -231,3 +231,19 @@ Graph 2 below shows the first two columns of this table: A's misses by cause, an
 ![Graph 2: A's 23 test misses by cause, and how many B fixes by sending the gold article](runs/2026-12-11-graphs/graph2-misses-by-cause.png)
 
 **Claim.** DAPR reports that putting the document title in front of each passage improved retrieval on 4 of 5 datasets, most on questions that need the document's context. Here, full heading paths did not improve retrieval of Swiss law articles over plain bodies. Spending the same tokens on more plain articles retrieved significantly more gold articles. B also did not fix the test misses where the headings add context that the article text lacks. These results do not support the claim in this setting.
+
+### 11 December 2026 — Shared alternative-article review on the frozen test set
+
+The review pooled the articles actually sent by A, B and A-v2 for the 29 distinct questions where at least one version missed the original gold at the five-article budget. It used the earlier cause notes for 23 questions and added the six outside A’s miss list. The assistant assessed the corpus text for each candidate. Acceptance required a rule that answers the question on the stated facts, including a direct implication of the text. These are post-hoc, AI-assessed labels. The [shared file](runs/2026-12-11-extra-gold/extra-gold.csv) records candidates, decisions, reasons and earlier team notes.
+
+Seven alternative question–article pairs qualified across four questions. Q051 accepts CO 82 on simultaneous performance. Q077 accepts CC 102 because the ceremony requires each person’s present consent. Q117 accepts CC 603 on heirs’ liability, confirming the team’s note. Q119 accepts CC 571, 575, 588 and 593 for the narrow question of whether an heir can disclaim. Q121 asks for the deadline from official notice, so the same procedural articles do not qualify there.
+
+| Version | Original → revised retrieval /100 at five-article budget | Original → revised correct citations /100, runs 1–3 |
+|---|---|---|
+| A | 77 → 79 | 73, 73, 73 → 76, 76, 76 |
+| B | 73 → 76 | 72, 72, 72 → 73, 73, 73 |
+| A-v2 | 82 → 84 | 73, 71, 72 → 76, 74, 75 |
+
+The [offline rescorer](scripts/rescore_extra_gold.py) used the same shared file for all nine saved runs. All 900 original per-case retrieval and citation scores matched the prior results, and the frozen test CSV matched the Milestone 1 ZIP byte for byte. [Per-case results](runs/2026-12-11-extra-gold/scores/results.csv) and [summary](runs/2026-12-11-extra-gold/scores/summary.csv).
+
+With B’s first article as the token budget, B retrieved an accepted article for 51 questions and A-v2 for 57 (7 B-only, 13 A-v2-only, exact two-sided McNemar p = 0.2632). At five articles the split was 1 B-only and 9 A-v2-only (p = 0.0215). The original conclusions hold under this shared alternative list. The review pool was defined at the five-article budget, so the top-one rescore does not imply a separate review of every top-one miss. [Paired retrieval results](runs/2026-12-11-extra-gold/scores/retrieval-paired.csv)
