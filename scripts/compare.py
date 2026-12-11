@@ -116,6 +116,8 @@ def main():
     config = dict(date=str(date.today()), split=args.split, versions=list(versions), repeats=args.repeats,
                   k=K, model=model, questions=[row["id"] for row in cases], **state)
     (out / "config.json").write_text(json.dumps(config, indent=1) + "\n")
+    print(f"Running {', '.join(versions)} on {len(cases)} {args.split} questions, "
+          f"{args.repeats} run(s) each. Saving in {out}", flush=True)
 
     summaries = []
     with (out / "results.csv").open("x", newline="") as stream:
@@ -127,7 +129,7 @@ def main():
             for run in range(1, args.repeats + 1):
                 rows = []
                 with (out / version / f"run{run}.jsonl").open("x") as records:
-                    for case in cases:
+                    for number, case in enumerate(cases, 1):
                         record = answer_question(retriever, case["question"], K, env)
                         gold = case["gold_article_ids"]
                         record.update(id=case["id"], gold=gold, citation_score=citation_score(gold, record["citation"]))
@@ -135,6 +137,9 @@ def main():
                         rows.append(result_row(version, run, record))
                         results.writerow(rows[-1])
                         stream.flush()
+                        status = "correct" if record["citation_score"] else "wrong" if record["usable"] else "no answer"
+                        print(f"  {version} run {run}/{args.repeats}  {number}/{len(cases)}  {case['id']}  "
+                              f"{status}  {record['seconds']:.1f} s", flush=True)
                 runs.append(run_summary(version, run, rows))
                 print(f"{version} run {run}: {runs[-1]['correct']}/{len(rows)} correct citations, "
                       f"gold in context {runs[-1]['gold_in_context']}/{len(rows)}, cost {runs[-1]['cost_usd']:.6f} USD")
