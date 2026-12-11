@@ -174,7 +174,29 @@ Sources: development [summary](runs/2026-12-11-dev-compare/summary.csv) and [pai
 
 **Headings did not help retrieval.** On the test set, A sent the gold article on 6 questions where B did not, and B on 2 where A did not (exact McNemar p = 0.29). On the development set the split was 7 against 2 (p = 0.18). B sent 74% more prompt tokens than A on the test set.
 
+**Headings did not help at any number of retrieved articles.** B's retrieval on the test set was run again on its own on 11 December, and it ranked the same articles as B in the comparison runs. Against A's retrieval run of 7 December, B found fewer gold articles at k = 1, 3 and 5, the same at 10 and one more at 20. No difference was significant (all p ≥ 0.29). B's first k articles were 1.6 to 1.9 times as long as A's. At about the same length, A found more: 82 gold articles in its first 10, with 883 tokens, against 73 in B's first 5, with 792 tokens. This is the data for Graph 1 of the proposal.
+
+| k | A | B | B − A | Only A | Only B | McNemar p | A tokens | B tokens |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 54 | 51 | −3 | 11 | 8 | 0.65 | 92 | 149 |
+| 3 | 70 | 68 | −2 | 6 | 4 | 0.75 | 250 | 477 |
+| 5 | 77 | 73 | −4 | 6 | 2 | 0.29 | 422 | 792 |
+| 10 | 82 | 82 | 0 | 4 | 4 | 1.00 | 883 | 1,588 |
+| 20 | 86 | 87 | +1 | 3 | 4 | 1.00 | 1,829 | 3,196 |
+
+Recall is out of 100 test questions. Tokens are the mean length of the first k articles as the answer model receives them, counted with o200k_base as for A-v2. Sources: [A's rankings](runs/2026-12-07-a-test/rankings.txt), [B's rankings](runs/2026-12-11-b-test/rankings.txt) and the [comparison](runs/2026-12-11-b-test/recall-a-vs-b.csv), which lists the questions only A or only B finds at each k, produced by [recall_at_k.py](scripts/recall_at_k.py) without embedding or API calls. The script also checks that its counts match the recall printed in both ranking files.
+
 **At the same token limit, more plain articles retrieved more gold articles than headings.** On the test set, A-v2 sent the gold article on 10 questions where B did not, and B on 1 where A-v2 did not (p = 0.012). On the development set the split was 10 against 0 (p = 0.002). The proposal uses this comparison to decide whether B helped, so B did not win.
+
+The same comparison at B's first one and first three articles, computed from the saved rankings, points the same way. Within the tokens of B's first three articles, A-v2 found 77 gold articles against B's 68 (10 against 1, p = 0.012). Within the tokens of B's first article, it found 56 against 51, which is not significant (12 against 7, p = 0.36); the development run of 8 December had given 37 against 34. At B's first five, the selections are identical to the A-v2 runs above.
+
+| B's first k articles | B | A-v2 | Only B | Only A-v2 | McNemar p | A-v2 articles | A-v2 tokens | B tokens |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 51 | 56 | 7 | 12 | 0.36 | 1.68 | 105 | 149 |
+| 3 | 68 | 77 | 1 | 10 | 0.012 | 5.43 | 416 | 477 |
+| 5 | 73 | 82 | 1 | 10 | 0.012 | 9.04 | 728 | 792 |
+
+Source: the [comparison](runs/2026-12-11-b-test/recall-a-vs-b.csv) from [recall_at_k.py](scripts/recall_at_k.py), which selects A-v2's articles with the same function as the runner. Larger k would need more than the 20 articles saved for each question in A's ranking.
 
 **The extra articles did not produce more correct citations.** On the test set, A, B and A-v2 had 71 to 73 correct citations, and no pair differed significantly in any run (all p > 0.7). A-v2 sent the gold article but cited another article in 9, 11 and 10 test questions across the three runs, against 4 for A and 1 for B. A-v2 sent 9.04 articles per test question on average ([results](runs/2026-12-11-test-compare/results.csv)), and the model chose the wrong article among them more often.
 
@@ -198,4 +220,4 @@ This is Graph 2 of the proposal. Per-miss results for [B](runs/2026-12-11-test-c
 
 **Claim.** DAPR reports that putting the document title in front of each passage improved retrieval on 4 of 5 datasets, most on questions that need the document's context. Here, full heading paths did not improve retrieval of Swiss law articles over plain bodies. Spending the same tokens on more plain articles retrieved significantly more gold articles. B also did not fix the test misses where the headings add context that the article text lacks. These results do not support the claim in this setting.
 
-Still planned: recall at 1, 3, 10 and 20 for B on the test set and the proposal's graphs, the review of alternative valid articles, and the answer-quality grading described in the proposal, which has not started.
+Still planned: the proposal's three graphs, whose data is now complete, the review of alternative valid articles, and the answer-quality grading described in the proposal, which has not started.
