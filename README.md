@@ -37,15 +37,16 @@ python3 scripts/compare.py --split test
 
 The results are saved in `runs/<date>-test-compare/`: `summary.csv` has the scores per run and per version, and `results.csv` has every answer. Without `--split test` the same command runs on the development set. See `python3 scripts/compare.py --help` for the other options.
 
-Three more scripts read the saved results and make no API calls:
+Four more scripts read the saved results and make no API calls:
 
 ```sh
 python3 scripts/paired.py runs/<date>-test-compare   # paired comparison and McNemar test
 python3 scripts/did_it_solve.py                      # which of A's test misses B and A-v2 fix, by cause
 python3 scripts/recall_at_k.py                       # recall at k for A and B, and for A-v2 at B's length, on the test set
+python3 scripts/graphs.py                            # the three graphs of the proposal
 ```
 
-`paired.py` compares the versions question by question and writes `paired.txt` in the run folder, unless one is already there. `did_it_solve.py` reads the labelled misses of A in `runs/2026-12-11-test-compare/A/misses-run1.csv` and the three runs of B and A-v2 in the same folder. It writes `B/did-b-solve-a-misses-run1.csv` and `A-v2/did-a-v2-solve-a-misses-run1.csv` there and prints the counts by cause. `recall_at_k.py` reads the rankings that `baseline.py evaluate` saved for A in `runs/2026-12-07-a-test/` and for B in `runs/2026-12-11-b-test/`, and writes `recall-a-vs-b.csv` next to B's rankings. For k = 1, 3 and 5 it also selects A-v2's articles within the tokens of B's first k.
+`paired.py` compares the versions question by question and writes `paired.txt` in the run folder, unless one is already there. `did_it_solve.py` reads the labelled misses of A in `runs/2026-12-11-test-compare/A/misses-run1.csv` and the three runs of B and A-v2 in the same folder. It writes `B/did-b-solve-a-misses-run1.csv` and `A-v2/did-a-v2-solve-a-misses-run1.csv` there and prints the counts by cause. `recall_at_k.py` reads the rankings that `baseline.py evaluate` saved for A in `runs/2026-12-07-a-test/` and for B in `runs/2026-12-11-b-test/`, and writes `recall-a-vs-b.csv` next to B's rankings. For k = 1, 3 and 5 it also selects A-v2's articles within the tokens of B's first k. `graphs.py` reads the files written by the scripts above and the test `summary.csv`, and saves the three graphs as PNG files in `runs/2026-12-11-graphs/`.
 
 ## Law versions
 

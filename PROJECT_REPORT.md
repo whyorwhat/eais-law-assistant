@@ -186,6 +186,12 @@ Sources: development [summary](runs/2026-12-11-dev-compare/summary.csv) and [pai
 
 Recall is out of 100 test questions. Tokens are the mean length of the first k articles as the answer model receives them, counted with o200k_base as for A-v2. Sources: [A's rankings](runs/2026-12-07-a-test/rankings.txt), [B's rankings](runs/2026-12-11-b-test/rankings.txt) and the [comparison](runs/2026-12-11-b-test/recall-a-vs-b.csv), which lists the questions only A or only B finds at each k, produced by [recall_at_k.py](scripts/recall_at_k.py) without embedding or API calls. The script also checks that its counts match the recall printed in both ranking files.
 
+![Graph 1: recall@k against tokens retrieved, one line for A and one for B](runs/2026-12-11-graphs/graph1-recall-vs-tokens.png)
+
+Graph 1 shows the recall table above. Each point is one k (1, 3, 5, 10 and 20), placed at the tokens of the first k articles. B's points lie further right because the headings make its articles 1.6 to 1.9 times as long. Where the two lines overlap, A's is higher: for the same number of tokens, A retrieved the gold article more often.
+
+The three graphs are drawn by [graphs.py](scripts/graphs.py) from the saved result files, without API calls. It uses matplotlib, now pinned in [requirements.txt](requirements.txt) with its dependencies.
+
 **At the same token limit, more plain articles retrieved more gold articles than headings.** On the test set, A-v2 sent the gold article on 10 questions where B did not, and B on 1 where A-v2 did not (p = 0.012). On the development set the split was 10 against 0 (p = 0.002). The proposal uses this comparison to decide whether B helped, so B did not win.
 
 The same comparison at B's first one and first three articles, computed from the saved rankings, points the same way. Within the tokens of B's first three articles, A-v2 found 77 gold articles against B's 68 (10 against 1, p = 0.012). Within the tokens of B's first article, it found 56 against 51, which is not significant (12 against 7, p = 0.36); the development run of 8 December had given 37 against 34. At B's first five, the selections are identical to the A-v2 runs above.
@@ -199,6 +205,10 @@ The same comparison at B's first one and first three articles, computed from the
 Source: the [comparison](runs/2026-12-11-b-test/recall-a-vs-b.csv) from [recall_at_k.py](scripts/recall_at_k.py), which selects A-v2's articles with the same function as the runner. Larger k would need more than the 20 articles saved for each question in A's ranking.
 
 **The extra articles did not produce more correct citations.** On the test set, A, B and A-v2 had 71 to 73 correct citations, and no pair differed significantly in any run (all p > 0.7). A-v2 sent the gold article but cited another article in 9, 11 and 10 test questions across the three runs, against 4 for A and 1 for B. A-v2 sent 9.04 articles per test question on average ([results](runs/2026-12-11-test-compare/results.csv)), and the model chose the wrong article among them more often.
+
+![Graph 3: correct citations against prompt tokens per question for A, B and A-v2](runs/2026-12-11-graphs/graph3-citations-vs-tokens.png)
+
+Graph 3 shows the correct citations of each version, the mean of three runs, against the prompt tokens per question. A used 496 tokens per question, A-v2 802 and B 865. All three had 72 or 73 correct citations, so the extra tokens did not help.
 
 **Variation between runs was small.** A and B gave the same citation result on every question in all three runs. A-v2 changed on 2 questions in each split (Q114 and Q130 on development, Q046 and Q049 on test). Differences of one or two correct citations are within this variation.
 
@@ -216,8 +226,8 @@ Source: the [comparison](runs/2026-12-11-b-test/recall-a-vs-b.csv) from [recall_
 | other | 3 | 0 | 0 | 2 | 1 |
 | total | 23 | 2 | 2 | 5 | 2 |
 
-This is Graph 2 of the proposal. Per-miss results for [B](runs/2026-12-11-test-compare/B/did-b-solve-a-misses-run1.csv) and [A-v2](runs/2026-12-11-test-compare/A-v2/did-a-v2-solve-a-misses-run1.csv), produced by [did_it_solve.py](scripts/did_it_solve.py) without API calls. The script was checked first on synthetic runs covering every verdict.
+Graph 2 below shows the first two columns of this table: A's misses by cause, and how many B fixed by sending the gold article. Per-miss results for [B](runs/2026-12-11-test-compare/B/did-b-solve-a-misses-run1.csv) and [A-v2](runs/2026-12-11-test-compare/A-v2/did-a-v2-solve-a-misses-run1.csv), produced by [did_it_solve.py](scripts/did_it_solve.py) without API calls. The script was checked first on synthetic runs covering every verdict.
+
+![Graph 2: A's 23 test misses by cause, and how many B fixes by sending the gold article](runs/2026-12-11-graphs/graph2-misses-by-cause.png)
 
 **Claim.** DAPR reports that putting the document title in front of each passage improved retrieval on 4 of 5 datasets, most on questions that need the document's context. Here, full heading paths did not improve retrieval of Swiss law articles over plain bodies. Spending the same tokens on more plain articles retrieved significantly more gold articles. B also did not fix the test misses where the headings add context that the article text lacks. These results do not support the claim in this setting.
-
-Still planned: the proposal's three graphs, whose data is now complete, the review of alternative valid articles, and the answer-quality grading described in the proposal, which has not started.
