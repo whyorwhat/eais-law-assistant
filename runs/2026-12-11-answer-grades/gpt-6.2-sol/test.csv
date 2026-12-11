@@ -1,0 +1,301 @@
+version,id,gold,citation,citation_score,model_correct,model_reason,fully_correct
+A,Q002,CO:320,CO:320,1,1,A month of café shifts accepted by the owner can establish an employment contract without a signature because such work is ordinarily expected to be paid.,1
+A,Q004,CO:321,CO:321,1,1,"Article CO:321 requires the employee to work in person unless an agreement or the circumstances provide otherwise, and neither exception is indicated here.",1
+A,Q006,CO:321d,CO:321,0,,,0
+A,Q011,CO:321a,CO:340,0,,,0
+A,Q012,CO:327,CO:327,1,1,"Under CO 327(2), you are entitled to appropriate compensation because you supplied the tools with your employer’s consent and no agreement or custom provides otherwise.",1
+A,Q013,CO:321c,CO:321c,1,1,"Article 321c(2) requires the employer to consult the employee before compensating overtime with time off, so the company cannot unilaterally substitute afternoons off for payment.",1
+A,Q014,CO:327b,CO:327b,1,0,"The company must reimburse business fuel costs, but Article 327b treats wear and tear as a separate entitlement to appropriate compensation proportionate to business use, not as a running or maintenance cost.",0
+A,Q015,CO:324a,CO:324a:2,1,1,"After six months of employment, the employee meets the more-than-three-month threshold and is entitled to three weeks of sick pay in the first year of service.",1
+A,Q016,CO:328,CO:328,1,1,"Article 328 requires your employer to protect you from sexual harassment and ensure that you suffer no further adverse consequences, including retaliation for reporting it.",1
+A,Q017,CO:327,CO:327,1,1,"Under CO 327(1), the employer must supply the tools required for the work because neither an agreement nor custom provides otherwise.",1
+A,Q018,CO:329a,CO:329a:3,1,1,Six months of service entitles the employee to half of their applicable annual holiday allowance under the pro rata rule.,1
+A,Q019,CO:328b,CO:328b,1,1,Article CO 328b does not allow the employer to collect information about private hobbies that neither bears on job suitability nor is necessary to perform the employment contract.,1
+A,Q020,CO:335,CO:335:2,1,1,"Under Article 335(2), the employer who gave notice must state the reasons for termination in writing if the employee requests it.",1
+A,Q021,CO:329a,CO:329a,1,1,Article 329a grants employees under 20 at least five weeks of holiday for a full year of service.,1
+A,Q022,CO:336c,CO:336c:1b,0,,,0
+A,Q023,CO:335c,CO:844:1,0,,,0
+A,Q026,CO:256a,CO:256a,1,1,Article 256a(2) gives the new tenant the right to be informed of the rent paid under the previous lease.,1
+A,Q032,CO:257e,CO:257e:2,1,1,"Article 257e(2) caps security for residential leases at three months’ rent, so the landlord cannot require a four-month deposit.",1
+A,Q034,CO:259d,CO:259d,1,1,"The leak made the property less fit for use, so the tenant can claim a proportionate rent reduction for the three weeks from when the landlord learned of the defect until it was fixed.",1
+A,Q037,CO:259,CO:259,1,1,Routine cleaning of the bathroom drain is minor maintenance that Article CO:259 requires the tenant to handle.,1
+A,Q038,CO:263,CO:263,1,1,"Under CO Article 263, a landlord may withhold consent to a commercial lease transfer only for good cause, and merely preferring a different tenant is not good cause.",1
+A,Q039,CO:260a,CO:260a,1,1,"Removing the partition is a modification that requires the landlord’s written consent under CO:260a, so permission given over the phone is not enough.",1
+A,Q041,CO:262,CO:262,1,1,"The answer correctly lists the three statutory grounds for refusal, and the first does not apply because the tenant has already disclosed all the terms.",1
+A,Q042,CO:266c,CO:266a,0,,,0
+A,Q043,CO:264,CO:264,1,1,"The answer correctly states that proposing an acceptable, solvent replacement willing to take over on the same terms releases the tenant from rent obligations; otherwise, rent remains due until the lease ends or can be terminated under the contract or by law.",1
+A,Q044,CO:266e,CO:266e,1,1,Article 266e requires two weeks’ notice expiring at the end of a one-month lease period for a separately rented parking space.,1
+A,Q045,CO:266l,CO:266l,1,1,"CO:266l requires the landlord to use a canton-approved form to terminate a residential lease, so an ordinary letter does not suffice.",1
+A,Q046,CO:266i,CO:266i,1,1,Article 266i allows the heirs to terminate the lease by giving the legally prescribed notice expiring on the next admissible termination date.,1
+A,Q047,CO:267,CO:284,0,,,0
+A,Q048,CO:267a,CO:267a,1,1,"Because the landlord saw the broken door at handover, Article 267a required immediate notice, so waiting a month forfeits the claim.",1
+A,Q049,CO:271a,CO:271a,1,1,Article 271a(1)(a) allows the tenant to challenge a termination notice given because they requested repairs covered by the lease in good faith.,1
+A,Q050,CO:273,CO:273:1,1,1,Article CO 273(1) requires the tenant to challenge the termination before the conciliation authority within 30 days of receiving the notice.,1
+A,Q051,CO:184,CO:211,0,,,0
+A,Q052,CO:188,CO:188,1,1,"Under Article CO:188, the seller pays the measuring costs unless an agreement or custom provides otherwise.",1
+A,Q053,CO:185,CO:391,0,,,0
+A,Q054,CO:191,CO:191:2,1,1,"Under Article 191(2), the bakery can claim the difference between the contract price and the higher price it paid in good faith to replace the undelivered flour.",1
+A,Q055,CO:189,CO:189,1,1,"The workshop is the agreed place of performance, so the buyer normally pays for shipping the cabinet home unless an agreement or custom provides otherwise.",1
+A,Q057,CO:190,CO:190,1,1,"Under Article CO:190(2), a commercial buyer who still wants delivery must notify the seller without delay when the agreed delivery deadline expires.",1
+A,Q058,CO:199,CO:199,1,1,"Under Article CO:199, the warranty exclusion is void because the seller knowingly concealed the flood damage.",1
+A,Q060,CO:204,CO:204,1,0,"CO 204 requires temporary storage and prompt witnessing, but it does not make witnessing a condition that authorizes the buyer to return the machine.",0
+A,Q062,CO:207,CO:207,1,1,Article 207(1) allows the buyer to seek rescission because the machine’s own defect caused its destruction.,1
+A,Q063,CO:200,CO:201:1,0,,,0
+A,Q064,CO:212,CO:212,1,1,Article CO 212(1) presumes that a firm order without a stated price is priced at the average current market price at the place of performance.,1
+A,Q065,CO:201,CO:201:3,1,1,"Under Article 201(3), a defect that would not be revealed by customary inspection must be reported to the seller immediately upon discovery.",1
+A,Q066,CO:213,CO:372,0,,,0
+A,Q067,CO:203,CO:203,1,1,"Under Article CO:203, a seller who deliberately concealed a defect cannot rely on late notice to limit warranty liability.",1
+A,Q069,CO:205,CO:205,1,1,Article 205 allows the buyer to keep the wardrobe and seek a price reduction reflecting the decrease in value caused by the faulty door.,1
+A,Q073,CO:208,CO:208:2,1,1,"Under Article 208(2), when the sale is rescinded, the seller must refund the price paid together with interest.",1
+A,Q075,CO:211,CO:79,0,,,0
+A,Q076,CC:97,CC:97,1,1,Article CC:97(3) prohibits a religious wedding ceremony before the civil ceremony.,1
+A,Q077,CC:90,CC:102,0,,,0
+A,Q078,CC:98,CC:97,0,,,0
+A,Q080,CC:100,CC:100,1,1,Article 100 allows the wedding ceremony to take place within three months after notification that the preparatory procedure is complete.,1
+A,Q081,CC:92,CC:92,1,1,"The venue deposit is a wedding expense that appears to have been incurred in good faith, so Article 92 allows a claim for a reasonable contribution if it is not inequitable in the overall circumstances.",1
+A,Q082,CC:102,CC:102,1,1,"Article 102 requires two adult witnesses capable of judgement, so the 16-year-old brother cannot serve.",1
+A,Q083,CC:94,CC:94,1,1,"Article 94 requires both partners to be at least 18, so the 17-year-old cannot marry before their next birthday.",1
+A,Q084,CC:105,CC:105,1,1,"Article 105(5) requires annulment if a spouse did not marry of their own free will, which includes being forced to marry.",1
+A,Q085,CC:95,CC:95,1,1,"Because you share a father, you are half-siblings, and Article 95 prohibits marriage between half-siblings.",1
+A,Q086,CC:112,CC:112,1,1,"Article 112 allows spouses to jointly request a divorce and ask the court to decide unresolved issues, including what to do about the flat.",1
+A,Q089,CC:111,CC:111,1,1,Article 111 requires the court to hear both spouses separately and together when they jointly request divorce and submit a comprehensive agreement and joint applications concerning their children.,1
+A,Q091,CC:114,CC:114,1,1,Article CC:114 allows either spouse to petition for divorce without the other's consent once they have lived apart for at least two years.,1
+A,Q093,CC:159,CC:299,0,,,0
+A,Q096,CC:165,CC:165,1,1,Article 165 entitles you to reasonable compensation because your work in your spouse’s shop went significantly beyond your share of supporting the family and was not performed under a separate agreement.,1
+A,Q098,CC:166,CC:202,0,,,0
+A,Q099,CC:169,CC:169,1,1,"Article CC:169 requires your express consent for your husband to sell the family home, even if he owns it.",1
+A,Q100,CC:170,CC:170,1,1,Article 170 allows a spouse to ask the court to order the other spouse to disclose their debts and produce the necessary documents.,1
+A,Q103,CC:458,CC:458,1,1,"Under CC 458, because your brother left no descendants and both parents are alive, each parent inherits half of the estate.",1
+A,Q104,CC:460,CC:459,0,,,0
+A,Q105,CC:462,CC:462,1,1,Article 462 gives the surviving spouse one-half of the estate when the deceased leaves children.,1
+A,Q107,CC:467,CC:467,1,1,Article 467 requires capacity of judgement in addition to being at least 18 years old.,1
+A,Q108,CC:470,CC:668,0,,,0
+A,Q111,CC:505,CC:505,1,0,"CC 505 requires a holographic will to be handwritten by the testator from start to finish, so dating and signing a typed will by hand is not enough.",0
+A,Q112,CC:481,CC:226,0,,,0
+A,Q113,CC:506,CC:506:1,1,1,Article 506(2) requires both witnesses to be present when your uncle declares his final wishes.,1
+A,Q116,CC:484,CC:484,1,1,Article 484 allows you to leave your violin to your friend as a specific legacy in your will without naming them as an heir.,1
+A,Q117,CC:560,CC:603,0,,,0
+A,Q119,CC:566,CC:588,0,,,0
+A,Q120,CC:503,CC:503,1,0,"A sister is disqualified regardless of whether she inherits, but the answer incorrectly calls her a lineal relative rather than a sibling.",0
+A,Q121,CC:567,CC:588,0,,,0
+A,Q122,CC:510,CC:510,1,1,"Under CC 510(1), deliberately tearing up the original will to cancel it revokes the will by destroying the deed.",1
+A,Q123,CC:572,CC:572:1,1,1,"Under Article 572(1), because your father died intestate, your disclaimed share passes to the other heirs as if you had died before him.",1
+A,Q124,CC:490,CC:490,1,1,"Because the will designates your sister as the remainderman, CC:490 requires the competent authority to order an inventory of the inheritance.",1
+A,Q125,CC:602,CC:613,0,,,0
+A,Q126,CC:644,CC:805,0,,,0
+A,Q127,CC:641,CC:927,0,,,0
+A,Q128,CC:646,CO:308,0,,,0
+A,Q132,CC:650,CC:650,1,1,"Article 650 allows either sister to request dissolution, and the facts indicate no agreement or other circumstance that would bar the request.",1
+A,Q133,CC:648,CC:613,0,,,0
+A,Q134,CC:655,CC:800,0,,,0
+A,Q137,CC:657,CC:657,1,1,"Under CC:657(1), a signed letter does not make the agreement binding because a contract to transfer land ownership must be executed as a public deed.",1
+A,Q139,CC:679,CC:679,1,1,Article 679(1) allows you to sue before your wall cracks if your neighbour's excessive exercise of ownership rights threatens imminent damage.,1
+A,Q140,CC:670,CC:670,1,1,Article CC:670 presumes that a hedge marking the boundary is jointly owned by the two neighbouring landowners.,1
+A,Q142,CC:681b,CC:681b,1,1,"Before a sale triggers the statutory right of pre-emption, an agreement excluding it requires a public deed, so a private letter is insufficient.",1
+A,Q143,CC:687,CC:687,1,1,Article 687(1) allows you to cut the encroaching roots on your side because they are damaging your patio and were not removed within a reasonable time after your complaint.,1
+A,Q144,CC:695,CC:695,1,1,CC 695 allows cantons to regulate when a landowner may enter neighbouring land to carry out repairs.,1
+A,Q146,CC:697,CC:697,1,1,"Under Article 697, the parcel owner normally pays for a fence entirely within their own plot.",1
+A,Q147,CC:699,CC:699,1,1,"Article 699 allows anyone to gather wild berries in privately owned woodlands to the extent permitted by local custom, provided no applicable conservation order restricts it.",1
+A,Q148,CC:701,CC:701,1,1,Article 701 requires the neighbour to tolerate the crossing because it was the only way to escape and the danger from falling rocks was considerably greater than the potential damage to a few plants.,1
+A,Q149,CC:700,CC:700,1,1,Article 700 requires the neighbour to let the rightful owner retrieve furniture blown onto the field by the storm.,1
+A,Q150,CC:702,CC:702,1,1,"Article 702 allows municipalities to impose public-interest restrictions on property ownership, including limits on construction for fire safety.",1
+B,Q002,CO:320,CO:320,1,1,Article 320 does not generally require a signature and deems an employment contract concluded when the owner accepts work over a period in circumstances where it could reasonably be expected only in exchange for pay.,1
+B,Q004,CO:321,CO:444,0,,,0
+B,Q006,CO:321d,CO:327,0,,,0
+B,Q011,CO:321a,CO:340,0,,,0
+B,Q012,CO:327,CO:327,1,1,"Because your employer consented to your use of your own tools and no agreement or custom provides otherwise, Article 327 entitles you to appropriate compensation.",1
+B,Q013,CO:321c,CO:321c,1,1,Article 321c(2) requires the employer to consult the employee before granting time off in lieu of overtime pay.,1
+B,Q014,CO:327b,CO:327b,1,0,"Fuel is a normal running cost, but wear and tear is covered separately by appropriate compensation in proportion to the van’s business use, not as a running or maintenance cost.",0
+B,Q015,CO:324a,CO:324a:2,1,1,"After six months of employment, the employee meets the more-than-three-month requirement and is entitled to three weeks’ salary for illness in the first year of service.",1
+B,Q016,CO:328,CO:328,1,1,"The answer correctly states that Article 328 requires the employer to safeguard the employee’s personality rights, protect them from sexual harassment, and ensure they suffer no further adverse consequences.",1
+B,Q017,CO:327,CO:327,1,1,"Under Article 327, the employer must supply the tools needed for the work because neither an agreement nor a custom provides otherwise.",1
+B,Q018,CO:329a,CO:329a,1,1,"Six months of service earns half the annual holiday entitlement, which is two weeks at the standard four-week minimum.",1
+B,Q019,CO:328b,CO:328b,1,1,"Article 328b permits employers to handle employee data only if it concerns suitability for the job or is necessary to perform the employment contract, and the private hobby information described meets neither condition.",1
+B,Q020,CO:335,CO:335,1,1,"Under Article 335(2) CO, an employer who gives notice must provide the reasons in writing if the employee requests them.",1
+B,Q021,CO:329a,CO:329a,1,1,Article CO 329a gives employees under 20 at least five weeks of holiday for a completed year of service.,1
+B,Q022,CO:336c,CO:336c,1,1,"After probation, Article 336c(1)(b) protects an employee in their second year of service against dismissal with notice for up to 90 days of incapacity due to illness through no fault of their own.",1
+B,Q023,CO:335c,CO:335,0,,,0
+B,Q026,CO:256a,CO:256a,1,1,Article CO 256a(2) gives the new tenant the right to be informed of the rent paid under the previous lease.,1
+B,Q032,CO:257e,CO:257e:2,1,1,"Article 257e(2) caps security for residential leases at three months’ rent, so the landlord cannot require a four-month deposit for the flat.",1
+B,Q034,CO:259d,CO:259d,1,1,The answer correctly applies Article 259d: the tenant can claim a proportionate rent reduction for the three weeks between the landlord learning of the leak and fixing it.,1
+B,Q037,CO:259,CO:259,1,0,"You are responsible for routine drain cleaning, but whether you must pay for it depends on local custom.",0
+B,Q038,CO:263,CO:263,1,1,"Under CO Article 263, a landlord may withhold consent to a commercial lease transfer only for good cause, and a mere preference for another tenant is not good cause.",1
+B,Q039,CO:260a,CO:260a,1,1,"Removing the partition is a modification that requires the landlord’s written consent under Article 260a, so permission given over the phone is insufficient.",1
+B,Q041,CO:262,CO:262,1,1,"The answer accurately lists the statutory grounds for refusal, and the first does not apply because you have already disclosed all the terms.",1
+B,Q042,CO:266c,CO:266c,1,1,"The answer correctly states that three months’ notice is required and must expire on a date fixed by local custom or, if there is no such custom, at the end of a three-month period of the lease.",1
+B,Q043,CO:264,CO:264,1,1,"Because the question already assumes the replacement tenant is solvent, the answer correctly identifies the remaining conditions for release: proposing someone acceptable to the landlord who is willing to take over on the same terms.",1
+B,Q044,CO:266e,CO:266e,1,1,Article CO:266e allows you to terminate a separately rented parking space by giving two weeks’ notice expiring at the end of a one-month period of the lease.,1
+B,Q045,CO:266l,CO:266l,1,1,"Article 266l requires the landlord to give written notice on a canton-approved form, so an ordinary letter alone does not satisfy the requirement.",1
+B,Q046,CO:266i,CO:266i,1,1,Article 266i allows the heirs to terminate the lease by giving the legally prescribed notice for the next admissible termination date.,1
+B,Q047,CO:267,CO:284,0,,,0
+B,Q048,CO:267a,CO:267a,1,1,"Because the landlord saw the broken cupboard door at handover, Article 267a required immediate notice, and waiting a month forfeits the claim for that defect.",1
+B,Q049,CO:271a,CO:271a,1,1,Article 271a(1)(a) allows the tenant to challenge the notice because the landlord gave it in response to the tenant’s good-faith request for repairs covered by the lease.,1
+B,Q050,CO:273,CO:273,1,1,Article 273(1) requires the tenant to challenge the termination before the conciliation authority within 30 days of receiving the notice.,1
+B,Q051,CO:184,CO:211,0,,,0
+B,Q052,CO:188,CO:188,1,1,Article CO:188 assigns measuring costs to the seller unless an agreement or custom provides otherwise.,1
+B,Q053,CO:185,CO:376,0,,,0
+B,Q054,CO:191,CO:191,1,1,"Under CO 191(2), the bakery can recover the difference between the contract price and the higher price it paid in good faith to replace the undelivered flour.",1
+B,Q055,CO:189,CO:189,1,1,"The workshop was the agreed place of performance, so the buyer normally pays for the extra transport home.",1
+B,Q057,CO:190,CO:190,1,1,"Under CO 190(2), a commercial buyer who still wants delivery must notify the seller without delay when the agreed delivery deadline expires.",1
+B,Q058,CO:199,CO:199,1,1,"The seller knowingly concealed the flood damage, so Article CO:199 renders the warranty exclusion void.",1
+B,Q060,CO:204,CO:204,1,0,"The answer correctly rules out immediate return, but wrongly implies that having the machine’s condition witnessed permits its return; Article 204 requires temporary storage and prompt witnessing as separate duties.",0
+B,Q062,CO:207,CO:207,1,1,Article 207(1) allows the buyer to seek rescission when the machine's own defect destroys it beyond repair.,1
+B,Q063,CO:200,CO:201,0,,,0
+B,Q064,CO:212,CO:212,1,1,Article CO:212(1) presumes that a firm order placed without a stated price is priced at the average current market price at the place of performance.,1
+B,Q065,CO:201,CO:201,1,1,Article 201(3) requires the buyer to notify the seller immediately upon discovering a defect that customary inspection would not have revealed.,1
+B,Q066,CO:213,CO:372,0,,,0
+B,Q067,CO:203,CO:203,1,1,"Under Article CO:203, a seller who deliberately concealed a defect cannot rely on late notice to limit warranty liability.",1
+B,Q069,CO:205,CO:205,1,1,Article 205 allows the buyer to keep the wardrobe and seek a price reduction reflecting the loss in value caused by the faulty door.,1
+B,Q073,CO:208,CO:208,1,1,Article 208(2) requires the seller to refund the sale price paid together with interest when the sale is rescinded.,1
+B,Q075,CO:211,CO:315,0,,,0
+B,Q076,CC:97,CC:97,1,1,Article 97(3) prohibits a religious wedding ceremony before the civil ceremony.,1
+B,Q077,CC:90,CC:96,0,,,0
+B,Q078,CC:98,CC:98,1,1,Article 98(1) allows the couple to start the preparatory procedure at the civil register office of either partner’s domicile.,1
+B,Q080,CC:100,CC:100,1,1,The answer correctly states that the wedding must take place within three months after notification that the preparatory procedure is complete.,1
+B,Q081,CC:92,CC:92,1,1,Article CC:92 allows you to claim a reasonable contribution toward the venue deposit if you paid it in good faith in anticipation of the wedding and a contribution would not be inequitable in the overall circumstances.,1
+B,Q082,CC:102,CC:102,1,0,"The brother cannot serve because he is not an adult, but Article 102 treats adulthood and capacity of judgement as separate requirements, so his age alone does not establish that he lacks capacity of judgement.",0
+B,Q083,CC:94,CC:94,1,1,"Article 94 requires both people to be at least 18, so the 17-year-old cannot marry before their next birthday.",1
+B,Q084,CC:105,CC:105:5,1,1,"Article CC:105(5) requires annulment when a spouse did not marry of their own free will, which includes being forced to marry.",1
+B,Q085,CC:95,CC:255a,0,,,0
+B,Q086,CC:112,CC:112,1,1,"Article 112 allows spouses to file jointly for divorce and ask the court to decide unresolved matters, including what to do about the flat.",1
+B,Q089,CC:111,CC:111,1,1,Article 111 requires the court to hear both spouses separately and together to verify that their wish to divorce and their agreement are freely made and carefully considered.,1
+B,Q091,CC:114,CC:114,1,1,Article 114 allows either spouse to petition for divorce without the other's consent once they have lived apart for at least two years at the time of filing.,1
+B,Q093,CC:159,CC:163,0,,,0
+B,Q096,CC:165,CC:165,1,1,Article 165 entitles the spouse to reasonable compensation because the unpaid work in the shop significantly exceeded the required contribution to family support and was not performed under a separate agreement.,1
+B,Q098,CC:166,CC:166,1,1,"Because the spouses live together and family groceries are a day-to-day need, Article 166 makes them jointly and severally liable for the purchase, so the shop can demand payment from either spouse.",1
+B,Q099,CC:169,CC:169,1,1,"Article 169 requires your express consent for your husband to sell the family home on his own, even if he is its sole owner.",1
+B,Q100,CC:170,CC:170,1,1,Article 170 allows a spouse to ask the court to order disclosure of debts and production of the necessary financial records.,1
+B,Q103,CC:458,CC:458,1,1,"Under Article 458, because your brother left no descendants and both parents are alive, each parent inherits one-half of the estate.",1
+B,Q104,CC:460,CC:459,0,,,0
+B,Q105,CC:462,CC:462,1,1,"Under Article 462, the surviving spouse receives one-half of the estate when sharing it with the deceased’s children.",1
+B,Q107,CC:467,CC:467,1,1,Article 467 requires capacity of judgement in addition to being at least 18 years old.,1
+B,Q108,CC:470,CC:484,0,,,0
+B,Q111,CC:505,CC:505,1,0,"Article 505 requires a holographic will to be handwritten from start to finish, so dating and signing a typed will by hand does not make it valid.",0
+B,Q112,CC:481,CC:458,0,,,0
+B,Q113,CC:506,CC:506,1,1,Article 506(2) requires two witnesses to be present together when your uncle declares his oral will.,1
+B,Q116,CC:484,CC:484,1,1,Article 484 allows you to leave your violin to your friend as a specific legacy without naming them as an heir.,1
+B,Q117,CC:560,CC:603,0,,,0
+B,Q119,CC:566,CC:230,0,,,0
+B,Q120,CC:503,CC:503,1,0,"The conclusion is right, but Article 503 disqualifies your sister because she is your sibling, not because she is a lineal relative, regardless of whether you leave her anything.",0
+B,Q121,CC:567,CC:588,0,,,0
+B,Q122,CC:510,CC:510,1,1,"Article 510(1) allows a testator to revoke a will by destroying the deed, as the testator did by deliberately tearing up the original.",1
+B,Q123,CC:572,CC:572,1,0,"Article 572(1) distributes your share as if you had predeceased your father, so your descendants, if any, would take your place rather than your share automatically passing to your siblings.",0
+B,Q124,CC:490,CC:553,0,,,0
+B,Q125,CC:602,CC:613,0,,,0
+B,Q126,CC:644,CO:187,0,,,0
+B,Q127,CC:641,CC:927,0,,,0
+B,Q128,CC:646,CC:342,0,,,0
+B,Q132,CC:650,CC:650,1,1,"Article 650 gives either co-owner the right to request dissolution, and the facts disclose no applicable exception.",1
+B,Q133,CC:648,712o:1,0,,,0
+B,Q134,CC:655,CC:800,0,,,0
+B,Q137,CC:657,CO:216,0,,,0
+B,Q139,CC:679,CC:679,1,1,Article CC:679 allows you to seek court protection before the wall cracks if the neighbour's excessive use of their land threatens imminent damage.,1
+B,Q140,CC:670,CC:670,1,1,Article CC:670 presumes that a hedge marking the boundary is jointly owned by both neighbouring landowners.,1
+B,Q142,CC:681b,CC:681a,0,,,0
+B,Q143,CC:687,CC:687,1,1,Article 687 allows you to sever the encroaching roots on your side because they damage your patio and were not removed within a reasonable time after your complaint.,1
+B,Q144,CC:695,CC:695,1,1,Article 695 allows cantons to set detailed rules on when a landowner may enter neighbouring land to carry out repairs.,1
+B,Q146,CC:697,CC:697,1,1,"Article 697(1) makes you, as the owner, responsible for the cost of a fence entirely within your plot, so the exception for co-owned boundary markers does not apply.",1
+B,Q147,CC:699,CC:699,1,1,"Article 699 permits gathering wild berries in privately owned woodlands to the extent allowed by local custom, unless an applicable conservation order restricts it.",1
+B,Q148,CC:701,CC:701,1,1,"Crossing the flower bed was the only way to escape the falling rocks, and that danger was considerably greater than the potential damage to a few plants.",1
+B,Q149,CC:700,CC:700,1,1,Article 700 requires the neighbour to let the rightful owner enter the field to retrieve furniture blown there by the storm.,1
+B,Q150,CC:702,CC:702,1,1,Article CC:702 allows municipalities to restrict what owners build on their land for fire safety when the restrictions serve the public interest.,1
+A-v2,Q002,CO:320,CO:320,1,1,"Under Article 320, no signature is required, and the owner's acceptance of a month of café shifts that could reasonably be expected only in exchange for pay establishes an employment contract.",1
+A-v2,Q004,CO:321,CO:321,1,1,Article CO:321 requires you to work the shift yourself because the shop did not agree to a substitute and no circumstances requiring one are stated.,1
+A-v2,Q006,CO:321d,CO:321,0,,,0
+A-v2,Q011,CO:321a,CO:340,0,,,0
+A-v2,Q012,CO:327,CO:327,1,1,"Under CO 327(2), you are entitled to appropriate compensation because you supplied the tools with your employer’s consent and no agreement or custom provides otherwise.",1
+A-v2,Q013,CO:321c,CO:321c,1,1,"Article 321c(2) requires the employer to consult the employee before compensating overtime with time off in lieu, so the company cannot impose afternoons off unilaterally.",1
+A-v2,Q014,CO:327b,CO:327b,1,0,"The company must cover normal business fuel costs, but wear and tear is separately compensated under paragraph 2 in an appropriate amount proportionate to business use, not reimbursed as a running or maintenance cost.",0
+A-v2,Q015,CO:324a,CO:324a:2,1,1,"After six months of employment, the employee meets the more-than-three-month threshold and is entitled to three weeks of sick pay in the first year of service.",1
+A-v2,Q016,CO:328,CO:328,1,1,"Article 328 requires your employer to protect you from sexual harassment and ensure that you suffer no further adverse consequences, including retaliation for reporting it.",1
+A-v2,Q017,CO:327,CO:327,1,1,"Because neither an agreement nor a trade custom provides otherwise, Article 327 requires the employer to supply the tools needed for the work.",1
+A-v2,Q018,CO:329a,CO:329a:3,1,1,Six months of service entitles the employee to half of their applicable annual holiday allowance under Article 329a(3).,1
+A-v2,Q019,CO:328b,CO:328b,1,0,"The conclusion is right for unrelated hobbies, but the answer reverses the rule by implying that either condition failing bars collection, when job suitability or contractual necessity alone is sufficient.",0
+A-v2,Q020,CO:335,CO:335:2,1,1,"Under Article CO:335(2), the employer who gave notice must provide the reasons for termination in writing if the employee requests them.",1
+A-v2,Q021,CO:329a,CO:329a,1,1,"At 19, you are under 20 and have completed a full year of service, so Article 329a entitles you to at least five weeks of holiday.",1
+A-v2,Q022,CO:336c,CO:336c:1b,0,,,0
+A-v2,Q023,CO:335c,CO:337d,0,,,0
+A-v2,Q026,CO:256a,CO:256a,1,1,Article 256a(2) gives the new tenant the right to be informed of the rent paid under the previous lease.,1
+A-v2,Q032,CO:257e,CO:257e:2,1,1,"Article 257e(2) caps security for residential leases at three months’ rent, so the landlord cannot require a four-month deposit for the flat.",1
+A-v2,Q034,CO:259d,CO:259d,1,1,"The leak made the property less fit for use, so the tenant can claim a proportionate rent reduction for the three weeks between the landlord learning of the defect and fixing it.",1
+A-v2,Q037,CO:259,CO:259,1,1,"Article CO:259 makes the tenant responsible for routine minor cleaning, which includes cleaning the bathroom drain.",1
+A-v2,Q038,CO:263,CO:263,1,1,"Under CO 263, the landlord may refuse consent only for good cause, and merely preferring a different tenant is not good cause.",1
+A-v2,Q039,CO:260a,CO:260a,1,1,"Removing the partition is a modification under CO:260a(1), so the landlord’s consent must be in writing and permission given only by phone is insufficient.",1
+A-v2,Q041,CO:262,CO:262,1,1,"The answer correctly lists the three statutory grounds for refusal, and because you disclosed all the terms, only unfair sublease terms or major disadvantages for the landlord could justify refusal in your case.",1
+A-v2,Q042,CO:266c,CO:266a,0,,,0
+A-v2,Q043,CO:264,CO:264,1,1,"The question already assumes the replacement tenant is solvent, and the answer correctly states the remaining conditions for release and how long rent remains due if those conditions are not met.",1
+A-v2,Q044,CO:266e,CO:266e,1,1,Article CO:266e requires two weeks’ notice expiring at the end of a one-month lease period for a separately rented parking space.,1
+A-v2,Q045,CO:266l,CO:266l,1,1,"Article 266l requires the landlord to use a canton-approved form to terminate a residential lease, so an ordinary letter does not satisfy that requirement.",1
+A-v2,Q046,CO:266i,CO:266i,1,1,Article 266i allows the heirs to terminate the lease by giving the legally prescribed notice for the next admissible termination date.,1
+A-v2,Q047,CO:267,CO:284,0,,,0
+A-v2,Q048,CO:267a,CO:267a,1,1,"Because the landlord saw the broken cupboard door at handover, Article 267a required immediate notice, and the landlord forfeited the claim by staying silent.",1
+A-v2,Q049,CO:271a,CO:271a,1,1,Article 271a(1)(a) allows a tenant to challenge a termination notice given because they requested repairs covered by the lease in good faith.,1
+A-v2,Q050,CO:273,CO:273:1,1,1,Article 273(1) requires you to challenge the termination before the conciliation authority within 30 days of receiving the notice.,1
+A-v2,Q051,CO:184,CO:211,0,,,0
+A-v2,Q052,CO:188,CO:188,1,1,"Under Article CO:188, the seller bears the cost of measuring the fabric unless an agreement or custom provides otherwise.",1
+A-v2,Q053,CO:185,CO:376,0,,,0
+A-v2,Q054,CO:191,CO:191:2,1,1,"Under Article 191(2), the bakery can recover the difference between the contract price and the higher price it paid in good faith to replace the undelivered flour.",1
+A-v2,Q055,CO:189,CO:189,1,1,"The workshop was the agreed place of performance, so the buyer normally pays for shipping the cabinet home unless an agreement or custom provides otherwise.",1
+A-v2,Q057,CO:190,CO:190,1,1,"Under CO 190(2), a commercial buyer who still wants delivery must notify the seller without delay once the agreed delivery deadline expires.",1
+A-v2,Q058,CO:199,CO:199,1,1,"Under Article CO:199, the seller cannot rely on the warranty exclusion because they knowingly concealed the car’s flood damage.",1
+A-v2,Q060,CO:204,CO:204,1,0,"CO 204 requires temporary storage and prompt witnessing of the machine’s condition, but it does not authorize return once the condition has been witnessed.",0
+A-v2,Q062,CO:207,CO:207,1,1,Article CO 207(1) allows the buyer to seek rescission because the machine’s own defect destroyed it.,1
+A-v2,Q063,CO:200,CO:201:1,0,,,0
+A-v2,Q064,CO:212,CO:212,1,1,Article CO:212(1) presumes that a firm order without a stated price is priced at the average current market price at the place of performance.,1
+A-v2,Q065,CO:201,CO:201,1,1,"Under CO:201(3), a hidden defect that a customary inspection would not reveal must be reported to the seller immediately upon discovery.",1
+A-v2,Q066,CO:213,CO:372,0,,,0
+A-v2,Q067,CO:203,CO:203,1,1,"Under CO 203, a seller who deliberately concealed a defect cannot rely on the buyer’s late notice to defeat the warranty claim.",1
+A-v2,Q069,CO:205,CO:368,0,,,0
+A-v2,Q073,CO:208,CO:208,1,1,Article 208(2) CO requires the seller to refund the purchase price with interest when the sale is rescinded.,1
+A-v2,Q075,CO:211,CO:79,0,,,0
+A-v2,Q076,CC:97,CC:97,1,1,"Article CC:97(3) prohibits a religious wedding ceremony before the civil ceremony, even if the religious ceremony is already booked.",1
+A-v2,Q077,CC:90,CC:102,0,,,0
+A-v2,Q078,CC:98,CC:97:2,0,,,0
+A-v2,Q080,CC:100,CC:100,1,1,Article CC:100 allows the wedding ceremony to take place within three months after notification that the preparatory procedure is complete.,1
+A-v2,Q081,CC:92,CC:92,1,1,"A wedding venue deposit incurred in good faith qualifies for a reasonable contribution if that would not be inequitable in the overall circumstances, and nothing in the question suggests a lack of good faith.",1
+A-v2,Q082,CC:102,CC:102,1,1,"Article 102 requires both witnesses to be adults capable of judgment, so your 16-year-old brother cannot serve and your adult sister can serve if she is capable of judgment.",1
+A-v2,Q083,CC:94,CC:94,1,1,"Article 94 requires both partners to be at least 18, so the 17-year-old cannot marry before their next birthday.",1
+A-v2,Q084,CC:105,CC:105:5,1,1,"Article 105(5) requires annulment if a spouse did not marry of their own free will, which includes being forced to marry.",1
+A-v2,Q085,CC:95,CC:95,1,1,"Because they share a father, they are half-siblings, and Article 95 prohibits marriage between half-siblings.",1
+A-v2,Q086,CC:112,CC:112,1,1,"Article 112 allows spouses to jointly request a divorce and ask the court to decide unresolved matters, including what to do about the flat.",1
+A-v2,Q089,CC:111,CC:111,1,1,Article CC:111 requires the court to hear spouses both separately and together when they jointly request divorce and submit a comprehensive agreement with joint applications concerning their children.,1
+A-v2,Q091,CC:114,CC:114,1,1,Article 114 allows either spouse to petition for divorce without the other spouse’s consent if they have lived apart for at least two years when the petition is filed.,1
+A-v2,Q093,CC:159,CC:299,0,,,0
+A-v2,Q096,CC:165,CC:165,1,1,Article 165 entitles the spouse to reasonable compensation because the unpaid work in the shop significantly exceeded the required family contribution and was not performed under a separate agreement or other legal relationship.,1
+A-v2,Q098,CC:166,CC:202,0,,,0
+A-v2,Q099,CC:169,CO:266m:1,0,,,0
+A-v2,Q100,CC:170,CC:170,1,1,Article 170 allows either spouse to ask the court to order the other spouse to disclose their debts and produce the necessary financial records.,1
+A-v2,Q103,CC:458,CC:458:2,1,1,"Because your brother left no descendants and both parents are alive, Article 458 gives each parent one-half of the estate.",1
+A-v2,Q104,CC:460,CC:460,1,1,"A relationship traced only through a shared great-grandparent falls outside the grandparents’ line, where Article 460 ends relatives’ succession rights.",1
+A-v2,Q105,CC:462,CC:462,1,1,"Under Article 462, the surviving spouse receives one-half of the estate when sharing it with the deceased’s children.",1
+A-v2,Q107,CC:467,CC:467,1,1,Article 467 requires capacity of judgement in addition to being at least 18 years old to make a will.,1
+A-v2,Q108,CC:470,CC:545,0,,,0
+A-v2,Q111,CC:505,CC:505,1,0,"Article 505 requires a holographic will to be handwritten from start to finish, so adding a handwritten date and signature to a typed will is not enough.",0
+A-v2,Q112,CC:481,CC:462,0,,,0
+A-v2,Q113,CC:506,CC:506:1,1,1,Article 506(2) requires two witnesses to be present together when your uncle declares his final wishes orally.,1
+A-v2,Q116,CC:484,CC:484,1,1,Article 484 allows you to leave your violin to your friend as a specific legacy without naming them as an heir.,1
+A-v2,Q117,CC:560,CC:603,0,,,0
+A-v2,Q119,CC:566,CC:588,0,,,0
+A-v2,Q120,CC:503,CC:503,1,0,"The conclusion is right, but your sister is disqualified because she is your sibling, not a lineal relative, regardless of whether she inherits anything.",0
+A-v2,Q121,CC:567,CC:567,1,0,"As a named heir, you have three months from the date you received official notice, not from the date you first learned of your succession rights.",0
+A-v2,Q122,CC:510,CC:510,1,1,"Under Article CC:510(1), deliberately tearing up the original will to cancel it revokes the will by destruction.",1
+A-v2,Q123,CC:572,CC:572,1,0,"Article 572(1) treats you as having predeceased your father, so your descendants, if any, may inherit in your place rather than your share necessarily passing to your siblings.",0
+A-v2,Q124,CC:490,CC:490,1,1,"Under CC:490(1), the competent authority must order an inventory because the will designates your sister as the remainderman.",1
+A-v2,Q125,CC:602,CC:613,0,,,0
+A-v2,Q126,CC:644,CO:209,0,,,0
+A-v2,Q127,CC:641,CC:927,0,,,0
+A-v2,Q128,CC:646,CC:342,0,,,0
+A-v2,Q132,CC:650,CC:650:1,1,1,"Article CC:650 gives each co-owner the right to request dissolution, and the facts disclose no agreement or other bar to exercising that right.",1
+A-v2,Q133,CC:648,CC:648,1,1,"Under CC:648(2), selling the whole cottage requires all three co-owners’ consent because they have not unanimously agreed to a different arrangement.",1
+A-v2,Q134,CC:655,CC:342,0,,,0
+A-v2,Q137,CC:657,CO:216,0,,,0
+A-v2,Q139,CC:679,CC:679,1,1,CC 679(1) allows you to seek court protection before the wall cracks because the imminent damage results from your neighbour exceeding their ownership rights.,1
+A-v2,Q140,CC:670,CC:670,1,1,"Under Article CC:670, a hedge marking the boundary is presumed to be jointly owned by the two neighbouring landowners.",1
+A-v2,Q142,CC:681b,CC:681b,1,1,"Before a triggering sale occurs, an agreement excluding the statutory right of pre-emption requires a public deed, so a private letter is insufficient.",1
+A-v2,Q143,CC:687,CC:687,1,1,Article 687 allows you to cut encroaching roots on your side if they damage your property and remain after your neighbour has had a reasonable time to remove them following your complaint.,1
+A-v2,Q144,CC:695,CC:695,1,1,"CC:695 allows cantons to regulate a landowner’s right to enter neighbouring land to carry out repairs, including when entry is permitted.",1
+A-v2,Q146,CC:697,CC:697,1,1,"Under Article 697, the parcel owner normally pays for a fence entirely within their own plot.",1
+A-v2,Q147,CC:699,CC:699,1,1,"Article 699 permits gathering wild berries in privately owned woodlands to the extent allowed by local custom, provided no applicable conservation order restricts it.",1
+A-v2,Q148,CC:701,CC:701:1,1,1,"Crossing the flower bed was the only way to escape, and the danger from falling rocks was considerably greater than the potential damage to a few plants.",1
+A-v2,Q149,CC:700,CC:700,1,1,Article 700 requires the neighbour to let you retrieve your furniture because it was carried onto their land by the wind.,1
+A-v2,Q150,CC:702,CC:702,1,1,"Article 702 allows municipalities to impose restrictions on land ownership, including limits on construction for fire safety, when those restrictions serve the public interest.",1

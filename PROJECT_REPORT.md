@@ -1,6 +1,6 @@
 # Swiss law assistant implementation report
 
-As of 11 December 2026, the repository contains the frozen Milestone 1 evaluation data and the three versions of the assistant: A (plain articles), B (articles with their heading paths) and A-v2 (more plain articles within B's tokens). All three were compared on the development set and the frozen test set, with three answer runs each. On the test set, B's headings did not improve retrieval over A. A-v2 retrieved significantly more gold articles than B at the same token budget (10 questions against 1, exact McNemar p = 0.012), and all three versions had 71 to 73 correct citations out of 100. Accepting the alternative articles reviewed on 11 December does not change these conclusions. The [README](README.md) contains the setup commands. Run results and costs are tracked in the [experiment log](EXPERIMENT_LOG.md).
+As of 11 December 2026, the repository contains the frozen Milestone 1 evaluation data and the three versions of the assistant: A (plain articles), B (articles with their heading paths) and A-v2 (more plain articles within B's tokens). All three were compared on the development set and the frozen test set, with three answer runs each. On the test set, B's headings did not improve retrieval over A. A-v2 retrieved significantly more gold articles than B at the same token budget (10 questions against 1, exact McNemar p = 0.012), and all three versions had 71 to 73 correct citations out of 100. Accepting the alternative articles reviewed on 11 December does not change these conclusions. A grader model, checked against our hand grades, judged 200 of the 218 test answers that cite the gold article correct, with no significant difference between the versions. The [README](README.md) contains the setup commands. Run results and costs are tracked in the [experiment log](EXPERIMENT_LOG.md).
 
 ## Implementation history
 
@@ -247,3 +247,28 @@ Seven alternative question–article pairs qualified across four questions. Q051
 The [offline rescorer](scripts/rescore_extra_gold.py) used the same shared file for all nine saved runs. All 900 original per-case retrieval and citation scores matched the prior results, and the frozen test CSV matched the Milestone 1 ZIP byte for byte. [Per-case results](runs/2026-12-11-extra-gold/scores/results.csv).
 
 With B’s first article as the token budget, B retrieved an accepted article for 51 questions and A-v2 for 57 (7 B-only, 13 A-v2-only, exact two-sided McNemar p = 0.2632). At five articles the split was 1 B-only and 9 A-v2-only (p = 0.0215). The original conclusions hold under this shared alternative list. The review pool was defined at the five-article budget, so the top-one rescore does not imply a separate review of every top-one miss. At three articles B scored 71 and A-v2 scored 79 (1 B-only, 9 A-v2-only, p = 0.0215). The rescorer prints the totals and paired comparisons and saves one per-case CSV.
+
+## 11 December 2026 — Answer quality on the test set
+
+The citation score checks which article an answer cites, not what the answer says. To check the answers themselves, a model graded every run 1 test answer that cites the gold article, as planned in the proposal. The grader reads the question, the gold article and the answer, and says whether the answer reaches the right conclusion without a material error. Answers citing another article were not graded, because the citation score already counts them as wrong. [Grader script](scripts/grade_answers.py)
+
+**Checking the grader against our hand grades.** Before grading the test, the grader graded 51 answers we had already graded by hand, without seeing our grades: the 43 answers of A's development run 1 that cite the gold article, read on 4 December, and the 8 Milestone 1 answers that cite it. Five of the 51 were wrong. The proposal trusts the grader only if it agrees with at least 90% of our grades. [Hand grades](runs/2026-12-11-answer-grades/hand-grades.csv)
+
+| Grader | Agrees with our grades | Wrong answers found | Cost (USD) |
+|---|---:|---:|---:|
+| gpt-4o-mini | 48/51 (94%) | 2 of 5 | 0.003 |
+| gpt-6.2-sol | 49/51 (96%) | 5 of 5 | 0.049 |
+
+Only 5 of the 51 answers are wrong, so a grader that accepts every answer would also agree on 46/51 (90%). Finding the wrong answers therefore matters more than the agreement. gpt-4o-mini, the model that also wrote the answers, missed three of them (Q135, Q003 and Q145). gpt-6.2-sol found all five. It disagreed with us only on Q072 and Q136, which we had counted as correct but noted as borderline on 4 December. We therefore used gpt-6.2-sol for the test. [gpt-4o-mini check](runs/2026-12-11-answer-grades/gpt-4o-mini/check.csv), [gpt-6.2-sol check](runs/2026-12-11-answer-grades/gpt-6.2-sol/check.csv)
+
+**Test results.** Of the 218 test answers that cite the gold article, the grader judged 200 correct (92%).
+
+| Version | Cites the gold article | And the answer is correct |
+|---|---:|---:|
+| A | 73 | 69 |
+| B | 72 | 65 |
+| A-v2 | 73 | 66 |
+
+We count an answer as fully correct when it cites the gold article and the grader judges it correct. To compare two versions, we went through the 100 test questions of run 1 and counted the questions where only one of the two versions gave a fully correct answer. The p-value comes from the exact two-sided McNemar test on these two counts, the same test the proposal uses for retrieval and citations. No pair of versions differed significantly: B against A-v2 7 against 8 (p = 1.00), A against B 8 against 4 (p = 0.39), A against A-v2 5 against 2 (p = 0.45). The [paired comparison](runs/2026-12-11-answer-grades/gpt-6.2-sol/paired.csv) lists the questions behind each count. It is produced from the per-answer grades, without API calls, by `python3 scripts/grade_answers.py compare`.
+
+The wrong answers come from 9 questions, and four of them (Q014, Q060, Q111 and Q120) were wrong in all three versions. When the model cites the right article, its answer is usually correct, and neither the headings nor the extra articles changed this. Only run 1 was graded, and the grader was checked on 51 answers with only five wrong ones. [Per-answer grades](runs/2026-12-11-answer-grades/gpt-6.2-sol/test.csv), [requests and responses](runs/2026-12-11-answer-grades/gpt-6.2-sol/test.jsonl)

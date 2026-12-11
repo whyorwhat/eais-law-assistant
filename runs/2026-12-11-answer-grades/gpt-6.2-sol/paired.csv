@@ -1,0 +1,4 @@
+first,second,first_fully_correct,second_fully_correct,only_first,only_second,exact_mcnemar_p,only_first_ids,only_second_ids
+B,A-v2,65,66,7,8,1.0,Q019 Q022 Q042 Q069 Q078 Q098 Q099,Q004 Q037 Q082 Q085 Q104 Q124 Q133 Q142
+A,B,69,65,8,4,0.3877,Q004 Q037 Q082 Q085 Q123 Q124 Q137 Q142,Q022 Q042 Q078 Q098
+A,A-v2,69,66,5,2,0.4531,Q019 Q069 Q099 Q123 Q137,Q104 Q133
