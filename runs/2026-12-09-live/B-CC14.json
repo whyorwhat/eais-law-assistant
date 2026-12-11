@@ -1,0 +1,86 @@
+{
+  "question": "Mira turns 17 tomorrow. Has she reached the age of majority under the Swiss Civil Code, and if not, at what age will she reach it?",
+  "selected": [
+    "CC:14",
+    "CC:94",
+    "CC:264d",
+    "CC:disp_u1/art_12_a",
+    "CC:467"
+  ],
+  "version": "B",
+  "k": 5,
+  "ranked": [
+    "CC:14",
+    "CC:94",
+    "CC:264d",
+    "CC:disp_u1/art_12_a",
+    "CC:467",
+    "CC:16",
+    "CC:105a",
+    "CC:17",
+    "CC:disp_u1/art_7_a",
+    "CC:264a",
+    "CC:disp_u1/art_14",
+    "CC:270b",
+    "CC:13",
+    "CC:277",
+    "CC:264b",
+    "CC:260c",
+    "CC:19d",
+    "CC:605",
+    "CC:263",
+    "CC:468"
+  ],
+  "request": {
+    "model": "gpt-4o-mini",
+    "temperature": 0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Answer the Swiss law question briefly. Cite one CC or CO article, including its letter suffix if any. Return JSON with \"answer\" and \"article_id\" (code:number). Use the supplied articles.\n\nCC:14\nSwiss Civil Code > Part One: Law of Persons > Title One: Natural Persons > Chapter One: Legal Personality > A. Personality in general > II. Capacity to act > 2. Requirements > b. Majority > Art. 14\nA person is of age if he or she has reached the age of 18.\n\nCC:94\nSwiss Civil Code > Part Two: Family Law > Division One: Marital Law > Title Three: Marriage > Chapter Two: Requirements for Marriage > A. Capacity to marry > Art. 94\nMarriage may be entered into by two person who have reached 18 years of age and have capacity of judgement.\n\nCC:264d\nSwiss Civil Code > Part Two: Family Law > Division Two: Kinship > Title Seven: Formation of the Parent-Child Relationship > Chapter Four: Adoption > A. Adoption of minors > V. Difference in age > Art. 264d\n1 The age difference between the child and the persons wishing to adopt may not be less than 16 years and not more than 45 years. 2 Exceptions may be made if this is necessary for the welfare of the child. The person wishing to adopt must justify the exception.\n\nCC:disp_u1/art_12_a\nSwiss Civil Code > Final Title: Commencement and Implementing Provisions > Chapter One: Application of Former and New Law > C. Family law > IIIbis. Adoption > 1. Continuation of the previous law > Art. 12a\n1 An adoption pronounced before the new provisions of the Federal Act of 30 June 1972 on the Amendment of the Swiss Civil Code come into force continues to be governed by the law that came into force on 1 January 1912; consents validly given in accordance with this law remain effective in every case. 2 Persons who are not yet 20 years old when the Federal Act of 7 October 1994 comes into force may still be adopted in accordance with the provisions on minority after attaining majority provided the application is filed within two years of the Federal Act coming into force and of their 20th birthday.\n\nCC:467\nSwiss Civil Code > Part Three: Law of Succession > Division One: Heirs > Title Fourteen: Dispositions Mortis Causa > Section One: Capacity of Disposition > A. Wills > Art. 467\nAny person who has the capacity of judgement and is at least 18 years old has the right to draw up a will disposing of his or her property in accordance with the limits and forms prescribed by law.\n\nMira turns 17 tomorrow. Has she reached the age of majority under the Swiss Civil Code, and if not, at what age will she reach it?"
+      }
+    ],
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "response": {
+    "id": "chatcmpl-Et1p7zcyxA3N37eVDHbpyj44sEg0Y",
+    "object": "chat.completion",
+    "created": 1796783757,
+    "model": "gpt-4o-mini-2024-07-18",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "logprobs": null,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"answer\": \"Mira has not yet reached the age of majority under the Swiss Civil Code. She will reach it at the age of 18.\",\n  \"article_id\": \"CC:14\"\n}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 607,
+      "completion_tokens": 44,
+      "total_tokens": 651,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "cost_usd": 0.000118,
+    "budget_left_usd": 19.963153
+  },
+  "usable": true,
+  "citation": "CC:14",
+  "answer": "Mira has not yet reached the age of majority under the Swiss Civil Code. She will reach it at the age of 18.",
+  "seconds": 1.599301333,
+  "citation_in_context": true,
+  "expected": "CC:14",
+  "exit_code": 0,
+  "exact_string_match": true,
+  "citation_score": 1
+}

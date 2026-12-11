@@ -1,0 +1,86 @@
+{
+  "question": "Nora rents an apartment on an indefinite lease. Under the default rule, how much notice must she give to terminate the residential lease, and when can it end if there is no local custom?",
+  "selected": [
+    "CO:266a",
+    "CO:266c",
+    "CO:257d",
+    "CO:266n",
+    "CO:266b"
+  ],
+  "version": "B",
+  "k": 5,
+  "ranked": [
+    "CO:266a",
+    "CO:266c",
+    "CO:257d",
+    "CO:266n",
+    "CO:266b",
+    "CO:282",
+    "CO:266m",
+    "CO:266l",
+    "CO:296",
+    "CO:266k",
+    "CO:298",
+    "CO:272d",
+    "CO:266d",
+    "CO:257f",
+    "CO:266",
+    "CO:293",
+    "CO:285",
+    "CO:264",
+    "CO:266e",
+    "CO:261"
+  ],
+  "request": {
+    "model": "gpt-4o-mini",
+    "temperature": 0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Answer the Swiss law question briefly. Cite one CC or CO article, including its letter suffix if any. Return JSON with \"answer\" and \"article_id\" (code:number). Use the supplied articles.\n\nCO:266a\nCode of Obligations > Division Two: Types of Contractual Relationship > Title Eight: The Lease > Section One: General Provisions > O. End of lease > II. Notice of termination and termination dates > 1. In general > Art. 266a\n1 The parties may give notice to terminate a lease of indefinite duration by observing the legally prescribed notice periods and termination dates, except where they have agreed a longer notice period or a different termination date. 2 Where the prescribed notice period or termination date is not observed, termination will be effective as of the next termination date.\n\nCO:266c\nCode of Obligations > Division Two: Types of Contractual Relationship > Title Eight: The Lease > Section One: General Provisions > O. End of lease > II. Notice of termination and termination dates > 3. Residential premises > Art. 266c\nA party may terminate a lease of residential premises by giving three months’ notice expiring on a date fixed by local custom or, in the absence of such custom, at the end of a three-month period of the lease.\n\nCO:257d\nCode of Obligations > Division Two: Types of Contractual Relationship > Title Eight: The Lease > Section One: General Provisions > E. Obligations of the tenant or lessee > I. Payment of rent and accessory charges > 4. Tenant in arrears > Art. 257d\n1 Where, having accepted the property, the tenant or lessee is in arrears with payments of rent or accessory charges, the landlord or lessor may set a time limit for payment and notify him that in the event of non-payment the landlord or lessor will terminate the lease on expiry of that time limit. The minimum time limit is ten days, and 30 days for leases of residential or commercial premises. 2 In the event of non-payment within the time limit the landlord or lessor may terminate the contract with immediate effect or, for leases of residential and commercial premises, subject to at least 30 days’ notice ending on the last day of a calendar month.\n\nCO:266n\nCode of Obligations > Division Two: Types of Contractual Relationship > Title Eight: The Lease > Section One: General Provisions > O. End of lease > IV. Required form of notice for residential and commercial premises > 2. Family residence > b. Notice given by the landlord > Art. 266n\nNotice of termination given by the landlord and any notification of a time limit for payment accompanied by a warning of termination in the event of non-payment (Art. 257d) must be served separately on the tenant and on his spouse or registered partner.\n\nCO:266b\nCode of Obligations > Division Two: Types of Contractual Relationship > Title Eight: The Lease > Section One: General Provisions > O. End of lease > II. Notice of termination and termination dates > 2. Immovable and movable structures > Art. 266b\nA party may terminate a lease of immovable property or a movable structure by giving three months’ notice expiring on a date fixed by local custom or, in the absence of such custom, at the end of a six-month period of the lease.\n\nNora rents an apartment on an indefinite lease. Under the default rule, how much notice must she give to terminate the residential lease, and when can it end if there is no local custom?"
+      }
+    ],
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "response": {
+    "id": "chatcmpl-Et1p4qjIOUVdPlwSHBti6HNOoy0Ys",
+    "object": "chat.completion",
+    "created": 1796783754,
+    "model": "gpt-4o-mini-2024-07-18",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "logprobs": null,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"answer\": \"Nora must give three months' notice to terminate her residential lease. If there is no local custom, the lease can end at the end of a three-month period.\",\n  \"article_id\": \"CO:266c\"\n}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 748,
+      "completion_tokens": 52,
+      "total_tokens": 800,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "cost_usd": 0.000144,
+    "budget_left_usd": 19.966734
+  },
+  "usable": true,
+  "citation": "CO:266c",
+  "answer": "Nora must give three months' notice to terminate her residential lease. If there is no local custom, the lease can end at the end of a three-month period.",
+  "seconds": 3.657735833,
+  "citation_in_context": true,
+  "expected": "CO:266c",
+  "exit_code": 0,
+  "exact_string_match": true,
+  "citation_score": 1
+}

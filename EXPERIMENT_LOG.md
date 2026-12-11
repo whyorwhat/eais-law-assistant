@@ -18,3 +18,12 @@ Append one row per run, including repeats and failed runs. Save each run's confi
 | 2026-12-08 | `e68fe0e` + working tree | Frozen package A, top 5, GPT-4o-mini | One new fictional peer question | 0.000095 | [Answer and request](runs/2026-12-08-peer-check/A.txt) cited CO:349a |
 | 2026-12-08 | `e68fe0e` + working tree | Frozen package B, top 5, GPT-4o-mini | Same fictional peer question | 0.000187 | [Answer and request](runs/2026-12-08-peer-check/B.txt) cited CO:349d |
 | 2026-12-08 | `e68fe0e` + working tree | Frozen package A-v2, B top-5 budget, GPT-4o-mini | Same fictional peer question | 0.000156 | [Answer and request](runs/2026-12-08-peer-check/A-v2.txt) cited CO:327b |
+| 2026-12-09 | `2122de6` | A, k=5, bge-m3 and GPT-4o-mini | Fresh fictional question (CC:14) | 0.000092 | [Answer and request](runs/2026-12-09-live/A-CC14.json) cited CC:14 (1/1) |
+| 2026-12-09 | `2122de6` | A, k=5, bge-m3 and GPT-4o-mini | Fresh fictional question (CO:266c) | 0.000112 | [Answer and request](runs/2026-12-09-live/A-CO266c.json) cited CO:266a (0/1) |
+| 2026-12-09 | `2122de6` | A, k=5, bge-m3 and GPT-4o-mini | Fresh fictional question (CO:335c) | 0.000098 | [Answer and request](runs/2026-12-09-live/A-CO335c.json) cited CO:335c:1 (1/1) |
+| 2026-12-09 | `2122de6` | A-v2, k=5, bge-m3 and GPT-4o-mini | Fresh fictional question (CC:14) | 0.000112 | [Answer and request](runs/2026-12-09-live/A-v2-CC14.json) cited CC:14 (1/1) |
+| 2026-12-09 | `2122de6` | A-v2, k=5, bge-m3 and GPT-4o-mini | Fresh fictional question (CO:266c) | 0.000138 | [Answer and request](runs/2026-12-09-live/A-v2-CO266c.json) cited CO:266c (1/1) |
+| 2026-12-09 | `2122de6` | A-v2, k=5, bge-m3 and GPT-4o-mini | Fresh fictional question (CO:335c) | 0.000123 | [Answer and request](runs/2026-12-09-live/A-v2-CO335c.json) cited CO:335c:1 (1/1) |
+| 2026-12-09 | `2122de6` | B, k=5, bge-m3 and GPT-4o-mini | Fresh fictional question (CC:14) | 0.000118 | [Answer and request](runs/2026-12-09-live/B-CC14.json) cited CC:14 (1/1) |
+| 2026-12-09 | `2122de6` | B, k=5, bge-m3 and GPT-4o-mini | Fresh fictional question (CO:266c) | 0.000144 | [Answer and request](runs/2026-12-09-live/B-CO266c.json) cited CO:266c (1/1) |
+| 2026-12-09 | `2122de6` | B, k=5, bge-m3 and GPT-4o-mini | Fresh fictional question (CO:335c) | 0.000158 | [Answer and request](runs/2026-12-09-live/B-CO335c.json) cited CO:335c (1/1) |

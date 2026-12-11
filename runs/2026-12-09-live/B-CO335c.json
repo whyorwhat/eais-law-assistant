@@ -1,0 +1,86 @@
+{
+  "question": "Leo is in his sixth year with the same employer. With no special agreement, what notice period applies if he resigns, and when does it expire?",
+  "selected": [
+    "CO:335c",
+    "CO:266a",
+    "CO:335a",
+    "CO:337d",
+    "CO:334"
+  ],
+  "version": "B",
+  "k": 5,
+  "ranked": [
+    "CO:335c",
+    "CO:266a",
+    "CO:335a",
+    "CO:337d",
+    "CO:334",
+    "CO:337c",
+    "CO:266d",
+    "CO:266",
+    "CO:266k",
+    "CO:822a",
+    "CO:266b",
+    "CO:296",
+    "CO:339c",
+    "CO:336c",
+    "CO:266c",
+    "CO:335",
+    "CO:335b",
+    "CO:266g",
+    "CO:295",
+    "CO:350"
+  ],
+  "request": {
+    "model": "gpt-4o-mini",
+    "temperature": 0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Answer the Swiss law question briefly. Cite one CC or CO article, including its letter suffix if any. Return JSON with \"answer\" and \"article_id\" (code:number). Use the supplied articles.\n\nCO:335c\nCode of Obligations > Division Two: Types of Contractual Relationship > Title Ten: The Employment Contract > Section One: The Individual Employment Contract > G. End of the employment relationship > II. Open-ended employment relationship > 2. Notice periods > c. After the probation period > Art. 335c\n1 The employment relationship may be terminated at one month’s notice during the first year of service, at two months’ notice in the second to ninth years of service and at three months’ notice thereafter, all such notice to expire at the end of a calendar month. 2 These notice periods may be varied by written individual, standard or collective employment contract; however, they may be reduced to less than one month only by collective employment contract and only for the first year of service. 3 If the employer terminates the employment relationship and if the employee is entitled to parental leave in accordance with Article 329g before the end of the employment relationship, the period of notice of termination shall be extended by the number of days of paternity leave not yet taken.\n\nCO:266a\nCode of Obligations > Division Two: Types of Contractual Relationship > Title Eight: The Lease > Section One: General Provisions > O. End of lease > II. Notice of termination and termination dates > 1. In general > Art. 266a\n1 The parties may give notice to terminate a lease of indefinite duration by observing the legally prescribed notice periods and termination dates, except where they have agreed a longer notice period or a different termination date. 2 Where the prescribed notice period or termination date is not observed, termination will be effective as of the next termination date.\n\nCO:335a\nCode of Obligations > Division Two: Types of Contractual Relationship > Title Ten: The Employment Contract > Section One: The Individual Employment Contract > G. End of the employment relationship > II. Open-ended employment relationship > 2. Notice periods > a. In general > Art. 335a\n1 Notice periods must be the same for both parties; where an agreement provides for different notice periods, the longer period is applicable to both parties. 2 However, where the employer has given notice to terminate the employment relationship or expressed an intention to do so for economic reasons, the employee may be permitted a shorter notice period by individual agreement, standard employment contract or collective employment contract.\n\nCO:337d\nCode of Obligations > Division Two: Types of Contractual Relationship > Title Ten: The Employment Contract > Section One: The Individual Employment Contract > G. End of the employment relationship > IV. Termination with immediate effect > 2. Consequences > c. Failure to take up post and departure without just cause > Art. 337d\n1 Where the employee fails to take up his post or leaves it without notice without good cause, the employer is entitled to compensation equal to one-quarter of the employee’s monthly salary; in addition, he is entitled to damages for any further losses. 2 Where the employer has suffered no losses or lower losses than the value of the compensation stipulated in the previous paragraph, the court may reduce the compensation at its discretion. 3 Where the claim for damages is not extinguished by set-off, it must be asserted by means of legal action or debt enforcement proceedings within 30 days of the failure to take up the post or departure from it, failing which it prescribes. 4 ...\n\nCO:334\nCode of Obligations > Division Two: Types of Contractual Relationship > Title Ten: The Employment Contract > Section One: The Individual Employment Contract > G. End of the employment relationship > I. Fixed-term employment relationship > Art. 334\n1 A fixed-term employment relationship ends without notice. 2 A fixed-term employment relationship tacitly extended beyond the agreed duration is deemed to be an open-ended employment relationship. 3 After ten years, any employment relationship contracted for a longer duration may be terminated by either party by giving six months’ notice expiring at the end of a month.\n\nLeo is in his sixth year with the same employer. With no special agreement, what notice period applies if he resigns, and when does it expire?"
+      }
+    ],
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "response": {
+    "id": "chatcmpl-Et1p6K31hgoSV6dPHJnR1BRFB1aE8",
+    "object": "chat.completion",
+    "created": 1796783756,
+    "model": "gpt-4o-mini-2024-07-18",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "logprobs": null,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"answer\": \"Leo must provide two months' notice, which will expire at the end of the calendar month.\",\n  \"article_id\": \"CO:335c\"\n}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 899,
+      "completion_tokens": 37,
+      "total_tokens": 936,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "cost_usd": 0.000158,
+    "budget_left_usd": 19.966355
+  },
+  "usable": true,
+  "citation": "CO:335c",
+  "answer": "Leo must provide two months' notice, which will expire at the end of the calendar month.",
+  "seconds": 1.344511875,
+  "citation_in_context": true,
+  "expected": "CO:335c",
+  "exit_code": 0,
+  "exact_string_match": true,
+  "citation_score": 1
+}

@@ -128,3 +128,9 @@ On a new fictional train-ticket question, [A](runs/2026-12-08-peer-check/A.txt),
 ## 9 December 2026 — Rebuilt Milestone 3 peer package
 
 Replaced the [Milestone 3 ZIP](milestone-3.zip) to remove development evaluation scripts from the peer package. The CLI and evaluation runner share answer generation and citation scoring through runtime modules. The peer CLI now surfaces service and configuration exceptions directly and still checks for missing credentials and unusable model responses. The corpus and both indexes came from the previous ZIP. The rebuilt archive passed its integrity check, and the extracted CLI ran for A, B and A-v2 with mocked services and a mock tokenizer for A-v2. The scorer check also passed. SHA-256 is `2e68442c693386fb97c90f1d087d298e152b3af7887f6623c3ff2bbdf3c6a075`.
+
+## 9 December 2026 — Live Milestone 3 check
+
+Ran the repository CLI at `2122de6` with local bge-m3, the course GPT-4o-mini endpoint and k=5. The four runtime scripts, article corpus and both indexes matched the ZIP byte for byte. Three new fictional questions covered residential lease termination, resignation in year six and age of majority. Reference articles were chosen from the corpus before execution. The frozen test set was unused.
+
+[All nine calls](runs/2026-12-09-live/) returned usable answers consistent with the corpus on the main points. Each context included the expected article. The project scorer accepted 2/3 citations for A and 3/3 each for B and A-v2, including paragraph-qualified citations. [A’s lease answer](runs/2026-12-09-live/A-CO266c.json) cited CO:266a, which does not specify the three-month rule in CO:266c. The context check therefore passed despite the citation error. [Recorded API charges](EXPERIMENT_LOG.md) totaled USD 0.001095. This small smoke test verifies live execution and cannot establish a ranking.

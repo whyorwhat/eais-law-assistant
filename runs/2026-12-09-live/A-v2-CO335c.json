@@ -1,0 +1,98 @@
+{
+  "question": "Leo is in his sixth year with the same employer. With no special agreement, what notice period applies if he resigns, and when does it expire?",
+  "selected": [
+    "CO:335c",
+    "CO:266o",
+    "CO:335a",
+    "CO:266a",
+    "CO:334",
+    "CO:844",
+    "CO:822a"
+  ],
+  "reference": [
+    "CO:335c",
+    "CO:266a",
+    "CO:335a",
+    "CO:337d",
+    "CO:334"
+  ],
+  "budget_tokens": 820,
+  "context_tokens": 581,
+  "encoding": "o200k_base",
+  "version": "A-v2",
+  "k": 5,
+  "ranked": [
+    "CO:335c",
+    "CO:266o",
+    "CO:335a",
+    "CO:266a",
+    "CO:334",
+    "CO:844",
+    "CO:822a",
+    "CO:336c",
+    "CO:266d",
+    "CO:337d",
+    "CO:285",
+    "CO:296",
+    "CO:418q",
+    "CO:350",
+    "CO:356c",
+    "CC:70",
+    "CO:336b",
+    "CO:266b",
+    "CO:266",
+    "CO:324a"
+  ],
+  "request": {
+    "model": "gpt-4o-mini",
+    "temperature": 0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Answer the Swiss law question briefly. Cite one CC or CO article, including its letter suffix if any. Return JSON with \"answer\" and \"article_id\" (code:number). Use the supplied articles.\n\nCO:335c\n1 The employment relationship may be terminated at one month’s notice during the first year of service, at two months’ notice in the second to ninth years of service and at three months’ notice thereafter, all such notice to expire at the end of a calendar month. 2 These notice periods may be varied by written individual, standard or collective employment contract; however, they may be reduced to less than one month only by collective employment contract and only for the first year of service. 3 If the employer terminates the employment relationship and if the employee is entitled to parental leave in accordance with Article 329g before the end of the employment relationship, the period of notice of termination shall be extended by the number of days of paternity leave not yet taken.\n\nCO:266o\nNotice of termination is void if it does not conform to Articles 266l–266n.\n\nCO:335a\n1 Notice periods must be the same for both parties; where an agreement provides for different notice periods, the longer period is applicable to both parties. 2 However, where the employer has given notice to terminate the employment relationship or expressed an intention to do so for economic reasons, the employee may be permitted a shorter notice period by individual agreement, standard employment contract or collective employment contract.\n\nCO:266a\n1 The parties may give notice to terminate a lease of indefinite duration by observing the legally prescribed notice periods and termination dates, except where they have agreed a longer notice period or a different termination date. 2 Where the prescribed notice period or termination date is not observed, termination will be effective as of the next termination date.\n\nCO:334\n1 A fixed-term employment relationship ends without notice. 2 A fixed-term employment relationship tacitly extended beyond the agreed duration is deemed to be an open-ended employment relationship. 3 After ten years, any employment relationship contracted for a longer duration may be terminated by either party by giving six months’ notice expiring at the end of a month.\n\nCO:844\n1 Members may leave only at the end of the financial year and on expiry of one year’s notice. 2 The articles of association may stipulate a shorter notice period and may permit departures in the course of the financial year.\n\nCO:822a\n1 Where a company member files an action for leave to resign for good cause or a company member tenders his resignation based on a right of resignation under the articles of association, the managing directors must notify the other company members without delay. 2 If other company members within three months of receipt of such notice file an action for leave to resign for good cause or exercise a right of resignation under the articles of association, all departing company members must be treated equally in proportion to the nominal value of their capital contributions. Where additional financial contributions have been made, the value thereof must be added to the nominal value.\n\nLeo is in his sixth year with the same employer. With no special agreement, what notice period applies if he resigns, and when does it expire?"
+      }
+    ],
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "response": {
+    "id": "chatcmpl-Et1p6JdjV6uBIJ8sQVQ0aEQWpe3nP",
+    "object": "chat.completion",
+    "created": 1796783756,
+    "model": "gpt-4o-mini-2024-07-18",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "logprobs": null,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"answer\": \"Leo must provide two months' notice, which will expire at the end of the calendar month.\",\n  \"article_id\": \"CO:335c:1\"\n}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 660,
+      "completion_tokens": 39,
+      "total_tokens": 699,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "cost_usd": 0.000123,
+    "budget_left_usd": 19.963256
+  },
+  "usable": true,
+  "citation": "CO:335c:1",
+  "answer": "Leo must provide two months' notice, which will expire at the end of the calendar month.",
+  "seconds": 1.371898292,
+  "citation_in_context": true,
+  "expected": "CO:335c",
+  "exit_code": 0,
+  "exact_string_match": false,
+  "citation_score": 1
+}

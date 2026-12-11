@@ -1,0 +1,86 @@
+{
+  "question": "Mira turns 17 tomorrow. Has she reached the age of majority under the Swiss Civil Code, and if not, at what age will she reach it?",
+  "selected": [
+    "CC:disp_u1/art_12_a",
+    "CC:14",
+    "CC:disp_u1/art_8_b",
+    "CC:94",
+    "CC:314d"
+  ],
+  "version": "A",
+  "k": 5,
+  "ranked": [
+    "CC:disp_u1/art_12_a",
+    "CC:14",
+    "CC:disp_u1/art_8_b",
+    "CC:94",
+    "CC:314d",
+    "CC:19d",
+    "CC:314c",
+    "CC:13",
+    "CC:disp_u1/art_9_g",
+    "CC:270b",
+    "CC:550",
+    "CC:43a",
+    "CC:314e",
+    "CC:99",
+    "CC:disp_u1/art_7_a",
+    "CC:268",
+    "CO:1144",
+    "CC:467",
+    "CC:disp_u1/art_13_c_bis",
+    "CC:disp_u1/art_14"
+  ],
+  "request": {
+    "model": "gpt-4o-mini",
+    "temperature": 0,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Answer the Swiss law question briefly. Cite one CC or CO article, including its letter suffix if any. Return JSON with \"answer\" and \"article_id\" (code:number). Use the supplied articles.\n\nCC:disp_u1/art_12_a\n1 An adoption pronounced before the new provisions of the Federal Act of 30 June 1972 on the Amendment of the Swiss Civil Code come into force continues to be governed by the law that came into force on 1 January 1912; consents validly given in accordance with this law remain effective in every case. 2 Persons who are not yet 20 years old when the Federal Act of 7 October 1994 comes into force may still be adopted in accordance with the provisions on minority after attaining majority provided the application is filed within two years of the Federal Act coming into force and of their 20th birthday.\n\nCC:14\nA person is of age if he or she has reached the age of 18.\n\nCC:disp_u1/art_8_b\nA Swiss woman who married under the previous law may within one year of the new law coming into force declare to the competent authority of her former canton of origin that she wishes to retain the citizenship that she held as a single woman.\n\nCC:94\nMarriage may be entered into by two person who have reached 18 years of age and have capacity of judgement.\n\nCC:314d\n1 The following persons, provided they are not subject to professional confidentiality under the Swiss Criminal Code, are obliged to report if there are clear indications that the physical, psychological or sexual integrity of a child is at risk and that they cannot remedy the threat as part of their professional activities: 1. specialists from the fields of medicine, psychology, care services, childcare, education, counselling, religion and sport who have regular contact with children; 2. persons who learn of such a case in their official capacity. 2 The duty to notify is fulfilled when a person notifies a superior. 3 The cantons may provide for further notification obligations.\n\nMira turns 17 tomorrow. Has she reached the age of majority under the Swiss Civil Code, and if not, at what age will she reach it?"
+      }
+    ],
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "response": {
+    "id": "chatcmpl-Et1p7NvWPDCqmOpzZHOFyVJuRZxOg",
+    "object": "chat.completion",
+    "created": 1796783757,
+    "model": "gpt-4o-mini-2024-07-18",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "logprobs": null,
+        "message": {
+          "role": "assistant",
+          "content": "{\"answer\":\"Mira has not yet reached the age of majority under the Swiss Civil Code. She will reach the age of majority when she turns 18.\",\"article_id\":\"CC:14\"}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 455,
+      "completion_tokens": 39,
+      "total_tokens": 494,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "cost_usd": 9.2e-05,
+    "budget_left_usd": 19.960298
+  },
+  "usable": true,
+  "citation": "CC:14",
+  "answer": "Mira has not yet reached the age of majority under the Swiss Civil Code. She will reach the age of majority when she turns 18.",
+  "seconds": 1.485810833,
+  "citation_in_context": true,
+  "expected": "CC:14",
+  "exit_code": 0,
+  "exact_string_match": true,
+  "citation_score": 1
+}
