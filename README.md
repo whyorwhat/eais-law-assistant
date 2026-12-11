@@ -37,6 +37,15 @@ python3 scripts/compare.py --split test
 
 The results are saved in `runs/<date>-test-compare/`: `summary.csv` has the scores per run and per version, and `results.csv` has every answer. Without `--split test` the same command runs on the development set. See `python3 scripts/compare.py --help` for the other options.
 
+Two more scripts read the saved results and make no API calls:
+
+```sh
+python3 scripts/paired.py runs/<date>-test-compare   # paired comparison and McNemar test
+python3 scripts/did_b_solve.py                       # which of A's test misses B fixes, by cause
+```
+
+`paired.py` compares the versions question by question and writes `paired.txt` in the run folder, unless one is already there. `did_b_solve.py` reads the labelled misses of A in `runs/2026-12-11-test-compare/A/misses-run1.csv` and B's three runs in the same folder. It writes `B/did-b-solve-a-misses-run1.csv` there and prints the counts by cause.
+
 ## Law versions
 
 We use the English versions of both acts that were in force on 27 November 2026, as published on [Fedlex](https://www.fedlex.admin.ch). We downloaded them that day as Akoma Ntoso XML and never edit them.

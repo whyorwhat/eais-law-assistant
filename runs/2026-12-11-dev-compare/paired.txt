@@ -1,0 +1,57 @@
+Folder: runs/2026-12-11-dev-compare (dev, 50 questions, 3 runs each, commit 4315317)
+
+Gold article among the articles sent (the same in every run: yes, so run 1 is shown)
+  A      44/50
+  B      39/50
+  A-v2   49/50
+  A vs B: only A 7, only B 2, exact McNemar p = 0.1797
+    only A: Q010 Q035 Q059 Q061 Q068 Q071 Q110
+    only B: Q025 Q092
+  A vs A-v2: only A 0, only A-v2 5, exact McNemar p = 0.0625
+    only A: -
+    only A-v2: Q005 Q025 Q092 Q101 Q130
+  B vs A-v2: only B 0, only A-v2 10, exact McNemar p = 0.0020
+    only B: -
+    only A-v2: Q005 Q010 Q035 Q059 Q061 Q068 Q071 Q101 Q110 Q130
+
+Correct citations
+  A      43, 43, 43 (runs 1-3)
+  B      38, 38, 38 (runs 1-3)
+  A-v2   45, 47, 45 (runs 1-3)
+  A vs B, run 1: only A 7, only B 2, exact McNemar p = 0.1797
+    only A: Q010 Q035 Q059 Q061 Q068 Q071 Q110
+    only B: Q025 Q092
+  A vs B, run 2: only A 7, only B 2, exact McNemar p = 0.1797
+    only A: Q010 Q035 Q059 Q061 Q068 Q071 Q110
+    only B: Q025 Q092
+  A vs B, run 3: only A 7, only B 2, exact McNemar p = 0.1797
+    only A: Q010 Q035 Q059 Q061 Q068 Q071 Q110
+    only B: Q025 Q092
+  A vs A-v2, run 1: only A 1, only A-v2 3, exact McNemar p = 0.6250
+    only A: Q059
+    only A-v2: Q005 Q025 Q092
+  A vs A-v2, run 2: only A 1, only A-v2 5, exact McNemar p = 0.2188
+    only A: Q059
+    only A-v2: Q005 Q025 Q092 Q114 Q130
+  A vs A-v2, run 3: only A 1, only A-v2 3, exact McNemar p = 0.6250
+    only A: Q059
+    only A-v2: Q005 Q025 Q092
+  B vs A-v2, run 1: only B 0, only A-v2 7, exact McNemar p = 0.0156
+    only B: -
+    only A-v2: Q005 Q010 Q035 Q061 Q068 Q071 Q110
+  B vs A-v2, run 2: only B 0, only A-v2 9, exact McNemar p = 0.0039
+    only B: -
+    only A-v2: Q005 Q010 Q035 Q061 Q068 Q071 Q110 Q114 Q130
+  B vs A-v2, run 3: only B 0, only A-v2 7, exact McNemar p = 0.0156
+    only B: -
+    only A-v2: Q005 Q010 Q035 Q061 Q068 Q071 Q110
+
+Gold article sent but another article cited
+  A      1, 1, 1
+  B      1, 1, 1
+  A-v2   4, 2, 4
+
+Questions whose citation result changes between runs
+  A      0: -
+  B      0: -
+  A-v2   2: Q114 Q130

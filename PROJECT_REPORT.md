@@ -137,4 +137,55 @@ Verification used real local retrieval and a simulated course API, so it cost no
 
 The B index was restored from the [Milestone 3 ZIP](milestone-3.zip). The local A index file differed from the packaged one, but all 2,757 vectors were identical. The pinned tiktoken 0.13.0 has no wheel for Python 3.15, so A-v2 was checked with Python 3.12. A and B also ran under Python 3.9.6. The repository now records Python 3.12 in [.python-version](.python-version), and [requirements.txt](requirements.txt) pins tiktoken's dependencies too. A fresh environment created by uv from these two files used Python 3.12.13 and loaded the GPT-4o-mini tokenizer. The [README](README.md#setup) now lists the setup steps and the single command that repeats the test comparison.
 
-Planned: answer runs of B and A-v2 on the development split, then the three-version comparison on the frozen test set from a committed version.
+## 11 December 2026 — A, B and A-v2 on the development and test sets
+
+Both runs used the [comparison runner](scripts/compare.py) with three runs per version, five articles for A and B, and for A-v2 the whole plain articles that fit in the tokens of B's first five. Answers came from gpt-4o-mini at temperature 0. The development run used commit `4315317` and the test run `b4d21ac`, with no uncommitted changes in scripts or data. The nine development runs cost 0.061630 USD and the nine test runs 0.121943 USD. The outputs are in [runs/2026-12-11-dev-compare](runs/2026-12-11-dev-compare) and [runs/2026-12-11-test-compare](runs/2026-12-11-test-compare), and each run has a line in the [experiment log](EXPERIMENT_LOG.md). The results are reported after the cause labels of A's test misses (see next section).
+
+## 11 December 2026 — Cause labels for A's test misses
+
+After the test run, we labelled each of A's 23 test misses with a cause, using only the question, the gold article and A's first five articles. We did not look neither at the results of B/A-v2 (to not be biased during the check), nor at which questions B or A-v2 got right while labelling. The causes and reasons are in the [review sheet](runs/2026-12-11-test-compare/A/misses-run1.csv).
+
+| Cause | Misses |
+|---|---|
+| vocabulary | 17 |
+| missing context | 2 |
+| both | 1 |
+| other | 3 |
+
+Most misses are about vocabulary, so we expect B to fix few of them: the headings add new information only in Q063, Q093 and Q108. "Other" covers Q117, where another article found answers the question as well as the gold one, and Q011 and Q121, where the words are close and the headings add nothing new.
+
+## 11 December 2026 — Results of A, B and A-v2
+
+The [paired comparison script](scripts/paired.py) counts, for each pair of versions, the questions that only one of them gets right, and applies the exact McNemar test from the proposal.
+
+| Version | Dev: gold article sent | Dev: correct citations, runs 1–3 | Test: gold article sent | Test: correct citations, runs 1–3 | Test: prompt tokens per run |
+|---|---:|---:|---:|---:|---:|
+| A | 44/50 | 43, 43, 43 | 77/100 | 73, 73, 73 | 49,572 |
+| B | 39/50 | 38, 38, 38 | 73/100 | 72, 72, 72 | 86,489 |
+| A-v2 | 49/50 | 45, 47, 45 | 82/100 | 73, 71, 72 | 80,175 |
+
+Sources: development [summary](runs/2026-12-11-dev-compare/summary.csv) and [paired counts](runs/2026-12-11-dev-compare/paired.txt), test [summary](runs/2026-12-11-test-compare/summary.csv) and [paired counts](runs/2026-12-11-test-compare/paired.txt). Retrieval gave the same articles in all three runs, so each version has one "gold article sent" count.
+
+**Headings did not help retrieval.** On the test set, A sent the gold article on 6 questions where B did not, and B on 2 where A did not (exact McNemar p = 0.29). On the development set the split was 7 against 2 (p = 0.18). B sent 74% more prompt tokens than A on the test set.
+
+**At the same token limit, more plain articles retrieved more gold articles than headings.** On the test set, A-v2 sent the gold article on 10 questions where B did not, and B on 1 where A-v2 did not (p = 0.012). On the development set the split was 10 against 0 (p = 0.002). The proposal uses this comparison to decide whether B helped, so B did not win.
+
+**The extra articles did not produce more correct citations.** On the test set, A, B and A-v2 had 71 to 73 correct citations, and no pair differed significantly in any run (all p > 0.7). A-v2 sent the gold article but cited another article in 9, 11 and 10 test questions across the three runs, against 4 for A and 1 for B. A-v2 sent 9.04 articles per test question on average ([results](runs/2026-12-11-test-compare/results.csv)), and the model chose the wrong article among them more often.
+
+**Variation between runs was small.** A and B gave the same citation result on every question in all three runs. A-v2 changed on 2 questions in each split (Q114 and Q130 on development, Q046 and Q049 on test). Differences of one or two correct citations are within this variation.
+
+**The test set was harder than the development set.** A's correct citations fell from 43/50 (86%) to 73/100 (73%). The drop came from retrieval: the gold article was sent for 88% of development questions and 77% of test questions. When it was sent, A cited it in 43 of 44 development cases and 73 of 77 test cases. The retrieval-only run of 7 December had already found the same 77/100. With 50 questions, the 95% Wilson interval for 43/50 is 74% to 93%, so the development figure was uncertain.
+
+**B fixed 2 of A's 23 test misses, and neither was one where we expected the headings to help.** [did_b_solve.py](scripts/did_b_solve.py) compares the cause labels with A's run 1 and B's three runs, without API calls; it was checked first on synthetic runs covering every verdict. B sent the gold article for Q078 and Q098 and cited it in all three runs. Both were labelled vocabulary, and Q078 was a close call between vocabulary and missing context. B fixed none of the three misses where the headings add information the article text lacks (Q063, Q093, Q108). The prediction that B would fix few misses held, but not the prediction of which ones. With two fixes, the sample is too small to say more. B ranked the gold article higher than A in 10 of the 23 misses, but only these two reached the top five. Against them, B lost 6 questions where A had sent the gold article, which explains 73 against 77. [Per-miss results](runs/2026-12-11-test-compare/B/did-b-solve-a-misses-run1.csv), Graph 2 of the proposal:
+
+| Cause | Misses | B sends the gold article | B cites it in every run |
+|---|---:|---:|---:|
+| vocabulary | 17 | 2 | 2 |
+| missing context | 2 | 0 | 0 |
+| both | 1 | 0 | 0 |
+| other | 3 | 0 | 0 |
+| total | 23 | 2 | 2 |
+
+**Claim.** DAPR reports that putting the document title in front of each passage improved retrieval on 4 of 5 datasets, most on questions that need the document's context. Here, full heading paths did not improve retrieval of Swiss law articles over plain bodies. Spending the same tokens on more plain articles retrieved significantly more gold articles. B also did not fix the test misses where the headings add context that the article text lacks. These results do not support the claim in this setting.
+
+Still planned: the same count for A-v2, recall at 1, 3, 10 and 20 for B on the test set and the proposal's graphs, the review of alternative valid articles, and the answer-quality grading described in the proposal, which has not started.
