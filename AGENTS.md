@@ -4,7 +4,7 @@ When work changes the implementation, dataset, evaluation, milestone package, or
 
 ## Frozen test set
 
-Preserve the submitted Milestone 1 test set byte for byte, including both repository copies of `data/2026-12-01/test.csv` and the copy in `milestone-1.zip`. Use the development set to guide changes. Score and record the first version before implementing the first experimental change, then use the same frozen test set for the final comparison.
+Preserve the test set (`data/2026-12-01/test.csv`) byte for byte stored. Use the development set (`data/2026-12-01/dev.csv`) to guide changes. Score and record the first version before implementing the first experimental change, then use the same frozen test set for the final comparison.
 
 ## Experiment logging
 
