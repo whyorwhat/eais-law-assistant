@@ -261,6 +261,10 @@ The citation score checks which article an answer cites, not what the answer say
 
 Only 5 of the 51 answers are wrong, so a grader that accepts every answer would also agree on 46/51 (90%). Finding the wrong answers therefore matters more than the agreement. gpt-4o-mini, the model that also wrote the answers, missed three of them (Q135, Q003 and Q145). gpt-6.2-sol found all five. It disagreed with us only on Q072 and Q136, which we had counted as correct but noted as borderline on 4 December. We therefore used gpt-6.2-sol for the test. [gpt-4o-mini check](runs/2026-12-11-answer-grades/gpt-4o-mini/check.csv), [gpt-6.2-sol check](runs/2026-12-11-answer-grades/gpt-6.2-sol/check.csv)
 
+![Graph 5: share of our hand grades each grader agreed with, and share of the five answers we graded wrong that it found, for gpt-4o-mini and gpt-6.2-sol](runs/2026-12-11-graphs/graph5-grader-check.png)
+
+Graph 5 shows this comparison. Both graders agree with most of our grades, because most answers are correct, but only gpt-6.2-sol finds the answers we graded wrong. It is drawn by [graphs.py](scripts/graphs.py) from the two check files.
+
 **Test results.** Of the 218 test answers that cite the gold article, the grader judged 200 correct (92%).
 
 | Version | Cites the gold article | And the answer is correct |
@@ -272,3 +276,7 @@ Only 5 of the 51 answers are wrong, so a grader that accepts every answer would 
 We count an answer as fully correct when it cites the gold article and the grader judges it correct. To compare two versions, we went through the 100 test questions of run 1 and counted the questions where only one of the two versions gave a fully correct answer. The p-value comes from the exact two-sided McNemar test on these two counts, the same test the proposal uses for retrieval and citations. No pair of versions differed significantly: B against A-v2 7 against 8 (p = 1.00), A against B 8 against 4 (p = 0.39), A against A-v2 5 against 2 (p = 0.45). The [paired comparison](runs/2026-12-11-answer-grades/gpt-6.2-sol/paired.csv) lists the questions behind each count. It is produced from the per-answer grades, without API calls, by `python3 scripts/grade_answers.py compare`.
 
 The wrong answers come from 9 questions, and four of them (Q014, Q060, Q111 and Q120) were wrong in all three versions. When the model cites the right article, its answer is usually correct, and neither the headings nor the extra articles changed this. Only run 1 was graded, and the grader was checked on 51 answers with only five wrong ones. [Per-answer grades](runs/2026-12-11-answer-grades/gpt-6.2-sol/test.csv), [requests and responses](runs/2026-12-11-answer-grades/gpt-6.2-sol/test.jsonl)
+
+![Graph 4: run 1 test answers of A, B and A-v2, split into right article and correct answer, right article but wrong answer, and another article cited](runs/2026-12-11-graphs/graph4-answer-reliability.png)
+
+Graph 4 shows the 100 test answers of each version in three groups. The red part, answers that cite the right article but are wrong, is small in every version: when the system cites the right article, the answer is almost always correct. Most failures are citations of another article, shown in grey, which the citation score already counts. The graph is drawn by [graphs.py](scripts/graphs.py) from the [per-answer grades](runs/2026-12-11-answer-grades/gpt-6.2-sol/test.csv).

@@ -1,4 +1,4 @@
-"""Draw the three graphs of the proposal from saved test-set results.
+"""Draw the three graphs of the proposal, and two on answer reliability, from saved results.
 
     python3 scripts/graphs.py
 
@@ -8,6 +8,10 @@ and the images are overwritten on every run:
   graph1-recall-vs-tokens.png   recall@k against tokens retrieved, one line for A and one for B (k = 1, 3, 5, 10, 20)
   graph2-misses-by-cause.png    A's test misses by cause, and how many B fixes by sending the gold article
   graph3-citations-vs-tokens.png correct citations (mean of three runs) against prompt tokens per question, for A, B and A-v2
+  graph4-answer-reliability.png  run 1 test answers of each version: right article and correct answer, right article
+                                 but wrong answer (graded by gpt-6.2-sol), or another article cited
+  graph5-grader-check.png        how often each grader model agreed with our hand grades on 51 answers, and how many
+                                 of the 5 answers we graded wrong it found
 """
 import csv
 from pathlib import Path
@@ -22,12 +26,19 @@ RECALL = ROOT / "runs/2026-12-11-b-test/recall-a-vs-b.csv"
 FIXES = {"B": ROOT / "runs/2026-12-11-test-compare/B/did-b-solve-a-misses-run1.csv",
          "A-v2": ROOT / "runs/2026-12-11-test-compare/A-v2/did-a-v2-solve-a-misses-run1.csv"}
 SUMMARY = ROOT / "runs/2026-12-11-test-compare/summary.csv"
+GRADES = ROOT / "runs/2026-12-11-answer-grades/gpt-6.2-sol/test.csv"
+CHECKS = {model: ROOT / f"runs/2026-12-11-answer-grades/{model}/check.csv" for model in ("gpt-4o-mini", "gpt-6.2-sol")}
 OUT = ROOT / "runs/2026-12-11-graphs"
 
 # Each version keeps its colour in every graph (validated as a colour-blind-safe set).
 COLOUR = {"A": "#257de0", "B": "#f47230", "A-v2": "#00b894"}
 TEXT, MUTED, GRID = "#191919", "#666666", "#e5e5e5"
 CAUSES = ("vocabulary", "missing context", "both", "other")
+# Answer outcomes in graph 4 use colours no version uses (violet and red pass the colour-blind check).
+OUTCOMES = (("Right article, correct answer", "#6a4ce2", "white"), ("Right article, wrong answer", "#ec4647", "white"),
+            ("Another article cited", "#d4d4d4", TEXT))
+# Grader models in graph 5, again in colours no version uses (validated as a colour-blind-safe pair).
+GRADER_COLOUR = {"gpt-4o-mini": "#f2a600", "gpt-6.2-sol": "#008a17"}
 
 
 def read(path):
@@ -107,11 +118,61 @@ def graph3():
     save(figure, "graph3-citations-vs-tokens.png")
 
 
+def graph4():
+    rows = read(GRADES)
+    versions = ("A", "B", "A-v2")
+    counts = {v: [sum(r["version"] == v and r["citation_score"] == "1" and r["model_correct"] == "1" for r in rows),
+                  sum(r["version"] == v and r["citation_score"] == "1" and r["model_correct"] == "0" for r in rows),
+                  sum(r["version"] == v and r["citation_score"] == "0" for r in rows)] for v in versions}
+    figure, ax = axes("Test answers by cited article and grader verdict, run 1")
+    for n, (label, colour, ink) in enumerate(OUTCOMES):
+        left = [sum(counts[v][:n]) for v in versions]
+        values = [counts[v][n] for v in versions]
+        bars = ax.barh(versions, values, 0.55, left=left, color=colour, edgecolor="white", linewidth=2, label=label)
+        for bar, value in zip(bars, values):
+            ax.annotate(str(value), (bar.get_x() + bar.get_width() / 2, bar.get_y() + bar.get_height() / 2),
+                        ha="center", va="center", fontsize=10, color=ink, weight="bold")
+    ax.invert_yaxis()
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("Test questions (of 100)", color=MUTED, fontsize=9)
+    ax.tick_params(axis="y", labelsize=11, labelcolor=TEXT)
+    ax.grid(axis="y", visible=False)
+    ax.legend(frameon=False, fontsize=9, labelcolor=TEXT, ncol=3, loc="lower left", bbox_to_anchor=(0, 1.0),
+              handlelength=1.2, columnspacing=1.2)
+    save(figure, "graph4-answer-reliability.png")
+
+
+def graph5():
+    figure, ax = axes("Grader verdicts against our hand grades, 51 answers")
+    groups = ("Agrees with our grades", "Finds the answers we graded wrong")
+    width = 0.34
+    for n, (model, path) in enumerate(CHECKS.items()):
+        rows = read(path)
+        wrong = [r for r in rows if r["hand_correct"] == "0"]
+        counts = ((sum(r["agree"] == "1" for r in rows), len(rows)),
+                  (sum(r["model_correct"] == "0" for r in wrong), len(wrong)))
+        positions = [i + (n - 0.5) * (width + 0.02) for i in range(len(groups))]
+        bars = ax.bar(positions, [100 * k / total for k, total in counts], width, color=GRADER_COLOUR[model], label=model)
+        for bar, (k, total) in zip(bars, counts):
+            ax.annotate(f"{k} of {total}", (bar.get_x() + bar.get_width() / 2, bar.get_height()), xytext=(0, 3),
+                        textcoords="offset points", ha="center", fontsize=9, color=TEXT)
+    ax.set_xticks(range(len(groups)))
+    ax.set_xticklabels(groups, color=TEXT, fontsize=10)
+    ax.set_ylim(0, 110)
+    ax.set_yticks(range(0, 101, 20))
+    ax.set_ylabel("Share (%)", color=MUTED, fontsize=9)
+    ax.grid(axis="x", visible=False)
+    ax.legend(frameon=False, fontsize=9, labelcolor=TEXT, ncol=2, loc="lower left", bbox_to_anchor=(0, 1.0))
+    save(figure, "graph5-grader-check.png")
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     graph1()
     graph2()
     graph3()
+    graph4()
+    graph5()
 
 
 if __name__ == "__main__":
