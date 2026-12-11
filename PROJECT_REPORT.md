@@ -176,16 +176,20 @@ Sources: development [summary](runs/2026-12-11-dev-compare/summary.csv) and [pai
 
 **The test set was harder than the development set.** A's correct citations fell from 43/50 (86%) to 73/100 (73%). The drop came from retrieval: the gold article was sent for 88% of development questions and 77% of test questions. When it was sent, A cited it in 43 of 44 development cases and 73 of 77 test cases. The retrieval-only run of 7 December had already found the same 77/100. With 50 questions, the 95% Wilson interval for 43/50 is 74% to 93%, so the development figure was uncertain.
 
-**B fixed 2 of A's 23 test misses, and neither was one where we expected the headings to help.** [did_b_solve.py](scripts/did_b_solve.py) compares the cause labels with A's run 1 and B's three runs, without API calls; it was checked first on synthetic runs covering every verdict. B sent the gold article for Q078 and Q098 and cited it in all three runs. Both were labelled vocabulary, and Q078 was a close call between vocabulary and missing context. B fixed none of the three misses where the headings add information the article text lacks (Q063, Q093, Q108). The prediction that B would fix few misses held, but not the prediction of which ones. With two fixes, the sample is too small to say more. B ranked the gold article higher than A in 10 of the 23 misses, but only these two reached the top five. Against them, B lost 6 questions where A had sent the gold article, which explains 73 against 77. [Per-miss results](runs/2026-12-11-test-compare/B/did-b-solve-a-misses-run1.csv), Graph 2 of the proposal:
+**B fixed 2 of A's 23 test misses, and neither was one where we expected the headings to help.** B sent the gold article for Q078 and Q098 and cited it in all three runs. Both were labelled vocabulary, and Q078 was a close call between vocabulary and missing context. B fixed none of the three misses where the headings add information the article text lacks (Q063, Q093, Q108). The prediction that B would fix few misses held, but not the prediction of which ones. With two fixes, the sample is too small to say more. B ranked the gold article higher than A in 10 of the 23 misses, but only these two reached the top five. Against them, B lost 6 questions where A had sent the gold article, which explains 73 against 77.
 
-| Cause | Misses | B sends the gold article | B cites it in every run |
-|---|---:|---:|---:|
-| vocabulary | 17 | 2 | 2 |
-| missing context | 2 | 0 | 0 |
-| both | 1 | 0 | 0 |
-| other | 3 | 0 | 0 |
-| total | 23 | 2 | 2 |
+**A-v2 recovered the five near misses, whatever their cause.** A-v2 sent the gold article for Q078, Q093, Q117, Q121 and Q133, the five misses where A had ranked it 6th to 9th. Every other miss was ranked 14th or lower by A, beyond the 6 to 13 articles A-v2 sent for any of the misses. The model cited the gold article in every run only in Q121 and Q133. In Q078, Q093 and Q117 it cited another of the articles sent; in Q117 this was CC:603, the possible second valid article. So B and A-v2 each turned 2 of A's 23 misses into correct citations, B through the headings and A-v2 through the larger number of articles.
+
+| Cause | Misses | B sends the gold article | B cites it in every run | A-v2 sends the gold article | A-v2 cites it in every run |
+|---|---:|---:|---:|---:|---:|
+| vocabulary | 17 | 2 | 2 | 2 | 1 |
+| missing context | 2 | 0 | 0 | 1 | 0 |
+| both | 1 | 0 | 0 | 0 | 0 |
+| other | 3 | 0 | 0 | 2 | 1 |
+| total | 23 | 2 | 2 | 5 | 2 |
+
+This is Graph 2 of the proposal. Per-miss results for [B](runs/2026-12-11-test-compare/B/did-b-solve-a-misses-run1.csv) and [A-v2](runs/2026-12-11-test-compare/A-v2/did-a-v2-solve-a-misses-run1.csv), produced by [did_it_solve.py](scripts/did_it_solve.py) without API calls. The script was checked first on synthetic runs covering every verdict.
 
 **Claim.** DAPR reports that putting the document title in front of each passage improved retrieval on 4 of 5 datasets, most on questions that need the document's context. Here, full heading paths did not improve retrieval of Swiss law articles over plain bodies. Spending the same tokens on more plain articles retrieved significantly more gold articles. B also did not fix the test misses where the headings add context that the article text lacks. These results do not support the claim in this setting.
 
-Still planned: the same count for A-v2, recall at 1, 3, 10 and 20 for B on the test set and the proposal's graphs, the review of alternative valid articles, and the answer-quality grading described in the proposal, which has not started.
+Still planned: recall at 1, 3, 10 and 20 for B on the test set and the proposal's graphs, the review of alternative valid articles, and the answer-quality grading described in the proposal, which has not started.
