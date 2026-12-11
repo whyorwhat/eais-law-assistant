@@ -4,6 +4,39 @@ This system answers legal questions about Swiss private law by retrieving articl
 
 For the Milestone 2 submission, see [milestone-2/README.md](milestone-2/README.md). It covers the simple version, how to run it, and its failures grouped and counted.
 
+## Setup
+
+Use Python 3.12, as recorded in [.python-version](.python-version). The pinned tiktoken has no prebuilt package for Python 3.15. From the repository root:
+
+```sh
+python3.12 -m venv .venv          # or: uv venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
+ollama pull bge-m3
+```
+
+Keep Ollama running, either the app or `ollama serve`. Create a file named `.env` in the repository root with your course credentials. Use the base URL without the final `/chat/completions`.
+
+```text
+OPENAI_BASE_URL=your_course_base_url
+OPENAI_API_KEY=your_course_key
+```
+
+Build the two article indexes once. Git does not store them.
+
+```sh
+python3 scripts/baseline.py index --version A
+python3 scripts/baseline.py index --version B
+```
+
+To repeat the comparison of A, B and A-v2 on the frozen test set, three runs each:
+
+```sh
+python3 scripts/compare.py --split test
+```
+
+The results are saved in `runs/<date>-test-compare/`: `summary.csv` has the scores per run and per version, and `results.csv` has every answer. Without `--split test` the same command runs on the development set. See `python3 scripts/compare.py --help` for the other options.
+
 ## Law versions
 
 We use the English versions of both acts that were in force on 27 November 2026, as published on [Fedlex](https://www.fedlex.admin.ch). We downloaded them that day as Akoma Ntoso XML and never edit them.
