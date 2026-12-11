@@ -5,3 +5,4 @@ __pycache__
 /data/baseline.sqlite3*
 .env
 /data/headings.sqlite3*
+.venv

@@ -1,0 +1,57 @@
+Folder: runs/2026-12-11-test-compare (test, 100 questions, 3 runs each, commit b4d21ac)
+
+Gold article among the articles sent (the same in every run: yes, so run 1 is shown)
+  A      77/100
+  B      73/100
+  A-v2   82/100
+  A vs B: only A 6, only B 2, exact McNemar p = 0.2891
+    only A: Q004 Q085 Q104 Q119 Q124 Q142
+    only B: Q078 Q098
+  A vs A-v2: only A 0, only A-v2 5, exact McNemar p = 0.0625
+    only A: -
+    only A-v2: Q078 Q093 Q117 Q121 Q133
+  B vs A-v2: only B 1, only A-v2 10, exact McNemar p = 0.0117
+    only B: Q098
+    only A-v2: Q004 Q085 Q093 Q104 Q117 Q119 Q121 Q124 Q133 Q142
+
+Correct citations
+  A      73, 73, 73 (runs 1-3)
+  B      72, 72, 72 (runs 1-3)
+  A-v2   73, 71, 72 (runs 1-3)
+  A vs B, run 1: only A 5, only B 4, exact McNemar p = 1.0000
+    only A: Q004 Q085 Q124 Q137 Q142
+    only B: Q022 Q042 Q078 Q098
+  A vs B, run 2: only A 5, only B 4, exact McNemar p = 1.0000
+    only A: Q004 Q085 Q124 Q137 Q142
+    only B: Q022 Q042 Q078 Q098
+  A vs B, run 3: only A 5, only B 4, exact McNemar p = 1.0000
+    only A: Q004 Q085 Q124 Q137 Q142
+    only B: Q022 Q042 Q078 Q098
+  A vs A-v2, run 1: only A 3, only A-v2 3, exact McNemar p = 1.0000
+    only A: Q069 Q099 Q137
+    only A-v2: Q104 Q121 Q133
+  A vs A-v2, run 2: only A 5, only A-v2 3, exact McNemar p = 0.7266
+    only A: Q046 Q049 Q069 Q099 Q137
+    only A-v2: Q104 Q121 Q133
+  A vs A-v2, run 3: only A 4, only A-v2 3, exact McNemar p = 1.0000
+    only A: Q049 Q069 Q099 Q137
+    only A-v2: Q104 Q121 Q133
+  B vs A-v2, run 1: only B 6, only A-v2 7, exact McNemar p = 1.0000
+    only B: Q022 Q042 Q069 Q078 Q098 Q099
+    only A-v2: Q004 Q085 Q104 Q121 Q124 Q133 Q142
+  B vs A-v2, run 2: only B 8, only A-v2 7, exact McNemar p = 1.0000
+    only B: Q022 Q042 Q046 Q049 Q069 Q078 Q098 Q099
+    only A-v2: Q004 Q085 Q104 Q121 Q124 Q133 Q142
+  B vs A-v2, run 3: only B 7, only A-v2 7, exact McNemar p = 1.0000
+    only B: Q022 Q042 Q049 Q069 Q078 Q098 Q099
+    only A-v2: Q004 Q085 Q104 Q121 Q124 Q133 Q142
+
+Gold article sent but another article cited
+  A      4, 4, 4
+  B      1, 1, 1
+  A-v2   9, 11, 10
+
+Questions whose citation result changes between runs
+  A      0: -
+  B      0: -
+  A-v2   2: Q046 Q049
