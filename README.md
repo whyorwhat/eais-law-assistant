@@ -37,16 +37,27 @@ python3 scripts/compare.py --split test
 
 The results are saved in `runs/<date>-test-compare/`: `summary.csv` has the scores per run and per version, and `results.csv` has every answer. Without `--split test` the same command runs on the development set. See `python3 scripts/compare.py --help` for the other options.
 
-Four more scripts read the saved results and make no API calls:
+A grader model checks what the answers say:
+
+```sh
+python3 scripts/grade_answers.py check     # grade 51 hand-graded answers and compare with our grades
+python3 scripts/grade_answers.py test      # grade the run 1 test answers of A, B and A-v2 that cite the gold article
+python3 scripts/grade_answers.py compare   # compare the versions again from the saved grades, without API calls
+```
+
+`grade_answers.py` uses gpt-6.2-sol unless `--model` names another model, and saves its files in `runs/2026-12-11-answer-grades/<model>/`. `check` compares the model's grades with our hand grades in `runs/2026-12-11-answer-grades/hand-grades.csv`. `test` runs only if they agree on at least 90%, and writes the grades and a McNemar comparison of the versions. Neither command overwrites existing files.
+
+Five more scripts read the saved results and make no API calls:
 
 ```sh
 python3 scripts/paired.py runs/<date>-test-compare   # paired comparison and McNemar test
 python3 scripts/did_it_solve.py                      # which of A's test misses B and A-v2 fix, by cause
 python3 scripts/recall_at_k.py                       # recall at k for A and B, and for A-v2 at B's length, on the test set
-python3 scripts/graphs.py                            # the three graphs of the proposal
+python3 scripts/rescore_extra_gold.py runs/2026-12-11-extra-gold/extra-gold.csv <new folder>   # rescore with alternative articles
+python3 scripts/graphs.py                            # the three graphs of the proposal and two on answer reliability
 ```
 
-`paired.py` compares the versions question by question and writes `paired.txt` in the run folder, unless one is already there. `did_it_solve.py` reads the labelled misses of A in `runs/2026-12-11-test-compare/A/misses-run1.csv` and the three runs of B and A-v2 in the same folder. It writes `B/did-b-solve-a-misses-run1.csv` and `A-v2/did-a-v2-solve-a-misses-run1.csv` there and prints the counts by cause. `recall_at_k.py` reads the rankings that `baseline.py evaluate` saved for A in `runs/2026-12-07-a-test/` and for B in `runs/2026-12-11-b-test/`, and writes `recall-a-vs-b.csv` next to B's rankings. For k = 1, 3 and 5 it also selects A-v2's articles within the tokens of B's first k. `graphs.py` reads the files written by the scripts above and the test `summary.csv`, and saves the three graphs as PNG files in `runs/2026-12-11-graphs/`.
+`paired.py` compares the versions question by question and writes `paired.txt` in the run folder, unless one is already there. `did_it_solve.py` reads the labelled misses of A in `runs/2026-12-11-test-compare/A/misses-run1.csv` and the three runs of B and A-v2 in the same folder. It writes `B/did-b-solve-a-misses-run1.csv` and `A-v2/did-a-v2-solve-a-misses-run1.csv` there and prints the counts by cause. `recall_at_k.py` reads the rankings that `baseline.py evaluate` saved for A in `runs/2026-12-07-a-test/` and for B in `runs/2026-12-11-b-test/`, and writes `recall-a-vs-b.csv` next to B's rankings. For k = 1, 3 and 5 it also selects A-v2's articles within the tokens of B's first k. `rescore_extra_gold.py` scores the nine saved test runs again, also accepting the alternative articles listed in `extra-gold.csv`. It writes `results.csv` in a new folder and prints the totals and paired comparisons. `graphs.py` reads the files written by the scripts above and the test `summary.csv`, and saves five graphs as PNG files in `runs/2026-12-11-graphs/`.
 
 ## Law versions
 

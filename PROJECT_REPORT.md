@@ -47,7 +47,7 @@ The search results were identical in both runs, but the answers were not, even a
 
 ### Failure groups after reading every answer
 
-On 4 December every answer in both runs was read against the gold article's text, using the [reading sheet](runs/2026-12-04-version-a-dev/run1-reading.md). An answer with the right article passed only if it reached the correct conclusion without a material error, the same standard as in Milestone 1. Claude Code proposed a judgment for each answer. Simone checked each one against the article and decided the group and note recorded in the failure sheets.
+On 4 December every answer in both runs was read against the gold article's text. An answer with the right article passed only if it reached the correct conclusion without a material error, the same standard as in Milestone 1. Claude Code proposed a judgment for each answer. Simone checked each one against the article and decided the group and note recorded in the [run 1](runs/2026-12-04-version-a-dev/run1-failures.csv) and [run 2](runs/2026-12-04-version-a-dev/run2-failures.csv) failure sheets.
 
 | Group | Run 1 | Run 2 | Meaning |
 |---|---:|---:|---|
